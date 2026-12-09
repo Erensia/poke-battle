@@ -19,6 +19,7 @@ export function SinglesPanel({ view, busy, send }: Props) {
   if (view.phase === 'selection') {
     return (
       <>
+        <h3>{view.partyName}</h3>
         <p>선택한 순서대로 선출합니다. 첫 번째 포켓몬이 선발입니다.</p>
         <div className="roster" aria-label="선출 후보" role="group">
           {view.roster.map((pokemon, index) => {
@@ -34,6 +35,7 @@ export function SinglesPanel({ view, busy, send }: Props) {
                   : [...previous, index])}
               >
                 <strong>{pokemon.name}</strong>
+                {pokemon.label && <span>{pokemon.label}</span>}
                 <span>{pokemon.moves.join(' · ')}</span>
                 {order >= 0 && <span>{order === 0 ? '선발' : `${order + 1}번째 선출`}</span>}
               </button>

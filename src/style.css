@@ -127,3 +127,109 @@ fieldset {
 :is(button, .field) + h3, [role='alert'] {
   margin-top: 1rem;
 }
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #464c60;
+}
+
+a {
+  color: #b9e9c3;
+}
+
+.app-nav a, .action-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.45rem;
+  text-underline-offset: 0.2em;
+}
+
+.app-nav a[aria-current='page'], .secondary[aria-pressed='true'] {
+  background: #294235;
+  color: #d9ffe2;
+}
+
+.saved-records {
+  margin-top: 1.25rem;
+}
+
+.saved-records > p {
+  margin-top: 0.75rem;
+}
+
+.record-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.record-list > li, .party-check li {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+.form-grid, .party-picker, .add-slot {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.choice-field, .form-grid > label, fieldset > label {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+select, input:not([type='checkbox']) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.4rem;
+  border: 1px solid #626e86;
+  border-radius: 0.35rem;
+  background: #20273a;
+  color: inherit;
+  font: inherit;
+}
+
+.add-slot {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+.party-slots {
+  display: grid;
+  gap: 0.65rem;
+  padding-left: 1.5rem;
+}
+
+.party-slots strong, .party-slots span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.party-slots .actions {
+  margin-top: 0.4rem;
+}
+
+.party-check, .feedback {
+  margin: 0.75rem 0;
+  white-space: pre-line;
+}
+
+[role='alert'] {
+  color: #ffbdb4;
+}

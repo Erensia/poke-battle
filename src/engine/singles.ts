@@ -1,25 +1,15 @@
-import { Battle, Dex, extractChannelMessages, TeamValidator } from '@pkmn/sim';
+import { Battle, Dex, extractChannelMessages } from '@pkmn/sim';
+import type { Party } from '../builds.ts';
+import { prepareParty, validateBattleTeam } from './catalog.ts';
 import { fixtureTeams } from './fixtures.ts';
 import { championsSingles } from './formats.ts';
-
-const names: Record<string, string> = {
-  Charizard: '리자몽', 'Charizard-Mega-Y': '메가리자몽Y', Raichu: '라이츄', Pikachu: '피카츄',
-  Dragonite: '망나뇽', Scizor: '핫삼', Gengar: '팬텀', Venusaur: '이상해꽃',
-  Blastoise: '거북왕', Gyarados: '갸라도스', Machamp: '괴력몬', Snorlax: '잠만보', Lucario: '루카리오',
-  Flamethrower: '화염방사', 'Air Slash': '에어슬래시', Thunderbolt: '10만볼트',
-  'Volt Switch': '볼트체인지', 'Quick Attack': '전광석화', 'Dragon Claw': '드래곤클로',
-  'Extreme Speed': '신속', 'Bullet Punch': '불릿펀치', 'X-Scissor': '시저크로스',
-  'Shadow Ball': '섀도볼', 'Sludge Bomb': '오물폭탄', Surf: '파도타기', Waterfall: '폭포오르기',
-  'Brick Break': '깨트리다', 'Body Slam': '누르기', 'Aura Sphere': '파동탄', Struggle: '발버둥',
-};
-
-const displayName = (name: string) => names[name] ?? name;
+import { displayName } from './names.ts';
 
 const pickCount = 3;
 const turnLimit = 100;
 
 export type SinglesCommand =
-  | { type: 'prepare' }
+  | { type: 'prepare'; party?: Party | null }
   | { type: 'start'; revision: number; picks: number[] }
   | { type: 'move'; revision: number; slot: number; mega: boolean }
   | { type: 'switch'; revision: number; slot: number }
@@ -28,7 +18,7 @@ export type SinglesCommand =
 type Fighter = { name: string; hp: number; maxHp: number; status: string };
 
 export type SinglesView =
-  | { phase: 'selection'; revision: number; roster: { name: string; moves: string[] }[]; pickCount: number }
+  | { phase: 'selection'; revision: number; roster: { name: string; moves: string[]; label?: string }[]; pickCount: number; partyName: string }
   | {
     phase: 'actions' | 'replacement' | 'finished';
     revision: number;
@@ -70,9 +60,15 @@ function fighter(pokemon: Battle['p1']['pokemon'][number]): Fighter {
 export class SinglesSession {
   private battle: Battle | null = null;
   private revision = 0;
+  private playerTeam = fixtureTeams().player;
+  private party: Party | null = null;
 
   respond(command: SinglesCommand): SinglesView {
     if (command.type === 'prepare') {
+      if (command.party !== undefined) {
+        this.playerTeam = command.party ? prepareParty(command.party) : fixtureTeams().player;
+        this.party = command.party;
+      }
       this.battle?.destroy();
       this.battle = null;
     } else {
@@ -90,7 +86,8 @@ export class SinglesSession {
   }
 
   private start(picks: number[]) {
-    const { player, opponent } = fixtureTeams();
+    const player = structuredClone(this.playerTeam);
+    const { opponent } = fixtureTeams();
     if (!Array.isArray(picks) || new Set(picks).size !== pickCount || picks.length !== pickCount ||
         picks.some(index => !Number.isInteger(index) || index < 0 || index >= player.length)) {
       throw new Error('선출할 포켓몬 3마리를 골라 주세요.');
@@ -101,11 +98,8 @@ export class SinglesSession {
       throw new Error('챔피언스 M-D 싱글 규칙을 불러올 수 없습니다.');
     }
 
-    const validator = TeamValidator.get(format);
-    for (const team of [player, opponent]) {
-      const problems = validator.validateTeam(structuredClone(team));
-      if (problems?.length) throw new Error(`참가할 수 없는 편성입니다. ${problems.join(' ')}`);
-    }
+    validateBattleTeam(player);
+    validateBattleTeam(opponent);
 
     const battle = new Battle({
       formatid: format.id,
@@ -165,8 +159,11 @@ export class SinglesSession {
       return {
         phase: 'selection',
         revision: this.revision,
-        roster: fixtureTeams().player.map(set => ({ name: displayName(set.species), moves: set.moves.map(displayName) })),
+        roster: this.playerTeam.map((set, index) => ({
+          name: displayName(set.species), moves: set.moves.map(displayName), label: this.party?.slots[index].name,
+        })),
         pickCount,
+        partyName: this.party?.name ?? '기본 연습 파티',
       };
     }
 
