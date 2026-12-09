@@ -1,0 +1,56 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+  color: #f2f5fb;
+  background: #151925;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 42rem;
+  margin: auto;
+  padding: clamp(1.25rem, 6vw, 4rem);
+}
+
+h1, h2, p {
+  margin: 0 0 0.75rem;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: #b9e9c3;
+  color: #122117;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+[role='status'] {
+  margin-top: 1.5rem;
+}
+
+ul {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  padding: 0.75rem 1rem;
+  border: 1px solid #464c60;
+  border-radius: 0.45rem;
+}
