@@ -9,4 +9,4 @@ if (!simulator) {
 }
 
 const require = createRequire(import.meta.url);
-console.log(JSON.stringify(verifyEngine(require(resolve(simulator)), true), null, 2));
+console.log(JSON.stringify(verifyEngine(require(resolve(simulator))), null, 2));

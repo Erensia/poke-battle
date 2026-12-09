@@ -16,7 +16,7 @@ main {
   padding: clamp(1.25rem, 6vw, 4rem);
 }
 
-h1, h2, p {
+h1, h2, h3, p {
   margin: 0 0 0.75rem;
 }
 
@@ -33,8 +33,8 @@ button {
 }
 
 button:disabled {
-  cursor: wait;
-  opacity: 0.7;
+  cursor: default;
+  opacity: 0.65;
 }
 
 [role='status'] {
@@ -48,9 +48,82 @@ ul {
   list-style: none;
 }
 
-li {
+ul > li {
   display: grid;
   padding: 0.75rem 1rem;
   border: 1px solid #464c60;
   border-radius: 0.45rem;
+}
+
+section + section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #464c60;
+}
+
+.roster, .field {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.roster button, .field > div {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.65rem;
+  border: 1px solid #626e86;
+  border-radius: 0.45rem;
+  background: #20273a;
+  color: inherit;
+  text-align: left;
+}
+
+.roster button[aria-pressed='true'] {
+  border-color: #b9e9c3;
+  background: #294235;
+}
+
+.roster button span, .field span {
+  font-size: 0.875rem;
+}
+
+progress {
+  width: 100%;
+  accent-color: #b9e9c3;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 0.75rem;
+  padding: 0.65rem;
+  border: 1px solid #464c60;
+  border-radius: 0.45rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mega-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.secondary {
+  background: #2b344a;
+  color: inherit;
+}
+
+.battle-log {
+  margin-top: 0;
+  padding-left: 1.5rem;
+}
+
+:is(button, .field) + h3, [role='alert'] {
+  margin-top: 1rem;
 }

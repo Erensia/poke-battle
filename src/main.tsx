@@ -1,70 +1,97 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { VerifyResponse } from './engine/verify.worker.ts';
+import type { EngineCommand, EngineResponse } from './engine/engine.worker.ts';
+import { SinglesPanel } from './singles-panel.tsx';
 import './style.css';
+
+type Verification = Extract<EngineResponse, { type: 'verification' }>;
+type Singles = Extract<EngineResponse, { type: 'singles' }>;
 
 function App() {
   const workerRef = useRef<Worker | null>(null);
-  const [running, setRunning] = useState(false);
-  const [response, setResponse] = useState<VerifyResponse>();
+  const pendingRef = useRef(false);
+  const [pending, setPending] = useState<EngineCommand['type'] | null>(null);
+  const [error, setError] = useState<string>();
+  const [verification, setVerification] = useState<Verification>();
+  const [singles, setSingles] = useState<Singles>();
 
   useEffect(() => () => workerRef.current?.terminate(), []);
 
-  function runChecks() {
-    if (workerRef.current) return;
-    setResponse(undefined);
+  function finish(response: EngineResponse) {
+    pendingRef.current = false;
+    setPending(null);
+    if (response.type === 'error') setError(response.error);
+    if (response.type === 'verification') setVerification(response);
+    if (response.type === 'singles') setSingles(response);
+  }
+
+  function disconnect() {
+    workerRef.current?.terminate();
+    workerRef.current = null;
+    setSingles(undefined);
+    finish({ type: 'error', error: '배틀 엔진 연결이 끊겼습니다. 다시 시작해 주세요.' });
+  }
+
+  function send(command: EngineCommand) {
+    if (pendingRef.current) return;
+    pendingRef.current = true;
+    setPending(command.type);
+    setError(undefined);
+    if (command.type === 'verify') setVerification(undefined);
 
     try {
-      const worker = new Worker(new URL('./engine/verify.worker.ts', import.meta.url), { type: 'module' });
-      workerRef.current = worker;
-      setRunning(true);
-
-      const finish = (result: VerifyResponse) => {
-        worker.terminate();
-        workerRef.current = null;
-        setRunning(false);
-        setResponse(result);
-      };
-
-      worker.onmessage = (event: MessageEvent<VerifyResponse>) => finish(event.data);
-      worker.onerror = () => finish({ error: '브라우저에서 배틀 엔진을 실행할 수 없습니다.' });
-      worker.onmessageerror = () => finish({ error: '배틀 엔진의 검증 결과를 읽을 수 없습니다.' });
-      worker.postMessage('verify');
+      if (!workerRef.current) {
+        const worker = new Worker(new URL('./engine/engine.worker.ts', import.meta.url), { type: 'module' });
+        worker.onmessage = (event: MessageEvent<EngineResponse>) => finish(event.data);
+        worker.onerror = disconnect;
+        worker.onmessageerror = disconnect;
+        workerRef.current = worker;
+      }
+      workerRef.current.postMessage(command);
     } catch {
-      workerRef.current?.terminate();
-      workerRef.current = null;
-      setRunning(false);
-      setResponse({ error: '브라우저에서 배틀 엔진을 시작할 수 없습니다.' });
+      disconnect();
     }
   }
 
   return (
     <main>
-      <h1>배틀 엔진 검증</h1>
-      <p>브라우저에서 9세대 테스트 경기를 진행하고, 데미지 값과 같은 시드의 경기 기록을 대조합니다.</p>
-      <button type="button" disabled={running} onClick={runChecks}>
-        {running ? '검증 중…' : '검증 실행'}
-      </button>
-      <div role="status">
-        {running && <p>싱글·더블 테스트 경기를 실행하고 있습니다.</p>}
-        {response && 'error' in response && <p>검증 실패 · {response.error}</p>}
-        {response && 'result' in response && (
-          <>
-            <h2>검증 결과</h2>
-            <p>같은 시드로 다시 실행한 두 경기의 기록이 형식별로 일치했습니다.</p>
-            <p>브라우저 패키지의 M-D 규칙 · {response.result.hasChampions ? '포함' : '미포함'}</p>
-            <ul>
-              {response.result.matches.map(match => (
-                <li key={match.formatId}>
-                  <strong>{match.doubles ? '더블' : '싱글'}배틀</strong>
-                  <span>{match.turns}턴 종료 · {match.winner === '무승부' ? match.winner : `${match.winner} 승리`}</span>
-                  <span>엔진 데미지 {match.engineDamage} HP · 계산기 {match.range.join('–')} HP</span>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </div>
+      <h1>M-D 배틀 연습</h1>
+      <section aria-labelledby="singles-heading" aria-busy={pending !== null && pending !== 'verify'}>
+        <h2 id="singles-heading">싱글배틀</h2>
+        <p>준비된 6마리 중 3마리를 골라 연습 상대와 대전합니다. 100턴까지 승부가 나지 않으면 무승부로 끝납니다.</p>
+        {singles
+          ? <SinglesPanel view={singles.view} busy={pending !== null} send={send} />
+          : <button type="button" disabled={pending !== null} onClick={() => send({ type: 'prepare' })}>
+            {pending === 'prepare' ? '편성 불러오는 중…' : '선출 준비'}
+          </button>}
+        {error && <p role="alert">{error}</p>}
+      </section>
+
+      <section aria-labelledby="verify-heading">
+        <h2 id="verify-heading">배틀 엔진 검증</h2>
+        <button type="button" disabled={pending !== null} onClick={() => send({ type: 'verify' })}>
+          {pending === 'verify' ? '검증 중…' : '검증 실행'}
+        </button>
+        <div role="status">
+          {pending === 'verify' && <p>브라우저에서 M-D 싱글·더블 경기를 실행하고 있습니다.</p>}
+          {verification && (
+            <>
+              <h3>검증 결과</h3>
+              <p>M-D를 적용한 싱글·더블에서 같은 시드로 경기 기록을 재현했습니다.</p>
+              <p>참가 금지 포켓몬, 지닌물건 중복, 5마리 편성을 거부하는 것을 확인했습니다.</p>
+              <ul>
+                {verification.matches.map(match => (
+                  <li key={match.formatId}>
+                    <strong>M-D {match.doubles ? '더블' : '싱글'}배틀</strong>
+                    <span>{match.turns}턴 종료 · {match.winner === '무승부' ? match.winner : `${match.winner} 승리`}</span>
+                    <span>엔진 데미지 {match.engineDamage} HP · 계산기 {match.range.join('–')} HP</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      </section>
     </main>
   );
 }
