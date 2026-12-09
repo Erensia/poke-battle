@@ -22,6 +22,12 @@ npm run dev -- --host 127.0.0.1 --port 5175 --strictPort
 
 샘플과 파티는 동일한 브라우저 주소의 IndexedDB에 저장됩니다. 사이트 데이터를 지우면 저장한 내용도 삭제됩니다.
 
+## 도감·기술
+
+**도감·기술**에서 포켓몬과 기술을 한국어·일본어·영어 이름으로 찾거나 포켓몬을 도감 번호로 찾습니다. 포켓몬 상세에서 습득 기술로 이동하고, 기술 상세에서 해당 기술을 배우는 포켓몬으로 돌아갈 수 있습니다. 검색과 샘플 편집기는 같은 M-D 습득 목록을 사용합니다.
+
+이름은 PokéAPI `5787c89`의 이름 CSV를 수록 범위로 추려 사용합니다. 기술 수치와 영문 효과 설명은 브라우저의 챔피언스 엔진에서 가져옵니다. [포켓몬 이름 원본](https://github.com/PokeAPI/pokeapi/blob/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/pokemon_species_names.csv) [기술 이름 원본](https://github.com/PokeAPI/pokeapi/blob/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/move_names.csv) [PokéAPI 라이선스](public/licenses/pokeapi.txt)
+
 브라우저 Worker는 `@pkmn/sim@0.11.2`에 `@pkmn/mods@0.11.2`의 챔피언스 M-D 형식을 등록합니다. 고정된 테스트 편성으로 검증했으며, 전체 참가 목록과 효과의 공식 게임 대조는 [상세설계서](docs/상세설계서_배틀엔진·모드_20261209_v0.2.md)의 수용 테스트 범위에 남아 있습니다.
 
 ## 브라우저 테스트

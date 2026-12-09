@@ -1,14 +1,13 @@
+import dexLocalizations from './dex-localizations.json' with { type: 'json' };
+
+const localized: Readonly<Record<string, { ko: string; ja: string }>> = dexLocalizations;
+
 const names: Record<string, string> = {
-  Charizard: '리자몽', 'Charizard-Mega-X': '메가리자몽X', 'Charizard-Mega-Y': '메가리자몽Y',
-  Raichu: '라이츄', Pikachu: '피카츄', Dragonite: '망나뇽', Scizor: '핫삼', Gengar: '팬텀',
-  Venusaur: '이상해꽃', Blastoise: '거북왕', Gyarados: '갸라도스', Machamp: '괴력몬', Snorlax: '잠만보', Lucario: '루카리오',
-  Flamethrower: '화염방사', 'Air Slash': '에어슬래시', Thunderbolt: '10만볼트',
-  'Volt Switch': '볼트체인지', 'Quick Attack': '전광석화', 'Dragon Claw': '드래곤클로',
-  'Extreme Speed': '신속', 'Bullet Punch': '불릿펀치', 'X-Scissor': '시저크로스',
-  'Shadow Ball': '섀도볼', 'Sludge Bomb': '오물폭탄', Surf: '파도타기', Waterfall: '폭포오르기',
-  'Brick Break': '깨트리다', 'Body Slam': '누르기', 'Aura Sphere': '파동탄', Struggle: '발버둥',
-  Protect: '방어', Earthquake: '지진', 'Fire Blast': '불대문자', 'Ice Beam': '냉동빔',
-  'Flare Blitz': '플레어드라이브', 'Dragon Dance': '용의춤', 'Swords Dance': '칼춤',
+  'Charizard-Mega-X': '메가리자몽X', 'Charizard-Mega-Y': '메가리자몽Y',
+  'Raichu-Mega-X': '메가라이츄X', 'Raichu-Mega-Y': '메가라이츄Y', 'Dragonite-Mega': '메가망나뇽',
+  'Scizor-Mega': '메가핫삼', 'Gengar-Mega': '메가팬텀', 'Venusaur-Mega': '메가이상해꽃',
+  'Blastoise-Mega': '메가거북왕', 'Gyarados-Mega': '메가갸라도스', 'Lucario-Mega': '메가루카리오',
+  'Lucario-Mega-Z': '메가루카리오Z', Struggle: '발버둥',
   Blaze: '맹화', 'Solar Power': '선파워', Static: '정전기', 'Lightning Rod': '피뢰침',
   'Inner Focus': '정신력', Multiscale: '멀티스케일', Swarm: '벌레의알림', Technician: '테크니션',
   'Light Metal': '라이트메탈', 'Cursed Body': '저주받은바디', Overgrow: '심록', Chlorophyll: '엽록소',
@@ -26,5 +25,10 @@ const names: Record<string, string> = {
 };
 
 export function displayName(name: string) {
+  if (Object.hasOwn(localized, name)) return localized[name].ko;
   return Object.hasOwn(names, name) ? names[name] : name;
+}
+
+export function displayNames(name: string) {
+  return { ko: displayName(name), en: name, ja: Object.hasOwn(localized, name) ? localized[name].ja : '' };
 }

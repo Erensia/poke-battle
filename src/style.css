@@ -233,3 +233,77 @@ select, input:not([type='checkbox']) {
 [role='alert'] {
   color: #ffbdb4;
 }
+
+.dex-search {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+}
+
+.dex-links {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.5rem;
+}
+
+.dex-links > li {
+  padding: 0;
+  min-width: 0;
+}
+
+.dex-links a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  text-decoration: none;
+}
+
+.dex-links a:hover strong, .dex-links a:focus-visible strong {
+  text-decoration: underline;
+}
+
+.dex-number, .dex-link-detail, .dex-source {
+  color: #b8c2d4;
+  font-size: 0.875rem;
+}
+
+.dex-link-detail {
+  margin-left: auto;
+  text-align: right;
+}
+
+.dex-back {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.dex-facts, .dex-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.6rem;
+}
+
+.dex-facts > div, .dex-stats > div, .dex-description {
+  padding: 0.65rem;
+  border-radius: 0.45rem;
+  background: #20273a;
+}
+
+.dex-facts dt, .dex-stats dt {
+  font-size: 0.875rem;
+  color: #b8c2d4;
+}
+
+.dex-facts dd, .dex-stats dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.dex-facts span, .dex-description span {
+  display: block;
+}
+
+.dex-stats meter {
+  display: block;
+  width: 100%;
+}
