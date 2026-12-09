@@ -1,0 +1,249 @@
+import { Battle, Dex, extractChannelMessages } from '@pkmn/sim';
+import type { Party } from '../builds.ts';
+import { prepareParty, validateBattleTeam } from './catalog.ts';
+import { fixtureTeams } from './fixtures.ts';
+import { battleFormats, type BattleFormat } from './formats.ts';
+import { displayName } from './names.ts';
+
+const turnLimit = 100;
+
+export type SlotAction = { position: number } & (
+  | { type: 'move'; slot: number; target?: number; mega: boolean }
+  | { type: 'switch'; slot: number }
+  | { type: 'pass' }
+);
+
+export type BattleCommand =
+  | { type: 'prepare'; party?: Party | null; format?: BattleFormat }
+  | { type: 'start'; revision: number; picks: number[] }
+  | { type: 'submit'; revision: number; actions: SlotAction[] }
+  | { type: 'forfeit'; revision: number };
+
+type Fighter = { name: string; hp: number; maxHp: number; status: string };
+export type ActiveSlot = {
+  fighter: Fighter | null;
+  required: boolean;
+  moves: { slot: number; name: string; pp?: number; targets: { location: number; label: string }[] }[];
+  canSwitch: boolean;
+  canMega: boolean;
+};
+
+type ViewInfo = { revision: number; format: BattleFormat };
+export type FieldView = ViewInfo & {
+  phase: 'actions' | 'replacement' | 'finished';
+  turn: number;
+  player: ActiveSlot[];
+  opponent: ({ name: string; hpPercent: number; status: string } | null)[];
+  bench: (Fighter & { slot: number })[];
+  replacements: number;
+  outcome: '승리' | '패배' | '무승부' | null;
+  log: string[];
+};
+export type BattleView = FieldView | (ViewInfo & {
+  phase: 'selection';
+  roster: { name: string; moves: string[]; label?: string }[];
+  partyName: string;
+});
+
+type Pokemon = Battle['p1']['pokemon'][number];
+
+function recentEvents(battle: Battle) {
+  const lines = extractChannelMessages(battle.log.join('\n'), [0])[0];
+  const name = (actor: string) => displayName(actor.slice(actor.indexOf(': ') + 2));
+  return lines.flatMap(line => {
+    const [, kind, actor, detail, target] = line.split('|');
+    switch (kind) {
+      case 'move': return [`${name(actor)}의 ${displayName(detail)}${target?.startsWith('p') ? ` → ${name(target)}` : ''}`];
+      case 'switch': return [`${name(actor)} 출전`];
+      case 'faint': return [`${name(actor)} 기절`];
+      case '-mega': return [`${name(actor)} 메가진화`];
+      default: return [];
+    }
+  }).slice(-8);
+}
+
+function fighter(pokemon: Pokemon): Fighter {
+  return { name: displayName(pokemon.species.name), hp: pokemon.hp, maxHp: pokemon.maxhp, status: pokemon.status };
+}
+
+function targetsFor(battle: Battle, source: Pokemon, targetType: string) {
+  if (battle.activePerHalf < 2 || !battle.actions.targetTypeChoices(targetType)) return [];
+
+  const candidates = [battle.p2, battle.p1].flatMap((side, half) => side.active.map((target, position) => ({
+    location: (half === 0 ? 1 : -1) * (position + 1),
+    label: `${half === 0 ? '상대' : '아군'} ${position === 0 ? 'A' : 'B'} · ${target && !target.fainted ? displayName(target.species.name) : '빈 자리'}`,
+    available: Boolean(target && !target.fainted && !target.volatiles.commanding),
+  }))).filter(target => battle.validTargetLoc(target.location, source, targetType));
+
+  const living = candidates.filter(target => target.available);
+  // 기술이 빈 슬롯만 가리킬 수 있으면 엔진이 실패 처리를 할 수 있도록 그 좌표를 남긴다.
+  return (living.length ? living : candidates).map(({ location, label }) => ({ location, label }));
+}
+
+function encodeActions(view: FieldView, actions: SlotAction[]) {
+  const selected = new Map(actions.map(action => [action.position, action]));
+  const required = view.player.filter(slot => slot.required).length;
+  if (actions.length !== required || selected.size !== required) throw new Error('행동이 필요한 슬롯마다 하나씩 선택해 주세요.');
+
+  const switches = actions.flatMap(action => action.type === 'switch' ? [action.slot] : []);
+  if (switches.length !== new Set(switches).size) throw new Error('같은 포켓몬을 두 슬롯에 교체할 수 없습니다.');
+  if (actions.filter(action => action.type === 'move' && action.mega).length > 1) throw new Error('한 턴에 메가진화는 한 슬롯만 예약할 수 있습니다.');
+  if (view.phase === 'replacement' && switches.length !== view.replacements) {
+    throw new Error(`교체할 포켓몬 ${view.replacements}마리를 선택해 주세요.`);
+  }
+
+  return view.player.map((slot, position) => {
+    const action = selected.get(position);
+    if (!slot.required && !action) return 'pass';
+    if (!slot.required || !action) throw new Error('현재 행동할 수 있는 슬롯인지 확인해 주세요.');
+    if (action.type === 'pass') {
+      if (view.phase !== 'replacement' || required === view.replacements) throw new Error('이 슬롯에는 행동이 필요합니다.');
+      return 'pass';
+    }
+    if (action.type === 'switch') {
+      if (!slot.canSwitch || !view.bench.some(pokemon => pokemon.slot === action.slot)) throw new Error('지금은 해당 포켓몬으로 교체할 수 없습니다.');
+      return `switch ${action.slot}`;
+    }
+    const move = slot.moves.find(option => option.slot === action.slot);
+    if (!move || (action.mega && !slot.canMega)) throw new Error('지금은 그 기술을 사용할 수 없습니다.');
+    if (move.targets.length ? !move.targets.some(target => target.location === action.target) : action.target !== undefined) {
+      throw new Error('기술의 유효한 대상을 선택해 주세요.');
+    }
+    return `move ${action.slot}${action.target === undefined ? '' : ` ${action.target}`}${action.mega ? ' mega' : ''}`;
+  }).join(', ');
+}
+
+export class BattleSession {
+  private battle: Battle | null = null;
+  private revision = 0;
+  private playerTeam = fixtureTeams().player;
+  private party: Party | null = null;
+  private format: BattleFormat = 'singles';
+
+  respond(command: BattleCommand): BattleView {
+    if (command.type === 'prepare') {
+      const format = command.format ?? this.format;
+      if (command.party !== undefined) {
+        this.playerTeam = command.party ? prepareParty(command.party, format) : fixtureTeams().player;
+        this.party = command.party;
+      }
+      this.format = format;
+      this.battle?.destroy();
+      this.battle = null;
+    } else {
+      if (command.revision !== this.revision) throw new Error('현재 턴에서 다시 선택해 주세요.');
+      if (command.type === 'start') this.start(command.picks);
+      else this.act(command);
+    }
+    this.revision += 1;
+    return this.readView();
+  }
+
+  private start(picks: number[]) {
+    if (this.battle) throw new Error('진행 중인 경기가 있습니다.');
+    const player = structuredClone(this.playerTeam);
+    const { opponent } = fixtureTeams();
+    const rule = battleFormats[this.format];
+    if (new Set(picks).size !== rule.picks || picks.length !== rule.picks ||
+        picks.some(index => !Number.isInteger(index) || index < 0 || index >= player.length)) {
+      throw new Error(`선출할 포켓몬 ${rule.picks}마리를 골라 주세요.`);
+    }
+
+    const format = Dex.formats.get(rule.id);
+    if (!format.exists || format.mod !== 'champions' || format.gameType !== this.format) {
+      throw new Error(`챔피언스 M-D ${rule.label} 규칙을 불러올 수 없습니다.`);
+    }
+    validateBattleTeam(player, this.format);
+    validateBattleTeam(opponent, this.format);
+
+    const battle = new Battle({
+      formatid: format.id,
+      p1: { name: '플레이어', team: player },
+      p2: { name: '연습 상대', team: opponent },
+    });
+    try {
+      this.choose(battle, `team ${picks.map(index => index + 1).join(', ')}`);
+    } catch (error) {
+      battle.destroy();
+      throw error;
+    }
+    this.battle = battle;
+  }
+
+  private act(command: Extract<BattleCommand, { type: 'submit' | 'forfeit' }>) {
+    const battle = this.battle;
+    if (!battle || battle.ended) throw new Error('진행 중인 경기가 없습니다.');
+    if (command.type === 'forfeit') {
+      battle.lose('p1');
+      return;
+    }
+    this.choose(battle, encodeActions(this.readField(battle), command.actions));
+  }
+
+  private choose(battle: Battle, choice: string) {
+    if (!battle.p1.choose(choice) || !battle.p1.isChoiceDone()) {
+      throw new Error('엔진이 해당 행동을 거부했습니다. 다시 선택해 주세요.');
+    }
+    battle.p2.autoChoose();
+    battle.commitChoices();
+
+    while (!battle.ended && battle.requestState === 'switch' && battle.p1.activeRequest?.wait) {
+      battle.p2.autoChoose();
+      battle.commitChoices();
+    }
+    if (!battle.ended && battle.turn > turnLimit) battle.tie();
+  }
+
+  private readView(): BattleView {
+    if (this.battle) return this.readField(this.battle);
+    return {
+      phase: 'selection',
+      format: this.format,
+      revision: this.revision,
+      roster: this.playerTeam.map((set, index) => ({
+        name: displayName(set.species), moves: set.moves.map(displayName), label: this.party?.slots[index].name,
+      })),
+      partyName: this.party?.name ?? '기본 연습 파티',
+    };
+  }
+
+  private readField(battle: Battle): FieldView {
+    const request = battle.p1.activeRequest;
+    const active = request && 'active' in request ? request.active : [];
+    const forced = request && 'forceSwitch' in request ? request.forceSwitch ?? [] : [];
+    const bench = battle.ended ? [] : battle.p1.pokemon.flatMap((pokemon, index) =>
+      pokemon.isActive || pokemon.fainted ? [] : [{ ...fighter(pokemon), slot: index + 1 }]);
+    const megaUsed = battle.p1.pokemon.some(pokemon => pokemon.species.isMega);
+    const player = battle.p1.active.map((pokemon, position): ActiveSlot => {
+      const input = active[position];
+      const canAct = Boolean(input && pokemon && !pokemon.fainted && !pokemon.volatiles.commanding);
+      return {
+        fighter: pokemon ? fighter(pokemon) : null,
+        required: Boolean(forced[position]) || canAct,
+        moves: !canAct ? [] : input.moves.flatMap((move, index) => move.disabled ? [] : [{
+          slot: index + 1,
+          name: displayName(move.move),
+          pp: move.pp,
+          targets: targetsFor(battle, pokemon, move.target ?? battle.dex.moves.get(move.id).target),
+        }]),
+        canSwitch: bench.length > 0 && (Boolean(forced[position]) || (canAct && !input.trapped)),
+        canMega: canAct && !megaUsed && Boolean(input.canMegaEvo),
+      };
+    });
+
+    return {
+      phase: battle.ended ? 'finished' : battle.requestState === 'switch' ? 'replacement' : 'actions',
+      format: this.format,
+      revision: this.revision,
+      turn: Math.min(battle.turn, turnLimit),
+      player,
+      opponent: battle.p2.active.map(pokemon => pokemon ? {
+        name: displayName(pokemon.species.name), hpPercent: Math.ceil(100 * pokemon.hp / pokemon.maxhp), status: pokemon.status,
+      } : null),
+      bench,
+      replacements: Math.min(forced.filter(Boolean).length, bench.length),
+      outcome: battle.ended ? !battle.winner ? '무승부' : battle.winner === battle.p1.name ? '승리' : '패배' : null,
+      log: recentEvents(battle),
+    };
+  }
+}

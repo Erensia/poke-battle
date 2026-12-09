@@ -105,6 +105,17 @@ test('샘플과 파티를 다시 불러오고 저장한 파티로 싱글을 완�
     else if (!await done.isVisible()) await moves.getByRole('button').first().click();
   }
   await expect(done).toBeVisible();
+  await singles.getByRole('button', { name: '파티·형식 변경' }).click();
+  await page.getByRole('group', { name: '배틀 형식' }).getByRole('button', { name: '더블배틀' }).click();
+  const doubles = page.getByRole('region', { name: '더블배틀' });
+  await doubles.getByRole('button', { name: '선출 준비' }).click();
+  const doubleRoster = doubles.getByRole('group', { name: '선출 후보' });
+  for (const name of ['선발 리자몽', '라이츄 샘플', '피카츄 샘플', '망나뇽 샘플']) {
+    await doubleRoster.getByRole('button', { name }).click();
+  }
+  await doubles.getByRole('button', { name: '배틀 시작 (4/4)' }).click();
+  await expect(doubles.getByRole('group', { name: '아군 A · 리자몽' }).getByRole('button', { name: '화염방사' })).toBeVisible();
+  await expect(doubles.getByRole('group', { name: '아군 B · 라이츄' })).toBeVisible();
 });
 
 test('호환되지 않는 기술과 포인트 배분, 참가할 수 없는 파티를 거부한다', async ({ page }) => {

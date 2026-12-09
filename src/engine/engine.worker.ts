@@ -4,22 +4,22 @@ import type { DexCatalog } from '../dex.ts';
 import { getCatalog, validateBuild } from './catalog.ts';
 import { getDexCatalog } from './dex-catalog.ts';
 import { registerChampions } from './register-champions.ts';
-import { SinglesSession, type SinglesCommand, type SinglesView } from './singles.ts';
+import { BattleSession, type BattleCommand, type BattleView } from './battle.ts';
 import { verifyEngine } from './verify.ts';
 
-export type EngineCommand = { type: 'verify' } | { type: 'catalog' } | { type: 'dex' } | { type: 'validate-build'; build: Build } | SinglesCommand;
+export type EngineCommand = { type: 'verify' } | { type: 'catalog' } | { type: 'dex' } | { type: 'validate-build'; build: Build } | BattleCommand;
 export type EngineResponse =
   | { type: 'verification'; matches: ReturnType<typeof verifyEngine> }
   | { type: 'catalog'; catalog: Catalog }
   | { type: 'dex'; catalog: DexCatalog }
   | { type: 'build'; labels: BuildLabels }
-  | { type: 'singles'; view: SinglesView }
+  | { type: 'battle'; view: BattleView }
   | { type: 'error'; error: string };
 export type EngineRequest = { id: number; command: EngineCommand };
 export type EngineReply = { id: number; response: EngineResponse };
 
 const worker = self as unknown as DedicatedWorkerGlobalScope;
-const singles = new SinglesSession();
+const battle = new BattleSession();
 
 function run(command: EngineCommand): EngineResponse {
   switch (command.type) {
@@ -27,7 +27,7 @@ function run(command: EngineCommand): EngineResponse {
     case 'catalog': return { type: 'catalog', catalog: getCatalog() };
     case 'dex': return { type: 'dex', catalog: getDexCatalog() };
     case 'validate-build': return { type: 'build', labels: validateBuild(command.build) };
-    default: return { type: 'singles', view: singles.respond(command) };
+    default: return { type: 'battle', view: battle.respond(command) };
   }
 }
 

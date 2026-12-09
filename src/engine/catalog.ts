@@ -1,7 +1,7 @@
 import { Dex, TeamValidator, toID, type PokemonSet } from '@pkmn/sim';
 import { getBuildIssues, partyIssues, type Build, type BuildLabels, type Catalog, type Option, type Party } from '../builds.ts';
 import { fixtureTeams } from './fixtures.ts';
-import { championsSingles } from './formats.ts';
+import { battleFormats, championsSingles, type BattleFormat } from './formats.ts';
 import { displayName } from './names.ts';
 
 let catalog: Catalog | undefined;
@@ -69,7 +69,7 @@ export function validateBuild(build: Build): BuildLabels {
   };
 }
 
-export function prepareParty(party: Party) {
+export function prepareParty(party: Party, format: BattleFormat) {
   const issues = partyIssues(party.slots, getCatalog());
   if (issues.length) throw new Error(issues.join('\n'));
   const team = party.slots.map(({ build }, index) => {
@@ -77,11 +77,11 @@ export function prepareParty(party: Party) {
     if (buildIssues.length) throw new Error(`${index + 1}번 슬롯 · ${buildIssues.join(' ')}`);
     return battleSet(build);
   });
-  validateBattleTeam(team);
+  validateBattleTeam(team, format);
   return team;
 }
 
-export function validateBattleTeam(team: PokemonSet[]) {
-  const problems = TeamValidator.get(championsSingles).validateTeam(structuredClone(team));
+export function validateBattleTeam(team: PokemonSet[], format: BattleFormat) {
+  const problems = TeamValidator.get(battleFormats[format].id).validateTeam(structuredClone(team));
   if (problems?.length) throw new Error(`참가할 수 없는 편성입니다.\n${explain(problems).join('\n')}`);
 }

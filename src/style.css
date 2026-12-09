@@ -114,6 +114,14 @@ fieldset {
   margin-bottom: 0.6rem;
 }
 
+.turn-slot > .choice-field, .turn-slot > .mega-option, .turn-slot > button {
+  margin-top: 0.5rem;
+}
+
+.forfeit-button {
+  margin-left: 0.5rem;
+}
+
 .secondary {
   background: #2b344a;
   color: inherit;
