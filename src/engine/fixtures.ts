@@ -1,4 +1,5 @@
-import type { PokemonSet } from '@pkmn/sim';
+import { PRNG, type PokemonSet } from '@pkmn/sim';
+import type { StreakRound } from '../streak.ts';
 
 function makeSet(species: string, ability: string, moves: string[], item = ''): PokemonSet {
   return {
@@ -44,6 +45,39 @@ export function practiceOpponent() {
     makeSet('Snorlax', 'Thick Fat', ['Body Slam', 'High Horsepower', 'Rest', 'Protect'], 'Leftovers'),
     makeSet('Lucario', 'Inner Focus', ['Aura Sphere', 'Flash Cannon', 'Dark Pulse', 'Protect'], 'Life Orb'),
   ];
+}
+
+const streakOpponents = [
+  { name: '수비 팀', build: practiceOpponent },
+  { name: '속공 팀', build: () => [
+    makeSet('Charizard', 'Blaze', ['Flamethrower', 'Air Slash', 'Solar Beam', 'Protect'], 'Charizardite Y'),
+    makeSet('Raichu', 'Static', ['Thunderbolt', 'Volt Switch', 'Fake Out', 'Protect'], 'Focus Sash'),
+    makeSet('Pikachu', 'Static', ['Thunderbolt', 'Quick Attack', 'Grass Knot', 'Protect'], 'Light Ball'),
+    makeSet('Dragonite', 'Inner Focus', ['Dragon Claw', 'Extreme Speed', 'Earthquake', 'Protect'], 'Lum Berry'),
+    makeSet('Scizor', 'Technician', ['Bullet Punch', 'X-Scissor', 'Swords Dance', 'Protect'], 'Scizorite'),
+    makeSet('Gengar', 'Cursed Body', ['Shadow Ball', 'Sludge Bomb', 'Thunderbolt', 'Protect'], 'Life Orb'),
+  ] },
+  { name: '교체 팀', build: () => [
+    makeSet('Charizard', 'Blaze', ['Flamethrower', 'Air Slash', 'Dragon Pulse', 'Protect'], 'Charizardite X'),
+    makeSet('Venusaur', 'Overgrow', ['Sludge Bomb', 'Energy Ball', 'Earth Power', 'Protect'], 'Venusaurite'),
+    makeSet('Gyarados', 'Intimidate', ['Waterfall', 'Crunch', 'Dragon Dance', 'Protect'], 'Sitrus Berry'),
+    makeSet('Raichu', 'Static', ['Thunderbolt', 'Volt Switch', 'Fake Out', 'Protect'], 'Focus Sash'),
+    makeSet('Scizor', 'Technician', ['Bullet Punch', 'U-turn', 'Swords Dance', 'Protect'], 'Leftovers'),
+    makeSet('Lucario', 'Inner Focus', ['Aura Sphere', 'Flash Cannon', 'Dark Pulse', 'Protect'], 'Life Orb'),
+  ] },
+];
+
+export function streakSeed({ runSeed, round }: StreakRound, stream: number): ReturnType<typeof PRNG.generateSeed> {
+  return `${runSeed >>> 16},${runSeed & 0xffff},${round & 0xffff},${(round >>> 16) + stream}`;
+}
+
+export function streakOpponent(round: StreakRound) {
+  const count = streakOpponents.length;
+  const rng = new PRNG(streakSeed({ ...round, round: 0 }, 1));
+  const first = rng.random(count);
+  const step = rng.random(1, count);
+  const rival = streakOpponents[(first + (round.round - 1) * step) % count];
+  return { name: rival.name, team: rival.build() };
 }
 
 export function invalidTeams() {

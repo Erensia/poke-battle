@@ -1,15 +1,16 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { DamagePanel, type OpponentAssumptions } from './damage-panel.tsx';
 import type { BattleCommand, BattleView, FieldView, SlotAction } from './engine/battle.ts';
 import type { EngineClient } from './engine/client.ts';
 import { battleFormats } from './engine/formats.ts';
 import { ChoiceField } from './library-ui.tsx';
+import { matchOutcomeLabels } from './streak.ts';
 
 const statuses: Record<string, string> = {
   brn: '화상', par: '마비', slp: '잠듦', frz: '얼음', psn: '독', tox: '맹독',
 };
 
-type Props = { engine: EngineClient; view: BattleView; busy: boolean; send: (command: BattleCommand) => void };
+type Props = { engine: EngineClient; view: BattleView; busy: boolean; send: (command: BattleCommand) => void; resultActions?: ReactNode };
 type ActionProps = {
   view: FieldView; busy: boolean; submit: (actions: SlotAction[]) => void;
   analysis: Omit<React.ComponentProps<typeof DamagePanel>, 'view' | 'busy' | 'drafts'>;
@@ -176,7 +177,7 @@ function Field({ view }: { view: FieldView }) {
   );
 }
 
-export function BattlePanel({ engine, view, busy, send }: Props) {
+export function BattlePanel({ engine, view, busy, send, resultActions }: Props) {
   const [picks, setPicks] = useState<number[]>([]);
   const [analysisOpen, setAnalysisOpen] = useState(false);
   const [assumptions, setAssumptions] = useState<Record<string, OpponentAssumptions>>({});
@@ -214,10 +215,10 @@ export function BattlePanel({ engine, view, busy, send }: Props) {
   const Actions = view.format === 'singles' ? SingleActions : DoubleActions;
   return (
     <>
-      <h3 aria-live="polite">{view.outcome ? `경기 종료 · ${view.outcome}` : `${view.turn}턴`}</h3>
+      <h3 aria-live="polite">{view.result ? `경기 종료 · ${matchOutcomeLabels[view.result]}` : `${view.turn}턴`}</h3>
       <Field view={view} />
       {view.phase === 'finished' ? (
-        <button type="button" disabled={busy} onClick={() => {
+        resultActions ?? <button type="button" disabled={busy} onClick={() => {
           setPicks([]);
           setAnalysisOpen(false);
           setAssumptions({});

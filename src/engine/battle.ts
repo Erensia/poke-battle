@@ -1,9 +1,10 @@
 import { Battle, Dex, PRNG, extractChannelMessages } from '@pkmn/sim';
 import type { Party } from '../builds.ts';
+import type { MatchOutcome, StreakRound } from '../streak.ts';
 import { AiDecisionError, chooseAiAction } from './ai-policy.ts';
 import { prepareParty, validateBattleTeam } from './catalog.ts';
 import { analysisOptions, previewDamage, type AnalysisOptionsRequest, type AnalysisRequest } from './damage-preview.ts';
-import { fixtureTeams, practiceOpponent } from './fixtures.ts';
+import { fixtureTeams, practiceOpponent, streakOpponent, streakSeed } from './fixtures.ts';
 import { battleFormats, type BattleFormat } from './formats.ts';
 import { displayName } from './names.ts';
 
@@ -16,7 +17,7 @@ export type SlotAction = { position: number } & (
 );
 
 export type BattleCommand =
-  | { type: 'prepare'; party?: Party | null; format?: BattleFormat }
+  | { type: 'prepare'; party?: Party | null; format?: BattleFormat; streak?: StreakRound | null }
   | { type: 'start'; revision: number; picks: number[] }
   | { type: 'submit'; revision: number; actions: SlotAction[] }
   | { type: 'forfeit'; revision: number };
@@ -30,7 +31,7 @@ export type ActiveSlot = {
   canMega: boolean;
 };
 
-type ViewInfo = { revision: number; format: BattleFormat };
+type ViewInfo = { revision: number; format: BattleFormat; opponentName?: string };
 export type FieldView = ViewInfo & {
   phase: 'actions' | 'replacement' | 'finished';
   turn: number;
@@ -38,7 +39,8 @@ export type FieldView = ViewInfo & {
   opponent: ({ name: string; hpPercent: number; status: string } | null)[];
   bench: (Fighter & { slot: number })[];
   replacements: number;
-  outcome: '승리' | '패배' | '무승부' | null;
+  battleId: string;
+  result: MatchOutcome | null;
   log: string[];
 };
 export type BattleView = FieldView | (ViewInfo & {
@@ -122,6 +124,10 @@ export class BattleSession {
   private playerTeam = fixtureTeams().player;
   private party: Party | null = null;
   private format: BattleFormat = 'singles';
+  private streak?: StreakRound;
+  private opponent?: ReturnType<typeof streakOpponent>;
+  private battleId = '';
+  private forfeited = false;
   private aiSeed = PRNG.generateSeed();
   private notice?: string;
 
@@ -148,6 +154,10 @@ export class BattleSession {
         this.playerTeam = command.party ? prepareParty(command.party, format) : fixtureTeams().player;
         this.party = command.party;
       }
+      if (command.streak !== undefined) {
+        this.streak = command.streak ?? undefined;
+        this.opponent = this.streak && streakOpponent(this.streak);
+      }
       this.format = format;
       this.battle?.destroy();
       this.battle = null;
@@ -170,7 +180,7 @@ export class BattleSession {
   private start(picks: number[]) {
     if (this.battle) throw new Error('진행 중인 경기가 있습니다.');
     const player = structuredClone(this.playerTeam);
-    const opponent = practiceOpponent();
+    const opponent = this.opponent ? structuredClone(this.opponent.team) : practiceOpponent();
     const rule = battleFormats[this.format];
     if (new Set(picks).size !== rule.picks || picks.length !== rule.picks ||
         picks.some(index => !Number.isInteger(index) || index < 0 || index >= player.length)) {
@@ -186,16 +196,19 @@ export class BattleSession {
 
     const battle = new Battle({
       formatid: format.id,
+      seed: this.streak && streakSeed(this.streak, 2),
       p1: { name: '플레이어', team: player },
-      p2: { name: '연습 상대', team: opponent },
+      p2: { name: this.opponent?.name ?? '연습 상대', team: opponent },
     });
-    this.aiSeed = PRNG.generateSeed();
+    this.aiSeed = this.streak ? streakSeed(this.streak, 3) : PRNG.generateSeed();
     try {
       this.choose(battle, `team ${picks.map(index => index + 1).join(', ')}`);
     } catch (error) {
       battle.destroy();
       throw error;
     }
+    this.battleId = crypto.randomUUID();
+    this.forfeited = false;
     this.battle = battle;
   }
 
@@ -204,6 +217,7 @@ export class BattleSession {
     if (!battle || battle.ended) throw new Error('진행 중인 경기가 없습니다.');
     if (command.type === 'forfeit') {
       battle.lose('p1');
+      this.forfeited = true;
       return;
     }
     this.choose(battle, encodeActions(this.readField(battle), command.actions));
@@ -235,6 +249,7 @@ export class BattleSession {
         name: displayName(set.species), moves: set.moves.map(displayName), label: this.party?.slots[index].name,
       })),
       partyName: this.party?.name ?? '기본 연습 파티',
+      opponentName: this.opponent?.name,
       notice: this.notice,
     };
   }
@@ -266,7 +281,9 @@ export class BattleSession {
     return {
       phase: battle.ended ? 'finished' : battle.requestState === 'switch' ? 'replacement' : 'actions',
       format: this.format,
+      opponentName: this.opponent?.name,
       revision: this.revision,
+      battleId: this.battleId,
       turn: Math.min(battle.turn, turnLimit),
       player,
       opponent: battle.p2.active.map(pokemon => pokemon ? {
@@ -274,8 +291,14 @@ export class BattleSession {
       } : null),
       bench,
       replacements: Math.min(forced.filter(Boolean).length, bench.length),
-      outcome: battle.ended ? !battle.winner ? '무승부' : battle.winner === battle.p1.name ? '승리' : '패배' : null,
+      result: battle.ended ? this.matchOutcome(battle) : null,
       log: recentEvents(battle),
     };
+  }
+
+  private matchOutcome(battle: Battle): MatchOutcome {
+    if (this.streak && this.forfeited) return 'forfeit';
+    if (!battle.winner) return 'draw';
+    return battle.winner === battle.p1.name ? 'win' : 'loss';
   }
 }

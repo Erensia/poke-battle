@@ -65,7 +65,7 @@ test('샘플과 파티를 다시 불러오고 저장한 파티로 싱글을 완�
 
   // 이전 버전에서 저장한 영어 표시명으로 복원해 기존 데이터도 한국어로 보이는지 확인한다.
   await page.evaluate(() => new Promise<void>((resolve, reject) => {
-    const open = indexedDB.open('poke-battle', 1);
+    const open = indexedDB.open('poke-battle');
     open.onerror = () => reject(open.error);
     open.onsuccess = () => {
       const db = open.result;
