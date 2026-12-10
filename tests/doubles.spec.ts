@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('더블에서 4마리를 선출하고 두 슬롯의 행동과 대상을 함께 확정해 완주한다', async ({ page }) => {
+  test.setTimeout(45_000);
   await page.goto('/battle/setup');
   await page.getByRole('group', { name: '배틀 형식' }).getByRole('button', { name: '더블배틀' }).click();
   const doubles = page.getByRole('region', { name: '더블배틀' });
@@ -29,10 +30,10 @@ test('더블에서 4마리를 선출하고 두 슬롯의 행동과 대상을 함
   await expect(doubles.getByRole('heading', { name: '1턴' })).toBeVisible();
   await confirm.click();
   await expect(field.getByText('메가리자몽Y')).toBeVisible();
-  await expect(doubles.getByText(/화염방사 → 거북왕/)).toBeVisible();
+  await expect(doubles.getByText(/화염방사 →/)).toBeVisible();
 
   const done = doubles.getByRole('heading', { name: /경기 종료 · (승리|패배|무승부)/ });
-  for (let turns = 0; turns < 15 && !await done.isVisible(); turns += 1) {
+  for (let turns = 0; turns < 30 && !await done.isVisible(); turns += 1) {
     await expect(doubles).toHaveAttribute('aria-busy', 'false');
     if (await done.isVisible()) break;
     const choices = doubles.getByRole('group', { name: /^아군 [AB] ·/ });

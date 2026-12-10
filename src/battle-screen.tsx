@@ -68,6 +68,7 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
       <section aria-labelledby="battle-heading" aria-busy={pending !== null && pending !== 'verify'}>
         <h2 id="battle-heading">{rules.label}</h2>
         <p>파티에서 {rules.picks}마리를 선출해 연습 상대와 대전합니다. 100턴까지 승부가 나지 않으면 무승부로 끝납니다.</p>
+        {(!battle || battle.phase === 'selection') && <p>연습 상대 AI는 내 파티 전체와 확정한 선출·행동을 보고 대응합니다.</p>}
         {battle ? (
           <>
             <BattlePanel engine={engine} view={battle} busy={pending !== null} send={send} />
@@ -105,6 +106,7 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
           </div>
         )}
         {error?.area === 'battle' && <p role="alert" className="feedback">{error.message}</p>}
+        {(pending === 'start' || pending === 'submit') && <p role="status">연습 상대가 행동을 고르고 있습니다.</p>}
       </section>
 
       <section aria-labelledby="verify-heading">

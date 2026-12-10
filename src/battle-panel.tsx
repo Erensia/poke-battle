@@ -149,7 +149,7 @@ function Field({ view }: { view: FieldView }) {
       {view.player.map(({ fighter }, index) => {
         const label = doubles ? `아군 ${index === 0 ? 'A' : 'B'}` : '아군';
         return (
-          <div key={label}>
+          <div key={label} role="group" aria-label={label}>
             <span>{label}</span>
             <strong>{fighter?.name ?? '빈 자리'}</strong>
             {fighter && <>
@@ -162,7 +162,7 @@ function Field({ view }: { view: FieldView }) {
       {view.opponent.map((fighter, index) => {
         const label = doubles ? `상대 ${index === 0 ? 'A' : 'B'}` : '상대';
         return (
-          <div key={label}>
+          <div key={label} role="group" aria-label={label}>
             <span>{label}</span>
             <strong>{fighter?.name ?? '빈 자리'}</strong>
             {fighter && <>
@@ -187,6 +187,7 @@ export function BattlePanel({ engine, view, busy, send }: Props) {
     return (
       <>
         <h3>{view.partyName}</h3>
+        {view.notice && <p role="alert">{view.notice}</p>}
         <p>{rules.active === 1 ? '첫 번째 포켓몬이 선발입니다.' : '처음 고른 2마리가 선발입니다.'}</p>
         <div className="roster" aria-label="선출 후보" role="group">
           {view.roster.map((pokemon, index) => {

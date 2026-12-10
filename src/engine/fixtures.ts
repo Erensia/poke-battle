@@ -35,6 +35,17 @@ export function fixtureTeams() {
   return { player, opponent };
 }
 
+export function practiceOpponent() {
+  return [
+    makeSet('Venusaur', 'Overgrow', ['Sludge Bomb', 'Energy Ball', 'Earth Power', 'Protect'], 'Venusaurite'),
+    makeSet('Blastoise', 'Torrent', ['Surf', 'Ice Beam', 'Aura Sphere', 'Protect'], 'Blastoisinite'),
+    makeSet('Gyarados', 'Intimidate', ['Waterfall', 'Crunch', 'Dragon Dance', 'Protect'], 'Sitrus Berry'),
+    makeSet('Machamp', 'No Guard', ['Brick Break', 'Stone Edge', 'Knock Off', 'Bullet Punch'], 'Assault Vest'),
+    makeSet('Snorlax', 'Thick Fat', ['Body Slam', 'High Horsepower', 'Rest', 'Protect'], 'Leftovers'),
+    makeSet('Lucario', 'Inner Focus', ['Aura Sphere', 'Flash Cannon', 'Dark Pulse', 'Protect'], 'Life Orb'),
+  ];
+}
+
 export function invalidTeams() {
   const { player } = fixtureTeams();
   return [

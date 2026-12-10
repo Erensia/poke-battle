@@ -57,7 +57,7 @@ test('M-D 싱글에서 선출하고 메가진화한 뒤 경기를 마친다', as
   await expect(start).toBeDisabled();
 });
 
-test('볼트체인지의 강제 교체가 끝나면 기술 선택으로 돌아간다', async ({ page }) => {
+test('싱글에서 강제 교체가 끝나면 기술 선택으로 돌아간다', async ({ page }) => {
   await page.goto('/');
   const singles = page.getByRole('region', { name: '싱글배틀' });
   await singles.getByRole('button', { name: '선출 준비' }).click();
@@ -66,10 +66,13 @@ test('볼트체인지의 강제 교체가 끝나면 기술 선택으로 돌아�
     await roster.getByRole('button', { name: pokemon }).click();
   }
   await singles.getByRole('button', { name: '배틀 시작' }).click();
-  await singles.getByRole('button', { name: '볼트체인지' }).click();
-  await singles.getByRole('button', { name: '기술 확정' }).click();
-
   const replacement = singles.getByRole('group', { name: '교체할 포켓몬을 선택해 주세요' });
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    await expect(singles).toHaveAttribute('aria-busy', 'false');
+    if (await replacement.isVisible()) break;
+    await singles.getByRole('button', { name: '볼트체인지' }).click();
+    await singles.getByRole('button', { name: '기술 확정' }).click();
+  }
   await replacement.getByRole('button', { name: '리자몽' }).click();
   await expect(replacement).toHaveCount(0);
   await expect(singles.getByRole('button', { name: '화염방사' })).toBeVisible();

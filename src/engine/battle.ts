@@ -1,8 +1,9 @@
-import { Battle, Dex, extractChannelMessages } from '@pkmn/sim';
+import { Battle, Dex, PRNG, extractChannelMessages } from '@pkmn/sim';
 import type { Party } from '../builds.ts';
+import { AiDecisionError, chooseAiAction } from './ai-policy.ts';
 import { prepareParty, validateBattleTeam } from './catalog.ts';
 import { analysisOptions, previewDamage, type AnalysisOptionsRequest, type AnalysisRequest } from './damage-preview.ts';
-import { fixtureTeams } from './fixtures.ts';
+import { fixtureTeams, practiceOpponent } from './fixtures.ts';
 import { battleFormats, type BattleFormat } from './formats.ts';
 import { displayName } from './names.ts';
 
@@ -44,6 +45,7 @@ export type BattleView = FieldView | (ViewInfo & {
   phase: 'selection';
   roster: { name: string; moves: string[]; label?: string }[];
   partyName: string;
+  notice?: string;
 });
 
 type Pokemon = Battle['p1']['pokemon'][number];
@@ -120,6 +122,8 @@ export class BattleSession {
   private playerTeam = fixtureTeams().player;
   private party: Party | null = null;
   private format: BattleFormat = 'singles';
+  private aiSeed = PRNG.generateSeed();
+  private notice?: string;
 
   analysisOptions(request: AnalysisOptionsRequest) {
     return analysisOptions(this.analysisBattle(request.revision), request);
@@ -137,6 +141,7 @@ export class BattleSession {
   }
 
   respond(command: BattleCommand): BattleView {
+    this.notice = undefined;
     if (command.type === 'prepare') {
       const format = command.format ?? this.format;
       if (command.party !== undefined) {
@@ -148,8 +153,15 @@ export class BattleSession {
       this.battle = null;
     } else {
       if (command.revision !== this.revision) throw new Error('현재 턴에서 다시 선택해 주세요.');
-      if (command.type === 'start') this.start(command.picks);
-      else this.act(command);
+      try {
+        if (command.type === 'start') this.start(command.picks);
+        else this.act(command);
+      } catch (error) {
+        if (!(error instanceof AiDecisionError)) throw error;
+        this.battle?.destroy();
+        this.battle = null;
+        this.notice = error.message;
+      }
     }
     this.revision += 1;
     return this.readView();
@@ -158,7 +170,7 @@ export class BattleSession {
   private start(picks: number[]) {
     if (this.battle) throw new Error('진행 중인 경기가 있습니다.');
     const player = structuredClone(this.playerTeam);
-    const { opponent } = fixtureTeams();
+    const opponent = practiceOpponent();
     const rule = battleFormats[this.format];
     if (new Set(picks).size !== rule.picks || picks.length !== rule.picks ||
         picks.some(index => !Number.isInteger(index) || index < 0 || index >= player.length)) {
@@ -177,6 +189,7 @@ export class BattleSession {
       p1: { name: '플레이어', team: player },
       p2: { name: '연습 상대', team: opponent },
     });
+    this.aiSeed = PRNG.generateSeed();
     try {
       this.choose(battle, `team ${picks.map(index => index + 1).join(', ')}`);
     } catch (error) {
@@ -200,12 +213,14 @@ export class BattleSession {
     if (!battle.p1.choose(choice) || !battle.p1.isChoiceDone()) {
       throw new Error('엔진이 해당 행동을 거부했습니다. 다시 선택해 주세요.');
     }
-    battle.p2.autoChoose();
-    battle.commitChoices();
-
-    while (!battle.ended && battle.requestState === 'switch' && battle.p1.activeRequest?.wait) {
-      battle.p2.autoChoose();
-      battle.commitChoices();
+    try {
+      do {
+        const response = chooseAiAction(battle, this.aiSeed);
+        if (response && (!battle.p2.choose(response) || !battle.p2.isChoiceDone())) throw new AiDecisionError();
+        battle.commitChoices();
+      } while (!battle.ended && battle.requestState === 'switch' && battle.p1.activeRequest?.wait);
+    } catch (error) {
+      throw new AiDecisionError(error);
     }
     if (!battle.ended && battle.turn > turnLimit) battle.tie();
   }
@@ -220,6 +235,7 @@ export class BattleSession {
         name: displayName(set.species), moves: set.moves.map(displayName), label: this.party?.slots[index].name,
       })),
       partyName: this.party?.name ?? '기본 연습 파티',
+      notice: this.notice,
     };
   }
 

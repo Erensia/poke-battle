@@ -6,9 +6,6 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
-    "paths": {
-      "@pkmn/mods/champions": ["./node_modules/@pkmn/mods/build/champions/index.d.ts"]
-    },
     "allowImportingTsExtensions": true,
     "jsx": "react-jsx",
     "strict": true,
