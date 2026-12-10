@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('더블에서 4마리를 선출하고 두 슬롯의 행동과 대상을 함께 확정해 완주한다', async ({ page }) => {
   test.setTimeout(45_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/battle/setup');
   await page.getByRole('group', { name: '배틀 형식' }).getByRole('button', { name: '더블배틀' }).click();
   const doubles = page.getByRole('region', { name: '더블배틀' });
@@ -15,6 +16,8 @@ test('더블에서 4마리를 선출하고 두 슬롯의 행동과 대상을 함
 
   const field = doubles.getByRole('group', { name: '배틀 필드' });
   await expect(field.getByRole('progressbar')).toHaveCount(4);
+  await expect(field.getByRole('img')).toHaveCount(4);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   const slotA = doubles.getByRole('group', { name: '아군 A · 리자몽' });
   const slotB = doubles.getByRole('group', { name: '아군 B · 라이츄' });
   await slotA.getByRole('button', { name: /피카츄.*교체/ }).click();
@@ -30,6 +33,7 @@ test('더블에서 4마리를 선출하고 두 슬롯의 행동과 대상을 함
   await expect(doubles.getByRole('heading', { name: '1턴' })).toBeVisible();
   await confirm.click();
   await expect(field.getByText('메가리자몽Y')).toBeVisible();
+  await expect(doubles.getByRole('button', { name: '연출 건너뛰기' })).toHaveCount(0);
   await expect(doubles.getByText(/화염방사 →/)).toBeVisible();
 
   const done = doubles.getByRole('heading', { name: /경기 종료 · (승리|패배|무승부)/ });

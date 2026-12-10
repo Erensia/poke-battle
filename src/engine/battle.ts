@@ -1,10 +1,14 @@
-import { Battle, Dex, PRNG, extractChannelMessages } from '@pkmn/sim';
+import { Battle, Dex, PRNG, extractChannelMessages, type PokemonSet } from '@pkmn/sim';
 import type { Party } from '../builds.ts';
+import type { RankRound } from '../rank.ts';
 import type { MatchOutcome, StreakRound } from '../streak.ts';
+import type { TournamentOpponentId } from '../tournament.ts';
 import { AiDecisionError, chooseAiAction } from './ai-policy.ts';
+import { megaSlots, type BattleForm, type MegaEvolution, type moveCategories } from './battle-display.ts';
 import { prepareParty, validateBattleTeam } from './catalog.ts';
 import { analysisOptions, previewDamage, type AnalysisOptionsRequest, type AnalysisRequest } from './damage-preview.ts';
-import { fixtureTeams, practiceOpponent, streakOpponent, streakSeed } from './fixtures.ts';
+import { readFieldEffects, type FieldEffect } from './field-effects.ts';
+import { fixtureTeams, practiceOpponent, rankOpponent, roundSeed, streakOpponent, tournamentOpponent } from './fixtures.ts';
 import { battleFormats, type BattleFormat } from './formats.ts';
 import { displayName } from './names.ts';
 
@@ -16,17 +20,28 @@ export type SlotAction = { position: number } & (
   | { type: 'pass' }
 );
 
+type ModeMatch = { mode: 'streak' } & StreakRound
+  | { mode: 'rank' } & RankRound
+  | { mode: 'tournament'; opponentId: TournamentOpponentId } & StreakRound;
+
 export type BattleCommand =
-  | { type: 'prepare'; party?: Party | null; format?: BattleFormat; streak?: StreakRound | null }
+  | { type: 'prepare'; party?: Party | null; format?: BattleFormat; match?: ModeMatch | null }
   | { type: 'start'; revision: number; picks: number[] }
   | { type: 'submit'; revision: number; actions: SlotAction[] }
   | { type: 'forfeit'; revision: number };
 
-type Fighter = { name: string; hp: number; maxHp: number; status: string };
+type Fighter = BattleForm & { hp: number; maxHp: number; status: string; stats: Pick<Pokemon['storedStats'], 'atk' | 'def' | 'spa' | 'spd' | 'spe'> };
+export type MoveChoice = {
+  slot: number;
+  name: string;
+  pp?: number;
+  details?: { type: string; category: keyof typeof moveCategories; accuracy: number | true };
+  targets: { location: number; label: string }[];
+};
 export type ActiveSlot = {
   fighter: Fighter | null;
   required: boolean;
-  moves: { slot: number; name: string; pp?: number; targets: { location: number; label: string }[] }[];
+  moves: MoveChoice[];
   canSwitch: boolean;
   canMega: boolean;
 };
@@ -36,12 +51,14 @@ export type FieldView = ViewInfo & {
   phase: 'actions' | 'replacement' | 'finished';
   turn: number;
   player: ActiveSlot[];
-  opponent: ({ name: string; hpPercent: number; status: string } | null)[];
+  opponent: (BattleForm & { hpPercent: number; status: string } | null)[];
   bench: (Fighter & { slot: number })[];
   replacements: number;
   battleId: string;
   result: MatchOutcome | null;
   log: string[];
+  megaEvolutions: MegaEvolution[];
+  effects: FieldEffect[];
 };
 export type BattleView = FieldView | (ViewInfo & {
   phase: 'selection';
@@ -67,8 +84,12 @@ function recentEvents(battle: Battle) {
   }).slice(-8);
 }
 
+function battleForm({ species }: Pokemon): BattleForm {
+  return { formId: species.id, name: displayName(species.name), types: [...species.types], mega: Boolean(species.isMega) };
+}
+
 function fighter(pokemon: Pokemon): Fighter {
-  return { name: displayName(pokemon.species.name), hp: pokemon.hp, maxHp: pokemon.maxhp, status: pokemon.status };
+  return { ...battleForm(pokemon), hp: pokemon.hp, maxHp: pokemon.maxhp, status: pokemon.status, stats: { ...pokemon.storedStats } };
 }
 
 function targetsFor(battle: Battle, source: Pokemon, targetType: string) {
@@ -124,8 +145,8 @@ export class BattleSession {
   private playerTeam = fixtureTeams().player;
   private party: Party | null = null;
   private format: BattleFormat = 'singles';
-  private streak?: StreakRound;
-  private opponent?: ReturnType<typeof streakOpponent>;
+  private round?: StreakRound;
+  private opponent?: { name: string; team: PokemonSet[] };
   private battleId = '';
   private forfeited = false;
   private aiSeed = PRNG.generateSeed();
@@ -147,6 +168,7 @@ export class BattleSession {
   }
 
   respond(command: BattleCommand): BattleView {
+    const logStart = this.battle?.log.length ?? 0;
     this.notice = undefined;
     if (command.type === 'prepare') {
       const format = command.format ?? this.format;
@@ -154,9 +176,15 @@ export class BattleSession {
         this.playerTeam = command.party ? prepareParty(command.party, format) : fixtureTeams().player;
         this.party = command.party;
       }
-      if (command.streak !== undefined) {
-        this.streak = command.streak ?? undefined;
-        this.opponent = this.streak && streakOpponent(this.streak);
+      if (command.match !== undefined) {
+        const match = command.match;
+        this.round = match ?? undefined;
+        switch (match?.mode) {
+          case 'streak': this.opponent = streakOpponent(match); break;
+          case 'rank': this.opponent = rankOpponent(match.opponentId); break;
+          case 'tournament': this.opponent = tournamentOpponent(match.opponentId); break;
+          default: this.opponent = undefined;
+        }
       }
       this.format = format;
       this.battle?.destroy();
@@ -174,7 +202,7 @@ export class BattleSession {
       }
     }
     this.revision += 1;
-    return this.readView();
+    return this.readView(logStart);
   }
 
   private start(picks: number[]) {
@@ -196,11 +224,11 @@ export class BattleSession {
 
     const battle = new Battle({
       formatid: format.id,
-      seed: this.streak && streakSeed(this.streak, 2),
+      seed: this.round && roundSeed(this.round, 2),
       p1: { name: '플레이어', team: player },
       p2: { name: this.opponent?.name ?? '연습 상대', team: opponent },
     });
-    this.aiSeed = this.streak ? streakSeed(this.streak, 3) : PRNG.generateSeed();
+    this.aiSeed = this.round ? roundSeed(this.round, 3) : PRNG.generateSeed();
     try {
       this.choose(battle, `team ${picks.map(index => index + 1).join(', ')}`);
     } catch (error) {
@@ -239,8 +267,16 @@ export class BattleSession {
     if (!battle.ended && battle.turn > turnLimit) battle.tie();
   }
 
-  private readView(): BattleView {
-    if (this.battle) return this.readField(this.battle);
+  private readView(logStart: number): BattleView {
+    if (this.battle) {
+      const battle = this.battle;
+      const evolutions = megaSlots(battle.log.slice(logStart)).flatMap(slot => {
+        const side = slot.side === 'player' ? battle.p1 : battle.p2;
+        const evolved = side.pokemon.find(pokemon => pokemon.species.isMega);
+        return evolved ? [{ ...slot, form: battleForm(evolved) }] : [];
+      });
+      return this.readField(battle, evolutions);
+    }
     return {
       phase: 'selection',
       format: this.format,
@@ -254,7 +290,7 @@ export class BattleSession {
     };
   }
 
-  private readField(battle: Battle): FieldView {
+  private readField(battle: Battle, megaEvolutions: MegaEvolution[] = []): FieldView {
     const request = battle.p1.activeRequest;
     const active = request && 'active' in request ? request.active : [];
     const forced = request && 'forceSwitch' in request ? request.forceSwitch ?? [] : [];
@@ -267,12 +303,17 @@ export class BattleSession {
       return {
         fighter: pokemon ? fighter(pokemon) : null,
         required: Boolean(forced[position]) || canAct,
-        moves: !canAct ? [] : input.moves.flatMap((move, index) => move.disabled ? [] : [{
-          slot: index + 1,
-          name: displayName(move.move),
-          pp: move.pp,
-          targets: targetsFor(battle, pokemon, move.target ?? battle.dex.moves.get(move.id).target),
-        }]),
+        moves: !canAct ? [] : input.moves.flatMap((move, index) => {
+          if (move.disabled) return [];
+          const { type, category, accuracy, exists, target } = battle.dex.moves.get(move.id);
+          return [{
+            slot: index + 1,
+            name: displayName(move.move),
+            pp: move.pp,
+            details: exists ? { type, category, accuracy } : undefined,
+            targets: targetsFor(battle, pokemon, move.target ?? target),
+          }];
+        }),
         canSwitch: bench.length > 0 && (Boolean(forced[position]) || (canAct && !input.trapped)),
         canMega: canAct && !megaUsed && Boolean(input.canMegaEvo),
       };
@@ -287,17 +328,19 @@ export class BattleSession {
       turn: Math.min(battle.turn, turnLimit),
       player,
       opponent: battle.p2.active.map(pokemon => pokemon ? {
-        name: displayName(pokemon.species.name), hpPercent: Math.ceil(100 * pokemon.hp / pokemon.maxhp), status: pokemon.status,
+        ...battleForm(pokemon), hpPercent: Math.ceil(100 * pokemon.hp / pokemon.maxhp), status: pokemon.status,
       } : null),
       bench,
       replacements: Math.min(forced.filter(Boolean).length, bench.length),
       result: battle.ended ? this.matchOutcome(battle) : null,
       log: recentEvents(battle),
+      megaEvolutions,
+      effects: readFieldEffects(battle),
     };
   }
 
   private matchOutcome(battle: Battle): MatchOutcome {
-    if (this.streak && this.forfeited) return 'forfeit';
+    if (this.round && this.forfeited) return 'forfeit';
     if (!battle.winner) return 'draw';
     return battle.winner === battle.p1.name ? 'win' : 'loss';
   }

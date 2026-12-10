@@ -1,4 +1,41 @@
 import { expect, test } from '@playwright/test';
+import { readFieldEffects } from '../src/engine/field-effects.ts';
+
+test('필드 효과는 공개된 중첩 수와 지속시간만 전달한다', () => {
+  const own: Record<string, object> = {};
+  const opposing: Record<string, object> = {};
+  const p1 = { sideConditions: own };
+  const p2 = { sideConditions: opposing };
+  own.reflect = { duration: 7, source: { side: p2 } };
+  opposing.lightscreen = { duration: 7, source: { side: p1 } };
+  opposing.tailwind = { duration: 3, source: { side: p2 } };
+  opposing.spikes = { layers: 2, source: { side: p1 } };
+
+  const state = {
+    p1, p2,
+    field: {
+      weather: 'sunnyday',
+      weatherState: { duration: 4, source: { side: p1 } },
+      terrain: 'grassyterrain',
+      terrainState: { duration: 7, source: { side: p2 } },
+      pseudoWeather: { trickroom: { duration: 3 }, unknown: { duration: 2 } },
+    },
+  };
+  const view = () => readFieldEffects(state as unknown as Parameters<typeof readFieldEffects>[0]);
+  expect(view()).toEqual([
+    { id: 'sunnyday', scope: 'field', name: '쾌청', turns: 4 },
+    { id: 'grassyterrain', scope: 'field', name: '그래스필드' },
+    { id: 'trickroom', scope: 'field', name: '트릭룸', turns: 3 },
+    { id: 'reflect', scope: 'player', name: '리플렉터' },
+    { id: 'lightscreen', scope: 'opponent', name: '빛의장막', turns: 7 },
+    { id: 'tailwind', scope: 'opponent', name: '순풍', turns: 3 },
+    { id: 'spikes', scope: 'opponent', name: '압정뿌리기', layers: 2 },
+  ]);
+  state.field.terrain = '';
+  delete opposing.tailwind;
+  expect(view().map(effect => effect.id)).not.toContain('grassyterrain');
+  expect(view().map(effect => effect.id)).not.toContain('tailwind');
+});
 
 test('Worker가 M-D 싱글·더블과 편성 제한을 검증한다', async ({ page }) => {
   await page.goto('/');
@@ -18,6 +55,7 @@ test('Worker가 M-D 싱글·더블과 편성 제한을 검증한다', async ({ p
 });
 
 test('M-D 싱글에서 선출하고 메가진화한 뒤 경기를 마친다', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   const singles = page.getByRole('region', { name: '싱글배틀' });
   await singles.getByRole('button', { name: '선출 준비' }).click();
@@ -32,12 +70,28 @@ test('M-D 싱글에서 선출하고 메가진화한 뒤 경기를 마친다', as
   await expect(roster.getByRole('button', { name: '망나뇽' })).toBeDisabled();
   await start.click();
 
+  const field = singles.getByRole('group', { name: '배틀 필드' });
+  const ally = field.getByRole('group', { name: '아군', exact: true });
+  const opponent = field.getByRole('group', { name: '상대', exact: true });
+  await expect(ally.getByRole('img', { name: '리자몽 폼 아이콘' })).toBeVisible();
+  await expect(opponent.getByRole('img')).toBeVisible();
+  await expect(opponent.getByText('아군 능력치')).toHaveCount(0);
+  await ally.getByText('아군 능력치').click();
+  const specialAttack = ally.getByText('특수공격', { exact: true }).locator('..').locator('dd');
+  const previousAttack = Number(await specialAttack.textContent());
+
   const mega = singles.getByRole('checkbox', { name: '메가진화 후 공격' });
   await mega.check();
   const moves = singles.getByRole('group', { name: '기술' });
-  await moves.getByRole('button', { name: '화염방사' }).click();
+  const flamethrower = moves.getByRole('button', { name: '화염방사' });
+  await expect(flamethrower).toHaveText(/불꽃 · 특수 · 기본 명중률 100% · PP \d+/);
+  await flamethrower.click();
   await moves.getByRole('button', { name: '기술 확정' }).click();
+  await singles.getByRole('button', { name: '연출 건너뛰기' }).click();
   await expect(singles.getByText('메가리자몽Y', { exact: true })).toBeVisible();
+  await expect(ally.getByRole('img', { name: '메가리자몽Y 폼 아이콘' })).toBeVisible();
+  await expect(field.getByRole('group', { name: '현재 필드 효과' }).getByText(/쾌청 · \d+턴 남음/)).toBeVisible();
+  expect(Number(await specialAttack.textContent())).toBeGreaterThan(previousAttack);
   await expect(mega).toHaveCount(0);
 
   const done = singles.getByRole('heading', { name: /경기 종료 · (승리|패배|무승부)/ });

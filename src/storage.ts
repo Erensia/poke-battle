@@ -1,7 +1,9 @@
 import { dataVersion, type BuildLabels, type Party, type Sample } from './builds.ts';
 import { displayName } from './engine/names.ts';
 import type { BattleFormat } from './engine/formats.ts';
+import { rankId, updateRating, type RankMatch, type RankProgress } from './rank.ts';
 import { streakId, type MatchOutcome, type StreakMatch, type StreakProgress } from './streak.ts';
+import { advanceTournament, tournamentId, type TournamentMatch, type TournamentProgress } from './tournament.ts';
 
 type StoreRecords = { samples: Sample; parties: Party };
 type Store = keyof StoreRecords;
@@ -129,19 +131,35 @@ export function deleteRecord<K extends Store>(store: K, draft: StoreRecords[K]) 
   return changeRecord(store, draft, true);
 }
 
-export function readStreak(format: BattleFormat) {
-  return runTransaction<StreakProgress | undefined>('modeProgress', 'readonly', (transaction, completeWith) => {
-    const request = transaction.objectStore('modeProgress').get(streakId(format));
+type ModeProgress = StreakProgress | RankProgress | TournamentProgress;
+type ModeMatch = StreakMatch | RankMatch | TournamentMatch;
+type Settlement<P, M> = { latest?: P; match?: M };
+
+function readProgress<P extends ModeProgress>(id: string) {
+  return runTransaction<P | undefined>('modeProgress', 'readonly', (transaction, completeWith) => {
+    const request = transaction.objectStore('modeProgress').get(id);
     request.onsuccess = () => completeWith(request.result);
   });
 }
 
-export function startStreak(draft: StreakProgress) {
+export function readStreak(format: BattleFormat) {
+  return readProgress<StreakProgress>(streakId(format));
+}
+
+export function readRank(format: BattleFormat) {
+  return readProgress<RankProgress>(rankId(format));
+}
+
+export function readTournament(format: BattleFormat) {
+  return readProgress<TournamentProgress>(tournamentId(format));
+}
+
+export function startModeRound(draft: ModeProgress) {
   return runTransaction<boolean>('modeProgress', 'readwrite', (transaction, completeWith) => {
     const records = transaction.objectStore('modeProgress');
     const lookup = records.get(draft.id);
     lookup.onsuccess = () => {
-      const current: StreakProgress | undefined = lookup.result;
+      const current: ModeProgress | undefined = lookup.result;
       if ((current?.revision ?? 0) !== draft.revision - 1) {
         completeWith(false);
         return;
@@ -152,10 +170,12 @@ export function startStreak(draft: StreakProgress) {
   });
 }
 
-type StreakSettlement = { latest?: StreakProgress; match?: StreakMatch };
-
-export function recordStreakMatch(round: StreakProgress, id: string, outcome: MatchOutcome) {
-  return runTransaction<StreakSettlement>(['modeProgress', 'appliedMatches'], 'readwrite', (transaction, completeWith) => {
+function recordMatch<P extends ModeProgress, M extends ModeMatch>(
+  round: P,
+  id: string,
+  settle: (latest: P) => { updated: P; match: M },
+) {
+  return runTransaction<Settlement<P, M>>(['modeProgress', 'appliedMatches'], 'readwrite', (transaction, completeWith) => {
     const progress = transaction.objectStore('modeProgress');
     const matches = transaction.objectStore('appliedMatches');
     const existing = matches.get(id);
@@ -163,24 +183,48 @@ export function recordStreakMatch(round: StreakProgress, id: string, outcome: Ma
 
     // IndexedDB delivers requests in transaction order, so the match lookup has also finished here.
     current.onsuccess = () => {
-      const latest: StreakProgress | undefined = current.result;
-      const applied: StreakMatch | undefined = existing.result;
+      const latest: P | undefined = current.result;
+      const applied: M | undefined = existing.result;
       if (applied || !latest?.active || latest.runId !== round.runId || latest.round !== round.round || latest.revision !== round.revision) {
         completeWith({ latest, match: applied });
         return;
       }
 
-      const won = outcome === 'win';
-      const streak = latest.streak + Number(won);
-      const bestStreak = Math.max(latest.bestStreak, streak);
-      const updated = {
-        ...latest, revision: latest.revision + 1, round: latest.round + Number(won), active: won,
-        streak, bestStreak, lastOutcome: outcome,
-      };
-      const match = { id, runId: round.runId, round: round.round, outcome, streak, bestStreak };
+      const { updated, match } = settle(latest);
       progress.put(updated);
       matches.add(match);
       completeWith({ latest: updated, match });
     };
   });
+}
+
+export function recordStreakMatch(round: StreakProgress, id: string, outcome: MatchOutcome) {
+  return recordMatch(round, id, latest => {
+    const won = outcome === 'win';
+    const streak = latest.streak + Number(won);
+    const bestStreak = Math.max(latest.bestStreak, streak);
+    return {
+      updated: { ...latest, revision: latest.revision + 1, round: latest.round + Number(won), active: won,
+        streak, bestStreak, lastOutcome: outcome },
+      match: { id, runId: round.runId, round: round.round, outcome, streak, bestStreak },
+    };
+  });
+}
+
+export function recordRankMatch(round: RankProgress, id: string, outcome: MatchOutcome) {
+  return recordMatch(round, id, latest => {
+    const { rating: oldRating, cpuRating } = latest;
+    const newRating = updateRating(oldRating, cpuRating, outcome);
+    return {
+      updated: { ...latest, revision: latest.revision + 1, active: false, rating: newRating },
+      match: { id, runId: round.runId, round: round.round, outcome, oldRating, cpuRating, newRating },
+    };
+  });
+}
+
+export function recordTournamentMatch(round: TournamentProgress, id: string, outcome: MatchOutcome) {
+  return recordMatch(round, id, latest => ({
+    updated: advanceTournament(latest, outcome),
+    match: { id, runId: latest.runId, round: latest.round, attempt: latest.attempt, outcome },
+  }));
 }

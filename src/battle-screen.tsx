@@ -2,18 +2,28 @@ import { useEffect, useRef, useState } from 'react';
 import { BattlePanel } from './battle-panel.tsx';
 import { partySize, type Party } from './builds.ts';
 import type { BattleCommand, BattleView, FieldView } from './engine/battle.ts';
+import type { MegaEvolution } from './engine/battle-display.ts';
 import { EngineConnectionError, type EngineClient } from './engine/client.ts';
 import type { EngineResponse } from './engine/engine.worker.ts';
 import { battleFormats, type BattleFormat } from './engine/formats.ts';
 import { ChoiceField, errorMessage } from './library-ui.tsx';
-import { listRecords, readStreak, recordStreakMatch, startStreak } from './storage.ts';
+import { canResumeRank, initialRating, newRank, type RankProgress } from './rank.ts';
+import { listRecords, readRank, readStreak, readTournament, recordRankMatch, recordStreakMatch,
+  recordTournamentMatch, startModeRound } from './storage.ts';
 import { canResumeStreak, matchOutcomeLabels, newStreak, type StreakProgress } from './streak.ts';
+import { TournamentBracket } from './tournament-bracket.tsx';
+import { canResumeTournament, newTournament, tournamentBattle, tournamentRounds, type TournamentProgress } from './tournament.ts';
 
 type Verification = Extract<EngineResponse, { type: 'verification' }>;
 type ScreenCommand = BattleCommand | { type: 'verify' };
 type Pending = ScreenCommand['type'] | 'save-result';
-type Settlement = Awaited<ReturnType<typeof recordStreakMatch>>;
-const modes = { practice: '단판 연습', streak: '연승 챌린지' } as const;
+type ModeRound = StreakProgress | RankProgress | TournamentProgress;
+type Settlement =
+  | ({ mode: 'streak' } & Awaited<ReturnType<typeof recordStreakMatch>>)
+  | ({ mode: 'rank' } & Awaited<ReturnType<typeof recordRankMatch>>)
+  | ({ mode: 'tournament' } & Awaited<ReturnType<typeof recordTournamentMatch>>);
+const modes = { practice: '단판 연습', streak: '연승 챌린지', rank: '랭크 연습', tournament: '토너먼트' } as const;
+const progressLabels = { streak: '연승 기록', rank: '랭크 기록', tournament: '토너먼트 기록' };
 type Mode = keyof typeof modes;
 
 function setBattleQuery(key: 'mode' | 'format', value: string | null) {
@@ -29,25 +39,47 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
   const [error, setError] = useState<{ message: string; area: 'battle' | 'verification' }>();
   const [verification, setVerification] = useState<Verification>();
   const [battle, setBattle] = useState<BattleView>();
-  const [mode, setMode] = useState<Mode>(() => new URLSearchParams(window.location.search).get('mode') === 'streak' ? 'streak' : 'practice');
+  const [evolution, setEvolution] = useState<MegaEvolution>();
+  const skipEvolution = useRef<() => void>(null);
+  const [mode, setMode] = useState<Mode>(() => {
+    const query = new URLSearchParams(window.location.search).get('mode');
+    return query === 'streak' || query === 'rank' || query === 'tournament' ? query : 'practice';
+  });
   const [format, setFormat] = useState<BattleFormat>(() => new URLSearchParams(window.location.search).get('format') === 'doubles' ? 'doubles' : 'singles');
   const [parties, setParties] = useState<Party[]>([]);
   const [partyId, setPartyId] = useState(() => new URLSearchParams(window.location.search).get('party') ?? '');
   const [loadingParties, setLoadingParties] = useState(false);
   const [partyError, setPartyError] = useState<string>();
   const [streaks, setStreaks] = useState<Partial<Record<BattleFormat, StreakProgress | null>>>({});
-  const [streakRound, setStreakRound] = useState<StreakProgress>();
+  const [ranks, setRanks] = useState<Partial<Record<BattleFormat, RankProgress | null>>>({});
+  const [tournaments, setTournaments] = useState<Partial<Record<BattleFormat, TournamentProgress | null>>>({});
+  const [modeRound, setModeRound] = useState<ModeRound>();
   const [settlement, setSettlement] = useState<Settlement>();
-  const [streakError, setStreakError] = useState<string>();
-  const [streakRefresh, setStreakRefresh] = useState(0);
+  const [progressError, setProgressError] = useState<string>();
+  const [progressRefresh, setProgressRefresh] = useState(0);
 
   const currentStreak = streaks[format];
   const canResume = Boolean(currentStreak && canResumeStreak(currentStreak));
-  const resultPending = Boolean(streakRound && battle?.phase === 'finished' && !settlement);
-  const confirmLeave = Boolean(streakRound && battle && (resultPending || battle.phase === 'actions' || battle.phase === 'replacement'));
+  const currentRank = ranks[format];
+  const currentTournament = tournaments[format];
+  const rankRound = modeRound && 'opponentId' in modeRound ? modeRound : undefined;
+  const streakRound = modeRound && 'streak' in modeRound ? modeRound : undefined;
+  const tournamentRound = modeRound && 'entrants' in modeRound ? modeRound : undefined;
+  const canResumeBracket = Boolean(currentTournament && canResumeTournament(currentTournament));
+  const canResumeRankMatch = Boolean(currentRank && canResumeRank(currentRank));
+  const resultPending = Boolean(modeRound && battle?.phase === 'finished' && !settlement);
+  const confirmLeave = Boolean(modeRound && battle && (resultPending || battle.phase === 'actions' || battle.phase === 'replacement'));
 
   function showStreak(format: BattleFormat, progress?: StreakProgress) {
     setStreaks(previous => ({ ...previous, [format]: progress ?? null }));
+  }
+
+  function showRank(format: BattleFormat, progress?: RankProgress) {
+    setRanks(previous => ({ ...previous, [format]: progress ?? null }));
+  }
+
+  function showTournament(format: BattleFormat, progress?: TournamentProgress) {
+    setTournaments(previous => ({ ...previous, [format]: progress ?? null }));
   }
 
   async function reloadParties() {
@@ -63,18 +95,36 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
   }
 
   useEffect(() => { void reloadParties(); }, []);
+  useEffect(() => () => { skipEvolution.current?.(); }, []);
 
   useEffect(() => {
-    if (mode !== 'streak') return;
+    if (mode === 'practice') return;
     let cancelled = false;
-    setStreakError(undefined);
-    readStreak(format).then(progress => {
-      if (!cancelled) showStreak(format, progress);
-    }).catch(failure => {
-      if (!cancelled) setStreakError(errorMessage(failure));
+    setProgressError(undefined);
+    async function loadProgress() {
+      switch (mode) {
+        case 'streak': {
+          const progress = await readStreak(format);
+          if (!cancelled) showStreak(format, progress);
+          break;
+        }
+        case 'rank': {
+          const progress = await readRank(format);
+          if (!cancelled) showRank(format, progress);
+          break;
+        }
+        case 'tournament': {
+          const progress = await readTournament(format);
+          if (!cancelled) showTournament(format, progress);
+          break;
+        }
+      }
+    }
+    loadProgress().catch(failure => {
+      if (!cancelled) setProgressError(errorMessage(failure));
     });
     return () => { cancelled = true; };
-  }, [format, mode, streakRefresh]);
+  }, [format, mode, progressRefresh]);
 
   useEffect(() => {
     if (!confirmLeave) return;
@@ -96,9 +146,9 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
     } catch (failure) {
       if (failure instanceof EngineConnectionError && type !== 'verify') {
         setBattle(undefined);
-        setStreakRound(undefined);
+        setModeRound(undefined);
         setSettlement(undefined);
-        setStreakRefresh(value => value + 1);
+        setProgressRefresh(value => value + 1);
       }
       setError({ message: errorMessage(failure), area: type === 'verify' ? 'verification' : 'battle' });
     } finally {
@@ -107,11 +157,56 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
     }
   }
 
-  async function saveResult(round: StreakProgress, view: FieldView) {
+  async function saveResult(round: ModeRound, view: FieldView) {
     if (!view.result) return;
-    const saved = await recordStreakMatch(round, view.battleId, view.result);
-    showStreak(round.format, saved.latest);
-    setSettlement(saved);
+    if ('entrants' in round) {
+      const saved = await recordTournamentMatch(round, view.battleId, view.result);
+      showTournament(round.format, saved.latest);
+      setSettlement({ mode: 'tournament', ...saved });
+    } else if ('opponentId' in round) {
+      const saved = await recordRankMatch(round, view.battleId, view.result);
+      showRank(round.format, saved.latest);
+      setSettlement({ mode: 'rank', ...saved });
+    } else {
+      const saved = await recordStreakMatch(round, view.battleId, view.result);
+      showStreak(round.format, saved.latest);
+      setSettlement({ mode: 'streak', ...saved });
+    }
+  }
+
+  function playEvolutions(events: MegaEvolution[]) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!events.length || motion.matches) return;
+    return new Promise<void>(resolve => {
+      let index = 0;
+      let timer = 0;
+
+      function finish() {
+        window.clearTimeout(timer);
+        motion.removeEventListener('change', onMotionChange);
+        skipEvolution.current = null;
+        setEvolution(undefined);
+        resolve();
+      }
+
+      function onMotionChange(event: MediaQueryListEvent) {
+        if (event.matches) finish();
+      }
+
+      function next() {
+        const event = events[index++];
+        if (!event) {
+          finish();
+          return;
+        }
+        setEvolution(event);
+        timer = window.setTimeout(next, 600);
+      }
+
+      skipEvolution.current = finish;
+      motion.addEventListener('change', onMotionChange);
+      next();
+    });
   }
 
   function send(command: ScreenCommand) {
@@ -122,17 +217,18 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
         return;
       }
       const { view } = await engine.request(command, 'battle');
+      if (view.phase !== 'selection' && view.megaEvolutions.length) await playEvolutions(view.megaEvolutions);
       setBattle(view);
-      if (streakRound && view.phase === 'finished') await saveResult(streakRound, view);
+      if (modeRound && view.phase === 'finished') await saveResult(modeRound, view);
     });
   }
 
   function closeBattle() {
     setBattle(undefined);
-    setStreakRound(undefined);
+    setModeRound(undefined);
     setSettlement(undefined);
     setError(undefined);
-    setStreakRefresh(value => value + 1);
+    setProgressRefresh(value => value + 1);
     void reloadParties();
   }
 
@@ -151,13 +247,63 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
 
       const round = startNew || !latest ? newStreak(format, party ?? null, latest) : latest;
       const { view } = await engine.request({ type: 'prepare', party: round.partySnapshot, format,
-        streak: { runSeed: round.runSeed, round: round.round } }, 'battle');
-      if (startNew && !await startStreak(round)) {
+        match: { mode: 'streak', runSeed: round.runSeed, round: round.round } }, 'battle');
+      if (startNew && !await startModeRound(round)) {
         showStreak(format, await readStreak(format));
         throw new Error('다른 탭에서 도전 기록을 변경했습니다. 최신 기록을 확인한 뒤 다시 시작해 주세요.');
       }
       showStreak(format, round);
-      setStreakRound(round);
+      setModeRound(round);
+      setSettlement(undefined);
+      setBattle(view);
+    });
+  }
+
+  function prepareRank() {
+    return runAction('prepare', async () => {
+      const latest = await readRank(format);
+      showRank(format, latest);
+      if (latest?.revision !== currentRank?.revision || latest?.runId !== currentRank?.runId) {
+        throw new Error('다른 탭에서 랭크 기록을 변경했습니다. 최신 기록을 확인해 주세요.');
+      }
+
+      const resumed = latest && canResumeRank(latest) ? latest : undefined;
+      const round = resumed ?? newRank(format, party ?? null, latest);
+      const { opponentId, runSeed } = round;
+      const { view } = await engine.request({ type: 'prepare', party: round.partySnapshot, format,
+        match: { mode: 'rank', opponentId, runSeed, round: round.round } }, 'battle');
+      if (!resumed && !await startModeRound(round)) {
+        showRank(format, await readRank(format));
+        throw new Error('다른 탭에서 랭크 기록을 변경했습니다. 최신 기록을 확인해 주세요.');
+      }
+      showRank(format, round);
+      setModeRound(round);
+      setSettlement(undefined);
+      setBattle(view);
+    });
+  }
+
+  function prepareTournament(startNew: boolean) {
+    return runAction('prepare', async () => {
+      const latest = await readTournament(format);
+      showTournament(format, latest);
+      const expected = settlement?.mode === 'tournament' ? settlement.latest : currentTournament;
+      if (latest?.revision !== expected?.revision || latest?.runId !== expected?.runId
+          || (!startNew && (!latest || !canResumeTournament(latest)))) {
+        if (battle) closeBattle();
+        throw new Error('이어서 진행할 수 있는 대진이 변경되었습니다. 최신 토너먼트 기록을 확인해 주세요.');
+      }
+      if (startNew && latest?.active && !window.confirm('진행 중인 토너먼트를 종료하고 새 대진을 시작할까요?')) return;
+
+      const round = startNew || !latest ? newTournament(format, party ?? null, latest) : latest;
+      const { view } = await engine.request({ type: 'prepare', party: round.partySnapshot, format,
+        match: { mode: 'tournament', ...tournamentBattle(round) } }, 'battle');
+      if (startNew && !await startModeRound(round)) {
+        showTournament(format, await readTournament(format));
+        throw new Error('다른 탭에서 토너먼트를 변경했습니다. 최신 기록을 확인해 주세요.');
+      }
+      showTournament(format, round);
+      setModeRound(round);
       setSettlement(undefined);
       setBattle(view);
     });
@@ -166,18 +312,38 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
   const party = parties.find(entry => entry.id === partyId);
   const rules = battleFormats[battle?.format ?? format];
   const canPrepare = pending === null && (partyId === '' || (party && !loadingParties));
+  const chooseParty = mode !== 'rank' || !canResumeRankMatch;
 
-  const streakResult = streakRound && battle?.phase === 'finished' && (
+  const streakMatch = settlement?.mode === 'streak' ? settlement.match : undefined;
+  const rankMatch = settlement?.mode === 'rank' ? settlement.match : undefined;
+  const tournamentMatch = settlement?.mode === 'tournament' ? settlement.match : undefined;
+  const latestBracket = settlement?.mode === 'tournament' && settlement.latest?.runId === tournamentRound?.runId
+    ? settlement.latest : tournamentRound;
+  const canContinueBracket = tournamentMatch && latestBracket?.active
+    && (tournamentMatch.outcome === 'win' || tournamentMatch.outcome === 'draw');
+  const rematch = tournamentMatch?.outcome === 'draw' && latestBracket?.round === tournamentMatch.round;
+  const tournamentResult = tournamentMatch && (tournamentMatch.outcome === 'win'
+    ? (tournamentRounds[tournamentMatch.round] ? `${tournamentRounds[tournamentMatch.round]} 진출` : '토너먼트 우승')
+    : tournamentMatch.outcome === 'draw' ? '같은 상대와 재경기' : `${tournamentRounds[tournamentMatch.round - 1]} 탈락`);
+  const delta = rankMatch ? rankMatch.newRating - rankMatch.oldRating : 0;
+  const modeResult = modeRound && battle?.phase === 'finished' && (
     <>
-      {settlement?.match && <p role="status">{settlement.match.streak}연승 · 최고 {settlement.match.bestStreak}연승 · 저장 완료</p>}
+      {streakMatch && <p role="status">{streakMatch.streak}연승 · 최고 {streakMatch.bestStreak}연승 · 저장 완료</p>}
+      {rankMatch && <p role="status">레이팅 {rankMatch.oldRating} → {rankMatch.newRating} ({delta > 0 ? '+' : ''}{delta}) · 저장 완료</p>}
+      {tournamentResult && <p role="status">{tournamentResult} · 저장 완료</p>}
       {settlement && !settlement.match && <p role="alert" className="feedback">다른 탭에서 이 라운드를 먼저 처리했습니다. 배틀 준비에서 최신 기록을 확인해 주세요.</p>}
       <div className="actions">
         {!settlement && pending === null && (
-          <button type="button" onClick={() => void runAction('save-result', () => saveResult(streakRound, battle))}>결과 저장 다시 시도</button>
+          <button type="button" onClick={() => void runAction('save-result', () => saveResult(modeRound, battle))}>결과 저장 다시 시도</button>
         )}
         {resultPending && pending !== null && pending !== 'verify' && <p role="status">경기 결과 저장 중…</p>}
-        {settlement?.match?.outcome === 'win' && settlement.latest?.runId === streakRound.runId && settlement.latest.active && (
+        {settlement?.mode === 'streak' && streakMatch?.outcome === 'win' && settlement.latest?.runId === modeRound.runId && settlement.latest.active && (
           <button type="button" disabled={pending !== null} onClick={() => void prepareStreak(false)}>다음 경기</button>
+        )}
+        {canContinueBracket && (
+          <button type="button" disabled={pending !== null} onClick={() => void prepareTournament(false)}>
+            {rematch ? '재경기' : '다음 경기'}
+          </button>
         )}
         {settlement && <button className="secondary" type="button" disabled={pending !== null} onClick={closeBattle}>배틀 준비로</button>}
       </div>
@@ -191,22 +357,29 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
         <p>파티에서 {rules.picks}마리를 선출해 연습 상대와 대전합니다. 100턴까지 승부가 나지 않으면 무승부로 끝납니다.</p>
         {(!battle || battle.phase === 'selection') && <p>연습 상대 AI는 내 파티 전체와 확정한 선출·행동을 보고 대응합니다.</p>}
         {streakRound && <p>연승 챌린지 · {streakRound.round}라운드 · 상대 {battle?.opponentName}</p>}
+        {rankRound && <p>랭크 연습 · 내 레이팅 {rankRound.rating} · 상대 {battle?.opponentName} ({rankRound.cpuRating})</p>}
+        {tournamentRound && (
+          <p>토너먼트 · {tournamentRounds[tournamentRound.round - 1]} · 상대 {battle?.opponentName}
+            {tournamentRound.attempt > 1 && ` · 재경기 ${tournamentRound.attempt - 1}차`}</p>
+        )}
         {battle ? (
           <>
-            <BattlePanel key={streakRound ? `${streakRound.runId}:${streakRound.round}` : 'practice'}
-              engine={engine} view={battle} busy={pending !== null} send={send} resultActions={streakResult || undefined} />
-            {(battle.phase === 'selection' || (!streakRound && battle.phase === 'finished')) && (
+            <BattlePanel key={modeRound ? `${modeRound.runId}:${modeRound.round}:${tournamentRound?.attempt ?? 1}` : 'practice'}
+              engine={engine} view={battle} busy={pending !== null} send={send} resultActions={modeResult || undefined}
+              evolution={evolution} onSkipEvolution={() => skipEvolution.current?.()} />
+            {(battle.phase === 'selection' || (!modeRound && battle.phase === 'finished')) && (
               <button className="secondary" type="button" disabled={pending !== null} onClick={closeBattle}>
-                {streakRound ? '배틀 준비로' : '파티·형식 변경'}
+                {modeRound ? '배틀 준비로' : '파티·형식 변경'}
               </button>
             )}
+            {latestBracket && <TournamentBracket progress={latestBracket} expanded={battle.phase === 'selection' || battle.phase === 'finished'} />}
           </>
         ) : (
           <div className="party-picker">
             <div className="actions" role="group" aria-label="배틀 모드">
               {(Object.keys(modes) as Mode[]).map(id => (
                 <button className="secondary" type="button" key={id} aria-pressed={mode === id} disabled={pending !== null}
-                  onClick={() => { setMode(id); setBattleQuery('mode', id === 'streak' ? id : null); setError(undefined); }}>{modes[id]}</button>
+                  onClick={() => { setMode(id); setBattleQuery('mode', id === 'practice' ? null : id); setError(undefined); }}>{modes[id]}</button>
               ))}
             </div>
             <div className="actions" role="group" aria-label="배틀 형식">
@@ -226,38 +399,86 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
                 {currentStreak && !currentStreak.active && currentStreak.lastOutcome && (
                   <p>지난 도전 · {currentStreak.streak}연승 · {matchOutcomeLabels[currentStreak.lastOutcome]}</p>
                 )}
-                {streakError ? <>
-                  <p role="alert" className="feedback">{streakError}</p>
-                  <button className="secondary" type="button" onClick={() => setStreakRefresh(value => value + 1)}>연승 기록 다시 불러오기</button>
-                </> : currentStreak === undefined && <p role="status">연승 기록 불러오는 중…</p>}
+                {!progressError && currentStreak === undefined && <p role="status">연승 기록 불러오는 중…</p>}
               </div>
             )}
-            <ChoiceField title="배틀 파티" value={partyId} empty="기본 연습 파티" oldLabel="저장한 파티"
+            {mode === 'rank' && (
+              <div aria-label="랭크 기록" role="group">
+                {currentRank !== undefined && <p>현재 레이팅 {currentRank?.rating ?? initialRating}</p>}
+                {canResumeRankMatch && currentRank && (
+                  <p>진행 중 · 상대 레이팅 {currentRank.cpuRating} · {currentRank.partySnapshot?.name ?? '기본 연습 파티'}</p>
+                )}
+                {currentRank?.active && !canResumeRankMatch && <p>이전 버전에서 시작한 경기입니다. 현재 레이팅으로 새 경기를 시작할 수 있습니다.</p>}
+                {!progressError && currentRank === undefined && <p role="status">랭크 기록 불러오는 중…</p>}
+              </div>
+            )}
+            {mode === 'tournament' && (
+              <>
+                <p>같은 파티로 8강부터 결승까지 진행합니다. 무승부면 같은 상대와 다시 경기합니다.</p>
+                {currentTournament?.active && (
+                  <p>{tournamentRounds[currentTournament.round - 1]} 진행 중 · {currentTournament.partySnapshot?.name ?? '기본 연습 파티'}
+                    {currentTournament.lastOutcome === 'draw' && ' · 재경기 대기'}</p>
+                )}
+                {currentTournament && !currentTournament.active && (
+                  <p>지난 토너먼트 · {currentTournament.lastOutcome === 'win' ? '우승' : `${tournamentRounds[currentTournament.round - 1]} 탈락`}</p>
+                )}
+                {currentTournament?.active && !canResumeBracket && <p>이전 버전에서 시작한 대진입니다. 대진표를 확인하거나 새 토너먼트를 시작할 수 있습니다.</p>}
+                {!progressError && currentTournament === undefined && <p role="status">토너먼트 기록 불러오는 중…</p>}
+              </>
+            )}
+            {mode !== 'practice' && progressError && (
+              <>
+                <p role="alert" className="feedback">{progressError}</p>
+                <button className="secondary" type="button" onClick={() => setProgressRefresh(value => value + 1)}>
+                  {progressLabels[mode]} 다시 불러오기
+                </button>
+              </>
+            )}
+            {chooseParty && <ChoiceField title="배틀 파티" value={partyId} empty="기본 연습 파티" oldLabel="저장한 파티"
               options={parties.map(entry => ({ id: entry.id, name: `${entry.name} (${entry.slots.length}/${partySize})` }))}
-              onChange={id => { setPartyId(id); setError(undefined); }} />
+              onChange={id => { setPartyId(id); setError(undefined); }} />}
             <div className="actions">
               {mode === 'streak' ? <>
-                {canResume && <button type="button" disabled={pending !== null || Boolean(streakError)} onClick={() => void prepareStreak(false)}>도전 이어하기</button>}
+                {canResume && <button type="button" disabled={pending !== null || Boolean(progressError)} onClick={() => void prepareStreak(false)}>도전 이어하기</button>}
                 <button className={canResume ? 'secondary' : undefined} type="button"
-                  disabled={!canPrepare || currentStreak === undefined || Boolean(streakError)} onClick={() => void prepareStreak(true)}>
+                  disabled={!canPrepare || currentStreak === undefined || Boolean(progressError)} onClick={() => void prepareStreak(true)}>
                   새 도전 시작
                 </button>
-              </> : (
-                <button type="button" disabled={!canPrepare} onClick={() => void send({ type: 'prepare', party: party ?? null, format, streak: null })}>
+              </> : null}
+              {mode === 'rank' && (
+                <button type="button"
+                  disabled={pending !== null || currentRank === undefined || Boolean(progressError) || (!canResumeRankMatch && !canPrepare)}
+                  onClick={() => void prepareRank()}>
+                  {canResumeRankMatch ? '랭크 경기 이어하기' : '랭크 선출 준비'}
+                </button>
+              )}
+              {mode === 'tournament' && (
+                <>
+                  {canResumeBracket && <button type="button" disabled={pending !== null || Boolean(progressError)}
+                    onClick={() => void prepareTournament(false)}>토너먼트 이어하기</button>}
+                  <button className={canResumeBracket ? 'secondary' : undefined} type="button"
+                    disabled={!canPrepare || currentTournament === undefined || Boolean(progressError)} onClick={() => void prepareTournament(true)}>
+                    새 토너먼트 시작
+                  </button>
+                </>
+              )}
+              {mode === 'practice' && (
+                <button type="button" disabled={!canPrepare} onClick={() => void send({ type: 'prepare', party: party ?? null, format, match: null })}>
                   {pending === 'prepare' ? '편성 검사 중…' : '선출 준비'}
                 </button>
               )}
-              <button className="secondary" type="button" disabled={loadingParties || pending !== null} onClick={() => void reloadParties()}>
+              {chooseParty && <button className="secondary" type="button" disabled={loadingParties || pending !== null} onClick={() => void reloadParties()}>
                 파티 목록 새로고침
-              </button>
+              </button>}
               <a className="action-link" href="/parties">파티 편성</a>
             </div>
-            {!loadingParties && partyId && !party && <p>저장한 파티를 찾을 수 없습니다. 다른 파티를 선택해 주세요.</p>}
-            {partyError && <p role="alert" className="feedback">{partyError}</p>}
+            {chooseParty && !loadingParties && partyId && !party && <p>저장한 파티를 찾을 수 없습니다. 다른 파티를 선택해 주세요.</p>}
+            {chooseParty && partyError && <p role="alert" className="feedback">{partyError}</p>}
+            {mode === 'tournament' && currentTournament && <TournamentBracket progress={currentTournament} expanded />}
           </div>
         )}
         {error?.area === 'battle' && <p role="alert" className="feedback">{error.message}</p>}
-        {(pending === 'start' || pending === 'submit') && <p role="status">연습 상대가 행동을 고르고 있습니다.</p>}
+        {!evolution && (pending === 'start' || pending === 'submit') && <p role="status">연습 상대가 행동을 고르고 있습니다.</p>}
       </section>
 
       <section aria-labelledby="verify-heading">

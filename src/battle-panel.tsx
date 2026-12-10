@@ -1,23 +1,33 @@
 import { useState, type ReactNode } from 'react';
+import { BattleField, fieldSlotLabel } from './battle-field.tsx';
 import { DamagePanel, type OpponentAssumptions } from './damage-panel.tsx';
-import type { BattleCommand, BattleView, FieldView, SlotAction } from './engine/battle.ts';
+import { moveCategories, typeNames, type MegaEvolution } from './engine/battle-display.ts';
+import type { BattleCommand, BattleView, FieldView, MoveChoice, SlotAction } from './engine/battle.ts';
 import type { EngineClient } from './engine/client.ts';
 import { battleFormats } from './engine/formats.ts';
 import { ChoiceField } from './library-ui.tsx';
 import { matchOutcomeLabels } from './streak.ts';
 
-const statuses: Record<string, string> = {
-  brn: '화상', par: '마비', slp: '잠듦', frz: '얼음', psn: '독', tox: '맹독',
-};
-
-type Props = { engine: EngineClient; view: BattleView; busy: boolean; send: (command: BattleCommand) => void; resultActions?: ReactNode };
+type Props = { engine: EngineClient; view: BattleView; busy: boolean; send: (command: BattleCommand) => void;
+  resultActions?: ReactNode; evolution?: MegaEvolution; onSkipEvolution: () => void };
 type ActionProps = {
   view: FieldView; busy: boolean; submit: (actions: SlotAction[]) => void;
   analysis: Omit<React.ComponentProps<typeof DamagePanel>, 'view' | 'busy' | 'drafts'>;
 };
 
-function moveLabel(move: { name: string; pp?: number }) {
-  return move.pp === undefined ? move.name : `${move.name} · PP ${move.pp}`;
+function MoveLabel({ name, pp, details }: Pick<MoveChoice, 'name' | 'pp' | 'details'>) {
+  const labels = details ? [
+    typeNames[details.type] ?? details.type,
+    moveCategories[details.category],
+    details.accuracy === true ? '명중 판정 없음' : `기본 명중률 ${details.accuracy}%`,
+  ] : [];
+  if (pp !== undefined) labels.push(`PP ${pp}`);
+  return (
+    <>
+      <span>{name}</span>
+      {labels.length > 0 && <small>{labels.join(' · ')}</small>}
+    </>
+  );
 }
 
 function SingleActions({ view, busy, submit, analysis }: ActionProps) {
@@ -37,10 +47,10 @@ function SingleActions({ view, busy, submit, analysis }: ActionProps) {
               메가진화 후 공격
             </label>
           )}
-          <div className="actions">
+          <div className="move-options">
             {slot.moves.map(move => (
               <button className="secondary" type="button" key={move.slot} aria-pressed={draft?.slot === move.slot} onClick={() => setSelectedMove(move.slot)}>
-                {moveLabel(move)}
+                <MoveLabel {...move} />
               </button>
             ))}
           </div>
@@ -90,12 +100,12 @@ function DoubleActions({ view, busy, submit, analysis }: ActionProps) {
           <fieldset key={position} disabled={busy} className="turn-slot">
             <legend>{label} · {slot.fighter?.name ?? '빈 자리'}</legend>
             {slot.moves.length > 0 && (
-              <div className="actions">
+              <div className="move-options">
                 {slot.moves.map(option => (
                   <button className="secondary" type="button" key={option.slot} aria-pressed={move?.slot === option.slot}
                     onClick={() => choose({ type: 'move', position, slot: option.slot, mega: false,
                       target: option.targets.length === 1 ? option.targets[0].location : undefined })}>
-                    {moveLabel(option)}
+                    <MoveLabel {...option} />
                   </button>
                 ))}
               </div>
@@ -143,41 +153,7 @@ function DoubleActions({ view, busy, submit, analysis }: ActionProps) {
   );
 }
 
-function Field({ view }: { view: FieldView }) {
-  const doubles = view.format === 'doubles';
-  return (
-    <div className="field" role="group" aria-label="배틀 필드">
-      {view.player.map(({ fighter }, index) => {
-        const label = doubles ? `아군 ${index === 0 ? 'A' : 'B'}` : '아군';
-        return (
-          <div key={label} role="group" aria-label={label}>
-            <span>{label}</span>
-            <strong>{fighter?.name ?? '빈 자리'}</strong>
-            {fighter && <>
-              <progress aria-label={`${label} HP`} max={100} value={Math.ceil(100 * fighter.hp / fighter.maxHp)} />
-              <span>HP {fighter.hp}/{fighter.maxHp} {statuses[fighter.status]}</span>
-            </>}
-          </div>
-        );
-      })}
-      {view.opponent.map((fighter, index) => {
-        const label = doubles ? `상대 ${index === 0 ? 'A' : 'B'}` : '상대';
-        return (
-          <div key={label} role="group" aria-label={label}>
-            <span>{label}</span>
-            <strong>{fighter?.name ?? '빈 자리'}</strong>
-            {fighter && <>
-              <progress aria-label={`${label} HP`} max={100} value={fighter.hpPercent} />
-              <span>HP {fighter.hpPercent}% {statuses[fighter.status]}</span>
-            </>}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-export function BattlePanel({ engine, view, busy, send, resultActions }: Props) {
+export function BattlePanel({ engine, view, busy, send, resultActions, evolution, onSkipEvolution }: Props) {
   const [picks, setPicks] = useState<number[]>([]);
   const [analysisOpen, setAnalysisOpen] = useState(false);
   const [assumptions, setAssumptions] = useState<Record<string, OpponentAssumptions>>({});
@@ -216,7 +192,13 @@ export function BattlePanel({ engine, view, busy, send, resultActions }: Props) 
   return (
     <>
       <h3 aria-live="polite">{view.result ? `경기 종료 · ${matchOutcomeLabels[view.result]}` : `${view.turn}턴`}</h3>
-      <Field view={view} />
+      <BattleField view={view} evolution={evolution} />
+      {evolution && (
+        <div className="actions evolution-controls">
+          <p role="status">{fieldSlotLabel(evolution.side, evolution.position, view.format === 'doubles')} · {evolution.form.name} 메가진화</p>
+          <button className="secondary" type="button" onClick={onSkipEvolution}>연출 건너뛰기</button>
+        </div>
+      )}
       {view.phase === 'finished' ? (
         resultActions ?? <button type="button" disabled={busy} onClick={() => {
           setPicks([]);
@@ -237,7 +219,7 @@ export function BattlePanel({ engine, view, busy, send, resultActions }: Props) 
         </>
       )}
       <h3>최근 배틀 기록</h3>
-      <ol className="battle-log">{view.log.map((event, index) => <li key={index}>{event}</li>)}</ol>
+      <ol className="battle-log" aria-live="polite">{view.log.map((event, index) => <li key={index}>{event}</li>)}</ol>
     </>
   );
 }

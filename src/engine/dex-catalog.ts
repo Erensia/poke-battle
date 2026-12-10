@@ -1,17 +1,10 @@
 import { Dex, type Move } from '@pkmn/sim';
 import { dataVersion } from '../builds.ts';
 import type { DexCatalog, DexMove } from '../dex.ts';
+import { moveCategories, typeNames as types } from './battle-display.ts';
 import { getCatalog } from './catalog.ts';
 import { displayName, displayNames } from './names.ts';
 import { moveDescriptions } from './move-descriptions-ko.ts';
-
-const types: Record<string, string> = {
-  Normal: '노말', Fire: '불꽃', Water: '물', Electric: '전기', Grass: '풀', Ice: '얼음',
-  Fighting: '격투', Poison: '독', Ground: '땅', Flying: '비행', Psychic: '에스퍼', Bug: '벌레',
-  Rock: '바위', Ghost: '고스트', Dragon: '드래곤', Dark: '악', Steel: '강철', Fairy: '페어리',
-};
-
-const categories = { Physical: '물리', Special: '특수', Status: '변화' };
 
 const targets: Record<Move['target'], string> = {
   adjacentAlly: '인접한 아군', adjacentAllyOrSelf: '인접한 아군 또는 자신', adjacentFoe: '인접한 상대',
@@ -57,7 +50,7 @@ export function getDexCatalog(): DexCatalog {
       id,
       names: displayNames(move.name),
       type: types[move.type] ?? move.type,
-      category: categories[move.category],
+      category: moveCategories[move.category],
       power: powerOf(move),
       accuracy: move.accuracy,
       pp: move.pp,
