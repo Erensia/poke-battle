@@ -70,7 +70,7 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
         <p>파티에서 {rules.picks}마리를 선출해 연습 상대와 대전합니다. 100턴까지 승부가 나지 않으면 무승부로 끝납니다.</p>
         {battle ? (
           <>
-            <BattlePanel view={battle} busy={pending !== null} send={send} />
+            <BattlePanel engine={engine} view={battle} busy={pending !== null} send={send} />
             {['selection', 'finished'].includes(battle.phase) && (
               <button className="secondary" type="button" disabled={pending !== null} onClick={() => {
                 setBattle(undefined);

@@ -118,6 +118,7 @@ test('샘플과 파티를 다시 불러오고 저장한 파티로 싱글을 완�
   await singles.getByRole('checkbox', { name: '메가진화 후 공격' }).check();
   const moves = singles.getByRole('group', { name: '기술' });
   await moves.getByRole('button', { name: '화염방사' }).click();
+  await moves.getByRole('button', { name: '기술 확정' }).click();
   await expect(singles.getByText('메가리자몽Y', { exact: true })).toBeVisible();
 
   const done = singles.getByRole('heading', { name: /경기 종료 · (승리|패배|무승부)/ });
@@ -125,7 +126,10 @@ test('샘플과 파티를 다시 불러오고 저장한 파티로 싱글을 완�
     await expect(singles).toHaveAttribute('aria-busy', 'false');
     const replacement = singles.getByRole('group', { name: '교체할 포켓몬을 선택해 주세요' });
     if (await replacement.isVisible()) await replacement.getByRole('button').first().click();
-    else if (!await done.isVisible()) await moves.getByRole('button').first().click();
+    else if (!await done.isVisible()) {
+      await moves.getByRole('button').first().click();
+      await moves.getByRole('button', { name: '기술 확정' }).click();
+    }
   }
   await expect(done).toBeVisible();
   await singles.getByRole('button', { name: '파티·형식 변경' }).click();

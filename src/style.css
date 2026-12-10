@@ -122,6 +122,68 @@ fieldset {
   margin-left: 0.5rem;
 }
 
+.move-confirm {
+  margin-top: 0.65rem;
+}
+
+.damage-inspector {
+  margin: 0 0 0.75rem;
+}
+
+.damage-panel {
+  margin-top: 0.65rem;
+  padding: 0.8rem;
+  border: 1px solid #626e86;
+  border-radius: 0.5rem;
+  background: #20273a;
+}
+
+.damage-panel .choice-field, .damage-details, .damage-details > fieldset {
+  margin-bottom: 0.6rem;
+}
+
+.damage-details summary {
+  margin: 0.5rem 0;
+  cursor: pointer;
+}
+
+.damage-assumptions {
+  color: #d9ffe2;
+}
+
+.damage-results {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  margin-bottom: 0.65rem;
+}
+
+.damage-result {
+  padding: 0.65rem;
+  border: 1px solid #464c60;
+  border-radius: 0.45rem;
+  background: #151925;
+}
+
+.damage-result h4, .damage-result dd {
+  margin: 0;
+}
+
+.damage-result dl {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.45rem 0 0;
+}
+
+.damage-result dt {
+  color: #b8c2d4;
+  font-size: 0.875rem;
+}
+
+.damage-results > .dex-source {
+  grid-column: 1 / -1;
+}
+
 .secondary {
   background: #2b344a;
   color: inherit;

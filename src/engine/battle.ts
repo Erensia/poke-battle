@@ -1,6 +1,7 @@
 import { Battle, Dex, extractChannelMessages } from '@pkmn/sim';
 import type { Party } from '../builds.ts';
 import { prepareParty, validateBattleTeam } from './catalog.ts';
+import { analysisOptions, previewDamage, type AnalysisOptionsRequest, type AnalysisRequest } from './damage-preview.ts';
 import { fixtureTeams } from './fixtures.ts';
 import { battleFormats, type BattleFormat } from './formats.ts';
 import { displayName } from './names.ts';
@@ -119,6 +120,21 @@ export class BattleSession {
   private playerTeam = fixtureTeams().player;
   private party: Party | null = null;
   private format: BattleFormat = 'singles';
+
+  analysisOptions(request: AnalysisOptionsRequest) {
+    return analysisOptions(this.analysisBattle(request.revision), request);
+  }
+
+  previewDamage(request: AnalysisRequest) {
+    return previewDamage(this.analysisBattle(request.revision), request);
+  }
+
+  private analysisBattle(revision: number) {
+    if (revision !== this.revision || this.battle?.requestState !== 'move' || this.battle.ended) {
+      throw new Error('현재 턴에서 분석 대상을 다시 선택해 주세요.');
+    }
+    return this.battle;
+  }
 
   respond(command: BattleCommand): BattleView {
     if (command.type === 'prepare') {

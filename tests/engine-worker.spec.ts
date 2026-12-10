@@ -36,6 +36,7 @@ test('M-D 싱글에서 선출하고 메가진화한 뒤 경기를 마친다', as
   await mega.check();
   const moves = singles.getByRole('group', { name: '기술' });
   await moves.getByRole('button', { name: '화염방사' }).click();
+  await moves.getByRole('button', { name: '기술 확정' }).click();
   await expect(singles.getByText('메가리자몽Y', { exact: true })).toBeVisible();
   await expect(mega).toHaveCount(0);
 
@@ -47,6 +48,7 @@ test('M-D 싱글에서 선출하고 메가진화한 뒤 경기를 마친다', as
       await replacement.getByRole('button').first().click();
     } else if (!await done.isVisible()) {
       await moves.getByRole('button').first().click();
+      await moves.getByRole('button', { name: '기술 확정' }).click();
     }
   }
   await expect(done).toBeVisible();
@@ -65,6 +67,7 @@ test('볼트체인지의 강제 교체가 끝나면 기술 선택으로 돌아�
   }
   await singles.getByRole('button', { name: '배틀 시작' }).click();
   await singles.getByRole('button', { name: '볼트체인지' }).click();
+  await singles.getByRole('button', { name: '기술 확정' }).click();
 
   const replacement = singles.getByRole('group', { name: '교체할 포켓몬을 선택해 주세요' });
   await replacement.getByRole('button', { name: '리자몽' }).click();

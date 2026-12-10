@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { DamagePanel, type OpponentAssumptions } from './damage-panel.tsx';
 import type { BattleCommand, BattleView, FieldView, SlotAction } from './engine/battle.ts';
+import type { EngineClient } from './engine/client.ts';
 import { battleFormats } from './engine/formats.ts';
 import { ChoiceField } from './library-ui.tsx';
 
@@ -7,16 +9,22 @@ const statuses: Record<string, string> = {
   brn: '화상', par: '마비', slp: '잠듦', frz: '얼음', psn: '독', tox: '맹독',
 };
 
-type Props = { view: BattleView; busy: boolean; send: (command: BattleCommand) => void };
-type ActionProps = { view: FieldView; busy: boolean; submit: (actions: SlotAction[]) => void };
+type Props = { engine: EngineClient; view: BattleView; busy: boolean; send: (command: BattleCommand) => void };
+type ActionProps = {
+  view: FieldView; busy: boolean; submit: (actions: SlotAction[]) => void;
+  analysis: Omit<React.ComponentProps<typeof DamagePanel>, 'view' | 'busy' | 'drafts'>;
+};
 
 function moveLabel(move: { name: string; pp?: number }) {
   return move.pp === undefined ? move.name : `${move.name} · PP ${move.pp}`;
 }
 
-function SingleActions({ view, busy, submit }: ActionProps) {
+function SingleActions({ view, busy, submit, analysis }: ActionProps) {
   const [mega, setMega] = useState(false);
+  const [selectedMove, setSelectedMove] = useState<number>();
   const slot = view.player[0];
+  const draft: SlotAction | undefined = selectedMove !== undefined && slot.moves.some(move => move.slot === selectedMove)
+    ? { type: 'move', position: 0, slot: selectedMove, mega: mega && slot.canMega } : undefined;
   return (
     <>
       {view.phase === 'actions' && (
@@ -30,13 +38,15 @@ function SingleActions({ view, busy, submit }: ActionProps) {
           )}
           <div className="actions">
             {slot.moves.map(move => (
-              <button type="button" key={move.slot} onClick={() => submit([{ type: 'move', position: 0, slot: move.slot, mega: mega && slot.canMega }])}>
+              <button className="secondary" type="button" key={move.slot} aria-pressed={draft?.slot === move.slot} onClick={() => setSelectedMove(move.slot)}>
                 {moveLabel(move)}
               </button>
             ))}
           </div>
+          <button className="move-confirm" type="button" disabled={!draft} onClick={() => { if (draft) submit([draft]); }}>기술 확정</button>
         </fieldset>
       )}
+      {view.phase === 'actions' && <DamagePanel {...analysis} view={view} busy={busy} drafts={draft ? [draft] : []} />}
       {slot.canSwitch && (
         <fieldset className="actions" disabled={busy}>
           <legend>{view.phase === 'replacement' ? '교체할 포켓몬을 선택해 주세요' : '교체'}</legend>
@@ -51,7 +61,7 @@ function SingleActions({ view, busy, submit }: ActionProps) {
   );
 }
 
-function DoubleActions({ view, busy, submit }: ActionProps) {
+function DoubleActions({ view, busy, submit, analysis }: ActionProps) {
   const [actions, setActions] = useState<Record<number, SlotAction>>({});
   const [megaPosition, setMegaPosition] = useState<number>();
   const required = view.player.flatMap((slot, position) => slot.required ? [{ slot, position }] : []);
@@ -122,6 +132,8 @@ function DoubleActions({ view, busy, submit }: ActionProps) {
           </fieldset>
         );
       })}
+      {!replacement && <DamagePanel {...analysis} view={view} busy={busy} drafts={selected.map(action =>
+        action.type === 'move' ? { ...action, mega: megaPosition === action.position } : action)} />}
       <button type="button" disabled={busy || !ready}
         onClick={() => submit(selected.map(action => action.type === 'move' ? { ...action, mega: megaPosition === action.position } : action))}>
         {replacement ? '교체 확정' : '턴 확정'}
@@ -164,8 +176,10 @@ function Field({ view }: { view: FieldView }) {
   );
 }
 
-export function BattlePanel({ view, busy, send }: Props) {
+export function BattlePanel({ engine, view, busy, send }: Props) {
   const [picks, setPicks] = useState<number[]>([]);
+  const [analysisOpen, setAnalysisOpen] = useState(false);
+  const [assumptions, setAssumptions] = useState<Record<string, OpponentAssumptions>>({});
   const { revision } = view;
   const rules = battleFormats[view.format];
 
@@ -202,10 +216,19 @@ export function BattlePanel({ view, busy, send }: Props) {
       <h3 aria-live="polite">{view.outcome ? `경기 종료 · ${view.outcome}` : `${view.turn}턴`}</h3>
       <Field view={view} />
       {view.phase === 'finished' ? (
-        <button type="button" disabled={busy} onClick={() => { setPicks([]); send({ type: 'prepare' }); }}>다시 선출</button>
+        <button type="button" disabled={busy} onClick={() => {
+          setPicks([]);
+          setAnalysisOpen(false);
+          setAssumptions({});
+          send({ type: 'prepare' });
+        }}>다시 선출</button>
       ) : (
         <>
-          <Actions key={revision} view={view} busy={busy} submit={actions => send({ type: 'submit', revision, actions })} />
+          <Actions key={revision} view={view} busy={busy} analysis={{
+            engine, open: analysisOpen, onToggle: setAnalysisOpen, assumptions,
+            onAssumptions: (name, value) => setAssumptions(previous => ({ ...previous, [name]: value })),
+          }}
+            submit={actions => send({ type: 'submit', revision, actions })} />
           <button className="secondary forfeit-button" type="button" disabled={busy} onClick={() => {
             if (window.confirm('경기를 기권할까요?')) send({ type: 'forfeit', revision });
           }}>기권</button>

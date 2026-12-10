@@ -3,17 +3,21 @@ import type { Build, BuildLabels, Catalog } from '../builds.ts';
 import type { DexCatalog } from '../dex.ts';
 import { getCatalog, validateBuild } from './catalog.ts';
 import { getDexCatalog } from './dex-catalog.ts';
+import type { AnalysisOptions, AnalysisOptionsRequest, AnalysisRequest, AnalysisResult } from './damage-preview.ts';
 import { registerChampions } from './register-champions.ts';
 import { BattleSession, type BattleCommand, type BattleView } from './battle.ts';
 import { verifyEngine } from './verify.ts';
 
-export type EngineCommand = { type: 'verify' } | { type: 'catalog' } | { type: 'dex' } | { type: 'validate-build'; build: Build } | BattleCommand;
+export type EngineCommand = { type: 'verify' } | { type: 'catalog' } | { type: 'dex' } | { type: 'validate-build'; build: Build } |
+  BattleCommand | AnalysisOptionsRequest | AnalysisRequest;
 export type EngineResponse =
   | { type: 'verification'; matches: ReturnType<typeof verifyEngine> }
   | { type: 'catalog'; catalog: Catalog }
   | { type: 'dex'; catalog: DexCatalog }
   | { type: 'build'; labels: BuildLabels }
   | { type: 'battle'; view: BattleView }
+  | { type: 'analysis-options'; options: AnalysisOptions }
+  | { type: 'damage-analysis'; result: AnalysisResult }
   | { type: 'error'; error: string };
 export type EngineRequest = { id: number; command: EngineCommand };
 export type EngineReply = { id: number; response: EngineResponse };
@@ -27,6 +31,8 @@ function run(command: EngineCommand): EngineResponse {
     case 'catalog': return { type: 'catalog', catalog: getCatalog() };
     case 'dex': return { type: 'dex', catalog: getDexCatalog() };
     case 'validate-build': return { type: 'build', labels: validateBuild(command.build) };
+    case 'analysis-options': return { type: 'analysis-options', options: battle.analysisOptions(command) };
+    case 'damage-analysis': return { type: 'damage-analysis', result: battle.previewDamage(command) };
     default: return { type: 'battle', view: battle.respond(command) };
   }
 }
