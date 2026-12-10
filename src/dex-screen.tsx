@@ -11,6 +11,15 @@ const formPath = (id: string) => `/dex/${encodeURIComponent(id)}`;
 const movePath = (id: string) => `/moves/${encodeURIComponent(id)}`;
 const dexNumber = (number: number) => `#${String(number).padStart(3, '0')}`;
 
+function AlternateNames({ names }: { names: DexForm['names'] }) {
+  return (
+    <details className="dex-alternate-names">
+      <summary>다른 언어 이름</summary>
+      <span lang="en">{names.en}</span>{names.ja && <> · <span lang="ja">{names.ja}</span></>}
+    </details>
+  );
+}
+
 function FormLinks({ forms }: { forms: DexForm[] }) {
   return (
     <ul className="dex-links">
@@ -97,7 +106,8 @@ function FormDetail({ form, moves, version }: { form: DexForm; moves: DexMove[];
     <>
       <a className="dex-back" href="/dex">도감 목록</a>
       <h1>{form.names.ko}</h1>
-      <p>{dexNumber(form.number)} · {form.names.en}{form.names.ja && ` · ${form.names.ja}`}</p>
+      <p>{dexNumber(form.number)}</p>
+      <AlternateNames names={form.names} />
       <dl className="dex-facts">
         <div><dt>타입</dt><dd>{form.types.join(' · ')}</dd></div>
         <div><dt>특성</dt><dd>{form.abilities.map(ability => ability.name).join(' · ')}</dd></div>
@@ -136,7 +146,7 @@ function MoveDetail({ move, forms, version }: { move: DexMove; forms: DexForm[];
     <>
       <a className="dex-back" href="/dex?view=moves">기술 목록</a>
       <h1>{move.names.ko}</h1>
-      <p>{move.names.en}{move.names.ja && ` · ${move.names.ja}`}</p>
+      <AlternateNames names={move.names} />
       <dl className="dex-facts">
         <div><dt>타입</dt><dd>{move.type}</dd></div>
         <div><dt>분류</dt><dd>{move.category}</dd></div>
@@ -145,7 +155,7 @@ function MoveDetail({ move, forms, version }: { move: DexMove; forms: DexForm[];
         <div><dt>기본 PP</dt><dd>{move.pp}</dd></div>
         <div><dt>대상</dt><dd>{move.target}</dd></div>
       </dl>
-      {move.description && <p className="dex-description"><strong>효과 설명 · 영문</strong><span lang="en">{move.description}</span></p>}
+      <p className="dex-description"><strong>효과 설명</strong><span>{move.description}</span></p>
       <section aria-labelledby="learning-forms">
         <h2 id="learning-forms">이 기술을 배우는 포켓몬 ({forms.length})</h2>
         <FormLinks forms={forms} />

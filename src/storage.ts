@@ -1,4 +1,5 @@
-import { dataVersion, type Party, type Sample } from './builds.ts';
+import { dataVersion, type BuildLabels, type Party, type Sample } from './builds.ts';
+import { displayName } from './engine/names.ts';
 
 type StoreRecords = { samples: Sample; parties: Party };
 type Store = keyof StoreRecords;
@@ -56,10 +57,27 @@ async function runTransaction<T>(name: Store, mode: IDBTransactionMode, work: (
   }
 }
 
+function localizeLabels(labels: BuildLabels): BuildLabels {
+  return {
+    form: displayName(labels.form),
+    ability: displayName(labels.ability),
+    nature: displayName(labels.nature),
+    item: displayName(labels.item),
+    moves: labels.moves.map(displayName),
+  };
+}
+
+function localizeRecord<T extends Sample | Party>(record: T): T {
+  if ('slots' in record) {
+    return { ...record, slots: record.slots.map(slot => ({ ...slot, labels: localizeLabels(slot.labels) })) };
+  }
+  return { ...record, labels: localizeLabels(record.labels) };
+}
+
 export function listRecords<K extends Store>(store: K) {
   return runTransaction<StoreRecords[K][]>(store, 'readonly', (records, completeWith) => {
     const request = records.index('updatedAt').getAll();
-    request.onsuccess = () => completeWith(request.result.reverse());
+    request.onsuccess = () => completeWith(request.result.reverse().map(localizeRecord));
   });
 }
 

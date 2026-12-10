@@ -285,6 +285,15 @@ select, input:not([type='checkbox']) {
   margin-bottom: 0.75rem;
 }
 
+.dex-alternate-names {
+  margin-bottom: 0.75rem;
+  color: #b8c2d4;
+}
+
+.dex-alternate-names summary {
+  cursor: pointer;
+}
+
 .dex-facts, .dex-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));

@@ -49,9 +49,22 @@ function battleSet(build: Build): PokemonSet {
 }
 
 function explain(problems: string[]) {
-  return problems.map(problem => problem.includes('exactly 0 Stat Points')
-    ? '이 성격으로 저장하려면 능력치 포인트를 배분해 주세요. 0포인트 구성은 노력 등 다른 중립 성격을 고를 수 있습니다.'
-    : problem);
+  return [...new Set(problems.map(problem => {
+    if (problem.includes('exactly 0 Stat Points')) {
+      return '이 성격으로 저장하려면 능력치 포인트를 배분해 주세요. 0포인트 구성은 노력 등 다른 중립 성격을 고를 수 있습니다.';
+    }
+    const learnset = problem.match(/^(.+?) can't learn (.+?)\.$/);
+    if (learnset) return `${displayName(learnset[1])}의 습득 목록에 ${displayName(learnset[2])} 기술이 없습니다.`;
+    const ability = problem.match(/^(.+?) can't have (.+?)\.$/);
+    if (ability) return `${displayName(ability[1])}에게 ${displayName(ability[2])} 특성을 지정할 수 없습니다.`;
+    const unknown = problem.match(/^"(.+)" is an invalid (item|ability|nature|move)\.$/);
+    if (unknown) {
+      const fields = { item: '지닌물건', ability: '특성', nature: '성격', move: '기술' } as const;
+      return `현재 규칙에서 사용할 수 없는 ${fields[unknown[2] as keyof typeof fields]}입니다. (${displayName(unknown[1])})`;
+    }
+    console.warn('Team validation:', problem);
+    return '현재 M-D 규칙에서 사용할 수 없는 조합입니다. 폼·특성·기술·지닌물건을 확인해 주세요.';
+  }))];
 }
 
 export function validateBuild(build: Build): BuildLabels {

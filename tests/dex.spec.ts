@@ -20,6 +20,10 @@ test('포켓몬 이름과 도감 번호로 찾고 습득 기술을 양방향으�
   await expect(page.getByRole('heading', { name: '화염방사' })).toBeVisible();
   await expect(page.getByText('90', { exact: true })).toBeVisible();
   await expect(page.getByText('100%', { exact: true })).toBeVisible();
+  await expect(page.getByText('10% 확률로 대상에게 화상을 입힙니다.')).toBeVisible();
+  await expect(page.getByText('Flamethrower', { exact: true })).toBeHidden();
+  await page.getByText('다른 언어 이름', { exact: true }).click();
+  await expect(page.getByText('Flamethrower', { exact: true })).toBeVisible();
   const learners = page.getByRole('region', { name: /이 기술을 배우는 포켓몬/ });
   await expect(learners.getByRole('link', { name: /거북왕/ })).toHaveCount(0);
   await learners.getByRole('link', { name: /리자몽/ }).click();

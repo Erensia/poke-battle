@@ -39,6 +39,9 @@ test('샘플과 파티를 다시 불러오고 저장한 파티로 싱글을 완�
       await page.getByLabel('HP', { exact: true }).fill('20');
       await page.getByLabel('특수공격', { exact: true }).fill('32');
     }
+    if (sample[1] === 'raichu') {
+      await page.getByLabel('지닌물건', { exact: true }).selectOption({ label: '풍선' });
+    }
     await saveSample(page, sample[0]);
   }
 
@@ -60,6 +63,25 @@ test('샘플과 파티를 다시 불러오고 저장한 파티로 싱글을 완�
   await page.getByRole('button', { name: '파티 저장' }).click();
   await expect(page.getByRole('status')).toHaveText('내 연습 파티 파티를 저장했습니다.');
 
+  // 이전 버전에서 저장한 영어 표시명으로 복원해 기존 데이터도 한국어로 보이는지 확인한다.
+  await page.evaluate(() => new Promise<void>((resolve, reject) => {
+    const open = indexedDB.open('poke-battle', 1);
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const transaction = db.transaction('parties', 'readwrite');
+      const store = transaction.objectStore('parties');
+      const lookup = store.getAll();
+      lookup.onsuccess = () => {
+        const party = lookup.result[0];
+        party.slots[2].labels.item = 'Air Balloon';
+        store.put(party);
+      };
+      transaction.oncomplete = () => { db.close(); resolve(); };
+      transaction.onabort = () => { db.close(); reject(transaction.error); };
+    };
+  }));
+
   await page.getByRole('navigation').getByRole('link', { name: '포켓몬 샘플' }).click();
   await page.getByRole('button', { name: samples[0][0], exact: true }).click();
   await page.getByLabel('기술 1', { exact: true }).selectOption('');
@@ -71,6 +93,7 @@ test('샘플과 파티를 다시 불러오고 저장한 파티로 싱글을 완�
   await expect(slots).toHaveCount(6);
   await expect(slots.nth(1)).toContainText('피카츄 샘플');
   await expect(slots.nth(2)).toContainText('라이츄 샘플');
+  await expect(slots.nth(2)).toContainText('지닌물건 풍선');
   await expect(slots.first()).toContainText('화염방사 · 에어슬래시');
   await page.getByRole('button', { name: '1번 슬롯 원본에서 갱신' }).click();
   await expect(slots.first()).not.toContainText('화염방사');

@@ -1,6 +1,8 @@
 import dexLocalizations from './dex-localizations.json' with { type: 'json' };
+import itemLocalizations from './item-localizations-ko.json' with { type: 'json' };
 
 const localized: Readonly<Record<string, { ko: string; ja: string }>> = dexLocalizations;
+const items: Readonly<Record<string, string>> = itemLocalizations;
 
 const names: Record<string, string> = {
   'Charizard-Mega-X': '메가리자몽X', 'Charizard-Mega-Y': '메가리자몽Y',
@@ -14,9 +16,6 @@ const names: Record<string, string> = {
   Torrent: '급류', 'Rain Dish': '젖은접시', Intimidate: '위협', Moxie: '자기과신',
   Guts: '근성', 'No Guard': '노가드', Steadfast: '불굴의마음', Immunity: '면역',
   'Thick Fat': '두꺼운지방', Gluttony: '먹보', Justified: '정의의마음',
-  'Charizardite X': '리자몽나이트X', 'Charizardite Y': '리자몽나이트Y',
-  'Sitrus Berry': '자뭉열매', Leftovers: '먹다남은음식', 'Life Orb': '생명의구슬',
-  'Choice Scarf': '구애스카프', 'Choice Band': '구애머리띠', 'Choice Specs': '구애안경',
   Hardy: '노력', Lonely: '외로움', Brave: '용감', Adamant: '고집', Naughty: '개구쟁이',
   Bold: '대담', Docile: '온순', Relaxed: '무사태평', Impish: '장난꾸러기', Lax: '촐랑',
   Timid: '겁쟁이', Hasty: '성급', Serious: '성실', Jolly: '명랑', Naive: '천진난만',
@@ -26,6 +25,7 @@ const names: Record<string, string> = {
 
 export function displayName(name: string) {
   if (Object.hasOwn(localized, name)) return localized[name].ko;
+  if (Object.hasOwn(items, name)) return items[name];
   return Object.hasOwn(names, name) ? names[name] : name;
 }
 

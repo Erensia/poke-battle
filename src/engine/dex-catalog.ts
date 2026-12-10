@@ -3,6 +3,7 @@ import { dataVersion } from '../builds.ts';
 import type { DexCatalog, DexMove } from '../dex.ts';
 import { getCatalog } from './catalog.ts';
 import { displayName, displayNames } from './names.ts';
+import { moveDescriptions } from './move-descriptions-ko.ts';
 
 const types: Record<string, string> = {
   Normal: '노말', Fire: '불꽃', Water: '물', Electric: '전기', Grass: '풀', Ice: '얼음',
@@ -61,7 +62,7 @@ export function getDexCatalog(): DexCatalog {
       accuracy: move.accuracy,
       pp: move.pp,
       target: targets[move.target],
-      description: move.desc || move.shortDesc,
+      description: moveDescriptions[id] ?? '이 기술의 한국어 효과 설명을 준비 중입니다.',
     };
   });
   dexCatalog = { version: dataVersion, forms, moves };
