@@ -7,7 +7,8 @@ export const dataVersion = 'champions-md-pkmn-0.11.2';
 
 export type StatPoints = Record<typeof stats[number], number>;
 export type Option = { id: string; name: string };
-export type Form = Option & { speciesId: string; abilities: Option[]; moves: Option[]; items: Option[] };
+export type LocalizedNames = { ko: string; en: string; ja: string };
+export type Form = Option & { names: LocalizedNames; number: number; speciesId: string; abilities: Option[]; moves: Option[]; items: Option[] };
 export type Catalog = { forms: Form[]; natures: Option[] };
 
 export type Build = {
@@ -66,7 +67,7 @@ export function pointsTotal(points: StatPoints) {
 export function getBuildIssues(build: Build, catalog: Catalog) {
   const issues: string[] = [];
   const form = catalog.forms.find(entry => entry.id === build.formId);
-  if (!form) issues.push('현재 수록된 폼을 선택해 주세요.');
+  if (!form) issues.push(build.formId ? 'M-D 참가 목록에 없는 폼입니다.' : '폼을 선택해 주세요.');
   if (form && !form.abilities.some(ability => ability.id === build.abilityId)) issues.push('선택한 폼의 특성을 지정해 주세요.');
   if (!catalog.natures.some(nature => nature.id === build.natureId)) issues.push('성격을 선택해 주세요.');
   if (form && build.itemId && !form.items.some(item => item.id === build.itemId)) issues.push('선택한 폼이 사용할 수 있는 지닌물건을 지정해 주세요.');
@@ -101,7 +102,7 @@ export function partyIssues(slots: PartySlot[], catalog: Catalog) {
   slots.forEach(({ build, labels }, index) => {
     const form = catalog.forms.find(entry => entry.id === build.formId);
     const slot = `${index + 1}번 슬롯`;
-    if (!form) issues.push(`${slot}의 폼을 현재 데이터에서 사용할 수 없습니다.`);
+    if (!form) issues.push(`${slot}의 폼은 M-D에 참가할 수 없습니다.`);
     if (form && species.has(form.speciesId)) issues.push(`${slot}의 ${labels.form}과 같은 종이 이미 편성되어 있습니다.`);
     if (form) species.add(form.speciesId);
     if (build.itemId) {

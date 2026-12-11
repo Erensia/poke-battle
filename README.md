@@ -44,7 +44,7 @@ npm run dev -- --host 127.0.0.1 --port 5175 --strictPort
 
 ## 포켓몬 샘플과 파티 편성
 
-1. **포켓몬 샘플**에서 검증팀에 사용한 12개 폼 중 하나를 골라 특성, 성격, 지닌물건, 능력치 포인트와 기술을 저장합니다. 현재 폼의 습득 목록과 엔진 검사를 모두 사용합니다.
+1. **포켓몬 샘플**에서 M-D 참가 목록의 288개 폼을 이름이나 도감 번호로 찾아 특성, 성격, 지닌물건, 능력치 포인트와 기술을 저장합니다. 현재 폼의 습득 목록과 엔진 검사를 모두 사용합니다.
 2. **파티 편성**에서 저장된 샘플을 추가하고 순서를 정합니다. 각 슬롯은 등록 시점 구성의 복사본을 저장하며, 필요할 때 원본에서 갱신할 수 있습니다. 1~5마리의 편성도 저장할 수 있습니다.
 3. **배틀**에서 저장한 파티와 싱글·더블 형식을 골라 선출을 준비합니다. 6마리 구성, 종·지닌물건 중복, 해당 M-D 형식의 엔진 검사를 통과하면 선출할 수 있습니다.
 
@@ -54,9 +54,9 @@ npm run dev -- --host 127.0.0.1 --port 5175 --strictPort
 
 **도감·기술**에서 포켓몬과 기술을 한국어·일본어·영어 이름으로 찾거나 포켓몬을 도감 번호로 찾습니다. 포켓몬 상세에서 습득 기술로 이동하고, 기술 상세에서 해당 기술을 배우는 포켓몬으로 돌아갈 수 있습니다. 검색과 샘플 편집기는 같은 M-D 습득 목록을 사용합니다.
 
-이름은 PokéAPI `5787c89`의 이름 CSV를 수록 범위로 추려 사용합니다. 기술 수치는 브라우저의 챔피언스 엔진에서 가져오며, 효과 설명은 해당 엔진의 기술 요약을 한국어로 표시합니다. 기존 샘플과 파티에 저장된 영어 지닌물건 이름도 불러올 때 한국어로 표시합니다. [포켓몬 이름 원본](https://github.com/PokeAPI/pokeapi/blob/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/pokemon_species_names.csv) [기술 이름 원본](https://github.com/PokeAPI/pokeapi/blob/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/move_names.csv) [지닌물건 이름 원본](https://github.com/PokeAPI/pokeapi/blob/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/item_names.csv) [PokéAPI 라이선스](public/licenses/pokeapi.txt)
+참가 폼과 지닌물건 목록은 Pokémon HOME의 2026-12-02 M-D 공지를 기준으로 고정합니다. 포켓몬·지닌물건 이름은 공지의 다국어 목록을, 기술·특성 이름은 PokéAPI `5787c89`를 사용합니다. 기술 수치와 습득 관계는 고정된 챔피언스 엔진에서 가져오며, 한국어 효과 설명이 아직 없는 기술은 도감에 준비 중으로 표시합니다. [M-D 공식 공지](https://news.pokemon-home.com/ko/page/878.html) [기술 이름 원본](https://github.com/PokeAPI/pokeapi/blob/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/move_names.csv) [특성 이름 원본](https://github.com/PokeAPI/pokeapi/blob/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/ability_names.csv) [PokéAPI 라이선스](public/licenses/pokeapi.txt)
 
-브라우저 Worker는 `@pkmn/sim@0.11.2`에 `@pkmn/mods@0.11.2`의 챔피언스 M-D 형식을 등록합니다. 고정된 테스트 편성으로 검증했으며, 전체 참가 목록과 효과의 공식 게임 대조는 [상세설계서](docs/상세설계서_배틀엔진·모드_20261209_v0.2.md)의 수용 테스트 범위에 남아 있습니다.
+브라우저 Worker는 `@pkmn/sim@0.11.2`에 `@pkmn/mods@0.11.2`의 챔피언스 M-D 형식을 등록합니다. `node scripts/update-md-roster.mjs`로 공식 폼 288개와 지닌물건 178개를 대조하고, 각 폼의 대표 구성을 싱글·더블 엔진으로 검증한 뒤 목록을 재생성할 수 있습니다. 기술·특성 등 세부 효과의 공식 게임 대조 범위는 [배틀 엔진 상세설계서](docs/상세설계서_배틀엔진·모드_20261209_v0.2.md)를 참조하세요.
 
 ## 브라우저 테스트
 

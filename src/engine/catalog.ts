@@ -1,32 +1,39 @@
 import { Dex, TeamValidator, toID, type PokemonSet } from '@pkmn/sim';
 import { getBuildIssues, partyIssues, type Build, type BuildLabels, type Catalog, type Option, type Party } from '../builds.ts';
-import { fixtureTeams } from './fixtures.ts';
 import { battleFormats, championsSingles, type BattleFormat } from './formats.ts';
 import { displayName } from './names.ts';
+import roster from './md-roster.json' with { type: 'json' };
 
 let catalog: Catalog | undefined;
+const eligibleForms = new Set(roster.forms.map(form => form.id));
+const eligibleItems = new Set(roster.itemIds);
+const korean = new Intl.Collator('ko');
 
 function option(entry: { id: string; name: string }): Option {
   return { id: entry.id, name: displayName(entry.name) };
 }
 
 function byName(left: Option, right: Option) {
-  return left.name.localeCompare(right.name, 'ko');
+  return korean.compare(left.name, right.name);
 }
 
 export function getCatalog(): Catalog {
   if (catalog) return catalog;
   const dex = Dex.mod('champions');
-  const { player, opponent } = fixtureTeams();
-  const items = dex.items.all().filter(item => item.exists && !item.isNonstandard);
-  const forms = [...player, ...opponent].map(set => dex.species.get(set.species)).map(form => ({
-    ...option(form),
-    speciesId: toID(form.baseSpecies),
-    abilities: Object.values(form.abilities).map(name => option(dex.abilities.get(name))),
-    items: items.filter(item => !item.megaStone || Object.hasOwn(item.megaStone, form.name)).map(option).sort(byName),
-    moves: [...dex.species.getMovePool(form.id)].map(id => dex.moves.get(id))
-      .filter(move => move.exists && !move.isNonstandard).map(option).sort(byName),
-  }));
+  const items = roster.itemIds.map(id => dex.items.get(id)).map(item => ({ ...option(item), megaStone: item.megaStone })).sort(byName);
+  const moveOptions = new Map(dex.moves.all().filter(move => move.exists && !move.isNonstandard).map(move => [move.id, option(move)]));
+  const forms = roster.forms.map(({ id, names }) => {
+    const form = dex.species.get(id);
+    return {
+      id, name: names.ko, names, number: form.num, speciesId: toID(form.baseSpecies),
+      abilities: Object.values(form.abilities)
+        .filter(name => id !== 'greninja' || toID(name) !== 'battlebond')
+        .map(name => option(dex.abilities.get(name))),
+      items: items.filter(item => !item.megaStone || Object.hasOwn(item.megaStone, form.name)).map(({ id, name }) => ({ id, name })),
+      moves: [...dex.species.getMovePool(form.id)].map(id => moveOptions.get(id))
+        .filter(move => move !== undefined).sort(byName),
+    };
+  }).sort(byName);
   catalog = { forms, natures: dex.natures.all().map(option).sort(byName) };
   return catalog;
 }
@@ -95,6 +102,16 @@ export function prepareParty(party: Party, format: BattleFormat) {
 }
 
 export function validateBattleTeam(team: PokemonSet[], format: BattleFormat) {
+  const dex = Dex.mod('champions');
+  const eligibilityIssues = team.flatMap(set => {
+    const form = dex.species.get(set.species);
+    const issues = [];
+    if (!eligibleForms.has(form.id)) issues.push(`${displayName(set.species)}의 폼은 M-D에 참가할 수 없습니다.`);
+    if (form.id === 'greninja' && toID(set.ability) === 'battlebond') issues.push('유대변화는 해당 개굴닌자 폼에서만 사용할 수 있습니다.');
+    if (set.item && !eligibleItems.has(dex.items.get(set.item).id)) issues.push(`${displayName(set.item)}은 M-D에서 사용할 수 없습니다.`);
+    return issues;
+  });
+  if (eligibilityIssues.length) throw new Error(`참가할 수 없는 편성입니다.\n${eligibilityIssues.join('\n')}`);
   const problems = TeamValidator.get(battleFormats[format].id).validateTeam(structuredClone(team));
   if (problems?.length) throw new Error(`참가할 수 없는 편성입니다.\n${explain(problems).join('\n')}`);
 }

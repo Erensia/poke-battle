@@ -54,10 +54,40 @@ test('기술 검색 순서, 검색 조건 복원, 가변 위력과 잘못된 주
   await expect(page.getByRole('status')).toHaveText('검색 결과 0건');
   await page.getByRole('button', { name: '검색어 지우기' }).click();
   await expect(search).toHaveValue('');
-  await expect(page.getByRole('status')).toHaveText('검색 결과 297건');
+  await expect(page.getByRole('status')).toHaveText('검색 결과 520건');
 
   await page.goto('/moves/unknown-move');
   await expect(page.getByRole('heading', { name: '등록된 항목을 찾을 수 없습니다' })).toBeVisible();
   await page.getByRole('link', { name: '도감·기술 목록으로 돌아가기' }).click();
   await expect(page.getByRole('searchbox', { name: '기술 이름' })).toBeVisible();
+});
+
+test('M-D 공식 폼을 검색해 새 폼의 기술·특성·메가스톤을 지정한 샘플을 저장한다', async ({ page }) => {
+  await page.goto('/dex?q=%23479');
+  await expect(page.getByRole('status')).toHaveText('검색 결과 6건');
+  await expect(page.locator('a[href="/dex/rotomwash"]')).toBeVisible();
+  const search = page.getByRole('searchbox');
+  await search.fill('Mewtwo');
+  await expect(page.getByRole('status')).toHaveText('검색 결과 0건');
+  await search.fill('ヒードラン');
+  await page.getByRole('link', { name: /히드런/ }).click();
+  await expect(page.getByText('메가히드런 · 히드런나이트')).toBeVisible();
+  await page.getByRole('region', { name: /습득 기술/ }).getByRole('link', { name: /대지의힘/ }).click();
+  await expect(page.getByRole('region', { name: /이 기술을 배우는 포켓몬/ }).getByRole('link', { name: /히드런/ })).toBeVisible();
+
+  await page.goto('/samples');
+  const form = page.getByLabel('폼', { exact: true });
+  await page.getByRole('searchbox', { name: '폼 검색' }).fill('#485');
+  await expect(form.locator('option')).toHaveCount(2);
+  await form.selectOption('heatran');
+  await page.getByLabel('샘플 이름').fill('히드런 연습');
+  await page.getByLabel('특성').selectOption({ label: '타오르는불꽃' });
+  await page.getByLabel('지닌물건').selectOption({ label: '히드런나이트' });
+  await page.getByLabel('기술 1').selectOption({ label: '대지의힘' });
+  await page.getByRole('button', { name: '샘플 저장' }).click();
+  await expect(page.getByRole('status')).toHaveText('히드런 연습 샘플을 저장했습니다.');
+  await page.reload();
+  await page.getByRole('button', { name: '히드런 연습' }).click();
+  await expect(form).toHaveValue('heatran');
+  await expect(page.getByLabel('지닌물건')).toHaveValue('heatranite');
 });

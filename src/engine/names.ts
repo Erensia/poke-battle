@@ -1,8 +1,12 @@
 import dexLocalizations from './dex-localizations.json' with { type: 'json' };
 import itemLocalizations from './item-localizations-ko.json' with { type: 'json' };
+import roster from './md-roster.json' with { type: 'json' };
+import type { LocalizedNames } from '../builds.ts';
 
 const localized: Readonly<Record<string, { ko: string; ja: string }>> = dexLocalizations;
 const items: Readonly<Record<string, string>> = itemLocalizations;
+const rosterNames = new Map(roster.forms.map(form => [form.engineName, form.names]));
+const megaNames: Readonly<Record<string, string>> = roster.megaNames;
 
 const names: Record<string, string> = {
   'Charizard-Mega-X': '메가리자몽X', 'Charizard-Mega-Y': '메가리자몽Y',
@@ -24,11 +28,14 @@ const names: Record<string, string> = {
 };
 
 export function displayName(name: string) {
+  const form = rosterNames.get(name);
+  if (form) return form.ko;
   if (Object.hasOwn(localized, name)) return localized[name].ko;
   if (Object.hasOwn(items, name)) return items[name];
-  return Object.hasOwn(names, name) ? names[name] : name;
+  if (Object.hasOwn(names, name)) return names[name];
+  return Object.hasOwn(megaNames, name) ? megaNames[name] : name;
 }
 
-export function displayNames(name: string) {
-  return { ko: displayName(name), en: name, ja: Object.hasOwn(localized, name) ? localized[name].ja : '' };
+export function displayNames(name: string): LocalizedNames {
+  return rosterNames.get(name) ?? { ko: displayName(name), en: name, ja: Object.hasOwn(localized, name) ? localized[name].ja : '' };
 }

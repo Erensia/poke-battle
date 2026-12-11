@@ -32,8 +32,8 @@ export function getDexCatalog(): DexCatalog {
     const species = dex.species.get(form.id);
     return {
       id: form.id,
-      names: displayNames(species.name),
-      number: species.num,
+      names: form.names,
+      number: form.number,
       types: species.types.map(type => types[type] ?? type),
       baseStats: { ...species.baseStats },
       abilities: form.abilities,

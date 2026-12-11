@@ -1,7 +1,6 @@
-import type { Option, StatPoints } from './builds.ts';
+import type { LocalizedNames, Option, StatPoints } from './builds.ts';
 
-type DexNames = { ko: string; en: string; ja: string };
-type DexEntry = { id: string; names: DexNames };
+type DexEntry = { id: string; names: LocalizedNames };
 
 export type DexForm = DexEntry & {
   number: number;
@@ -53,7 +52,7 @@ function normalize(value: string) {
 function matchRank(entry: DexEntry, query: string) {
   if (!query) return 0;
   const names = [entry.id, entry.names.ko, entry.names.ja, entry.names.en].map(normalize);
-  if (names.includes(query)) return 0;
+  if (names.includes(query) || entry.id === query.replace(/[^a-z0-9]/g, '')) return 0;
   if (names.some(name => name.startsWith(query))) return 1;
   if (names.some(name => name.includes(query))) return 2;
   return -1;
@@ -66,7 +65,7 @@ function orderedMatches<T extends DexEntry>(entries: T[], query: string, order: 
     .map(({ entry }) => entry);
 }
 
-export function searchForms(forms: DexForm[], input: string) {
+export function searchForms<T extends DexEntry & { number: number }>(forms: T[], input: string) {
   const query = normalize(input);
   if (/^#?\d+$/.test(query)) {
     return forms.filter(form => form.number === Number(query.replace(/^#/, '')))

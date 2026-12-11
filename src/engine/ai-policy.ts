@@ -1,5 +1,5 @@
-import { Battle, PRNG, type Pokemon, type PokemonSet } from '@pkmn/sim';
-import { calculate, Move as CalcMove, Pokemon as CalcPokemon } from '@smogon/calc';
+import { Battle, PRNG, toID, type Move, type Pokemon, type PokemonSet } from '@pkmn/sim';
+import { calculate, Generations, Move as CalcMove, Pokemon as CalcPokemon } from '@smogon/calc';
 
 type Seed = ReturnType<PRNG['getSeed']>;
 type Choice = { text: string; bench?: number; mega?: boolean };
@@ -9,6 +9,7 @@ type Side = Battle['p2'];
 const scenarioCount = 5;
 const shortlistThreshold = 32;
 const shortlistSize = 12;
+const generation = Generations.get(0);
 
 export class AiDecisionError extends Error {
   constructor(cause?: unknown) {
@@ -110,16 +111,36 @@ function battleCandidates(battle: Battle) {
 
 type Matchup = { dealt: number; received: number };
 
-function expectedStrike(battle: Battle, source: PokemonSet, target: PokemonSet) {
-  const from = new CalcPokemon(0, source.species, { ability: source.ability, item: source.item, nature: source.nature, evs: source.evs });
-  const to = new CalcPokemon(0, target.species, { ability: target.ability, item: target.item, nature: target.nature, evs: target.evs });
-  return Math.max(0, ...source.moves.map(name => {
+function baseDamageFraction(source: Pokemon, target: Pokemon, move: Move) {
+  const dex = source.battle.dex;
+  if (move.category === 'Status' || !dex.getImmunity(move, target)) return 0;
+  const physical = move.category === 'Physical';
+  const modifier = 2 ** dex.getEffectiveness(move, target);
+  const stab = source.hasType(move.type) ? 1.5 : 1;
+  return 0.44 * move.basePower * modifier * stab * source.storedStats[physical ? 'atk' : 'spa'] /
+    (target.storedStats[physical ? 'def' : 'spd'] * target.maxhp);
+}
+
+function calculatorFighter({ set }: Pokemon) {
+  if (!generation.species.get(toID(set.species)) || (set.item && !generation.items.get(toID(set.item))) ||
+      (set.ability && !generation.abilities.get(toID(set.ability)))) return undefined;
+  return new CalcPokemon(0, set.species, { ability: set.ability, item: set.item, nature: set.nature, evs: set.evs });
+}
+
+function expectedStrike(battle: Battle, source: Pokemon, target: Pokemon) {
+  const from = calculatorFighter(source);
+  const to = calculatorFighter(target);
+  return Math.max(0, ...source.set.moves.map(name => {
     const move = battle.dex.moves.get(name);
     if (move.category === 'Status') return 0;
-    const result = calculate(0, from, to, new CalcMove(0, name, { overrides: { basePower: move.basePower } }));
-    const [min, max] = result.range();
     const accuracy = move.accuracy === true ? 1 : move.accuracy / 100;
-    return Number.isFinite(min + max) ? Math.min(2, (min + max) / (2 * to.maxHP())) * accuracy : 0;
+    if (from && to && generation.moves.get(move.id)) {
+      const result = calculate(0, from, to, new CalcMove(0, name, { overrides: { basePower: move.basePower } }));
+      const [min, max] = result.range();
+      if (Number.isFinite(min + max)) return Math.min(2, (min + max) / (2 * to.maxHP())) * accuracy;
+    }
+    // Team preview can still compare the engine's types, stats and move power for forms the calculator lacks.
+    return Math.min(2, baseDamageFraction(source, target, move)) * accuracy;
   }));
 }
 
@@ -139,10 +160,10 @@ function teamOrders(size: number, picks: number, selected: number[] = [], output
 }
 
 function chooseTeam(battle: Battle, rng: PRNG) {
-  const confirmed = battle.p1.choice.actions.flatMap(action => action.choice === 'team' && action.pokemon ? [action.pokemon.set] : []);
+  const confirmed = battle.p1.choice.actions.flatMap(action => action.choice === 'team' && action.pokemon ? [action.pokemon] : []);
   if (confirmed.length !== battle.p1.pickedTeamSize()) throw new AiDecisionError();
 
-  const matchups = battle.p2.team.map(source => confirmed.map(target => ({
+  const matchups = battle.p2.pokemon.map(source => confirmed.map(target => ({
     dealt: expectedStrike(battle, source, target), received: expectedStrike(battle, target, source),
   })));
   const activeCount = battle.activePerHalf;
@@ -188,12 +209,7 @@ function nextPressure(battle: Battle) {
   return allies.reduce((sum, ally) => sum + Math.max(0, ...foes.flatMap(foe =>
     foe.moveSlots.filter(slot => slot.pp > 0 && !slot.disabled).map(slot => {
       const move = battle.dex.moves.get(slot.id);
-      if (move.category === 'Status' || !battle.dex.getImmunity(move, ally)) return 0;
-      const physical = move.category === 'Physical';
-      const modifier = 2 ** battle.dex.getEffectiveness(move, ally);
-      const stab = foe.hasType(move.type) ? 1.5 : 1;
-      return Math.min(1, 0.44 * move.basePower * modifier * stab * foe.storedStats[physical ? 'atk' : 'spa'] /
-        (ally.storedStats[physical ? 'def' : 'spd'] * ally.maxhp));
+      return Math.min(1, baseDamageFraction(foe, ally, move));
     }))), 0);
 }
 

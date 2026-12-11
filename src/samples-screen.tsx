@@ -3,6 +3,7 @@ import {
   getBuildIssues, newBuild, newRecord, pointsTotal, statLabels, statPointCap, stats, totalStatPointCap, validateName,
   type Build, type Catalog, type Sample,
 } from './builds.ts';
+import { searchForms } from './dex.ts';
 import type { EngineClient } from './engine/client.ts';
 import { ChoiceField, errorMessage, RecordList } from './library-ui.tsx';
 import { deleteRecord, listRecords, saveRecord } from './storage.ts';
@@ -15,6 +16,7 @@ export function SamplesScreen({ engine }: { engine: EngineClient }) {
   const [catalog, setCatalog] = useState<Catalog>();
   const [samples, setSamples] = useState<Sample[]>([]);
   const [draft, setDraft] = useState(emptySample);
+  const [formQuery, setFormQuery] = useState('');
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<{ message: string; error?: boolean }>();
 
@@ -35,12 +37,15 @@ export function SamplesScreen({ engine }: { engine: EngineClient }) {
   useEffect(() => { void reload(); }, [engine]);
 
   const form = catalog?.forms.find(entry => entry.id === draft.build.formId);
+  const formMatches = catalog ? searchForms(catalog.forms, formQuery) : [];
+  const formOptions = form && !formMatches.includes(form) ? [form, ...formMatches] : formMatches;
   function updateBuild(change: Partial<Build>) {
     setDraft(previous => ({ ...previous, build: { ...previous.build, ...change } }));
   }
 
   function edit(sample: Sample) {
     setDraft(structuredClone(sample));
+    setFormQuery('');
     setFeedback(undefined);
   }
 
@@ -88,7 +93,7 @@ export function SamplesScreen({ engine }: { engine: EngineClient }) {
   return (
     <>
       <h1>포켓몬 샘플</h1>
-      <p>수록된 폼으로 대전용 샘플을 구성합니다. 저장한 샘플은 이 브라우저에 보관됩니다.</p>
+      <p>M-D에 참가할 포켓몬의 샘플을 구성합니다. 저장한 샘플은 이 브라우저에 보관됩니다.</p>
       <RecordList records={samples} currentId={draft.id} title="샘플" busy={busy} onSelect={edit}
         onNew={() => edit(emptySample())} onReload={() => void reload()} />
       <section aria-labelledby="sample-editor">
@@ -99,8 +104,12 @@ export function SamplesScreen({ engine }: { engine: EngineClient }) {
               <legend>포켓몬 설정</legend>
               <div className="form-grid">
                 <label>샘플 이름<input value={draft.name} onChange={event => setDraft({ ...draft, name: event.target.value })} /></label>
-                <ChoiceField title="폼" empty="폼 선택" value={draft.build.formId} options={catalog.forms} oldLabel={draft.labels.form}
-                  onChange={id => updateBuild({ formId: id, abilityId: draft.build.abilityId || catalog.forms.find(entry => entry.id === id)?.abilities[0]?.id || '' })} />
+                <label>폼 검색<input type="search" placeholder="이름 또는 도감 번호" value={formQuery} onChange={event => setFormQuery(event.target.value)} /></label>
+                <ChoiceField title="폼" empty={formMatches.length ? '폼 선택' : '검색 결과 없음'} value={draft.build.formId}
+                  options={formOptions} oldLabel={draft.labels.form} onChange={id => {
+                    const next = catalog.forms.find(entry => entry.id === id);
+                    updateBuild({ formId: id, abilityId: draft.build.abilityId || next?.abilities[0]?.id || '' });
+                  }} />
                 <ChoiceField title="특성" empty="특성 선택" value={draft.build.abilityId} options={form?.abilities ?? []} oldLabel={draft.labels.ability}
                   onChange={abilityId => updateBuild({ abilityId })} />
                 <ChoiceField title="성격" empty="성격 선택" value={draft.build.natureId} options={catalog.natures} oldLabel={draft.labels.nature}

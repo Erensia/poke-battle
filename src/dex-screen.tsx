@@ -72,7 +72,7 @@ function Search({ catalog }: { catalog: DexCatalog }) {
   return (
     <>
       <h1>도감·기술</h1>
-      <p>M-D 샘플 편집에 사용하는 {catalog.forms.length}개 폼과 습득 기술을 검색합니다.</p>
+      <p>M-D 참가 목록의 {catalog.forms.length}개 폼과 습득 기술을 검색합니다.</p>
       <div className="actions" role="group" aria-label="검색 대상">
         <button className="secondary" type="button" aria-pressed={view === 'forms'} onClick={() => changeSearch('forms', text)}>
           포켓몬
@@ -109,6 +109,7 @@ function FormDetail({ form, moves, version }: { form: DexForm; moves: DexMove[];
       <p>{dexNumber(form.number)}</p>
       <AlternateNames names={form.names} />
       <dl className="dex-facts">
+        <div><dt>M-D 참가</dt><dd>편성 가능</dd></div>
         <div><dt>타입</dt><dd>{form.types.join(' · ')}</dd></div>
         <div><dt>특성</dt><dd>{form.abilities.map(ability => ability.name).join(' · ')}</dd></div>
         <div>
