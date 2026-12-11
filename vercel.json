@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/battle/setup", "destination": "/index.html" },
+    { "source": "/battle/play", "destination": "/index.html" },
+    { "source": "/battle/result", "destination": "/index.html" },
+    { "source": "/samples", "destination": "/index.html" },
+    { "source": "/parties", "destination": "/index.html" },
+    { "source": "/dex", "destination": "/index.html" },
+    { "source": "/dex/:formId", "destination": "/index.html" },
+    { "source": "/moves/:moveId", "destination": "/index.html" }
+  ]
+}

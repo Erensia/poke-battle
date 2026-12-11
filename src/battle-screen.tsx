@@ -25,8 +25,9 @@ type Settlement =
 const modes = { practice: '단판 연습', streak: '연승 챌린지', rank: '랭크 연습', tournament: '토너먼트' } as const;
 const progressLabels = { streak: '연승 기록', rank: '랭크 기록', tournament: '토너먼트 기록' };
 type Mode = keyof typeof modes;
+const battlePaths = { selection: '/battle/setup', actions: '/battle/play', replacement: '/battle/play', finished: '/battle/result' };
 
-function setBattleQuery(key: 'mode' | 'format', value: string | null) {
+function setBattleQuery(key: 'mode' | 'format' | 'party', value: string | null) {
   const url = new URL(window.location.href);
   if (value) url.searchParams.set(key, value);
   else url.searchParams.delete(key);
@@ -70,7 +71,8 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
   const canResumeBracket = Boolean(currentTournament && canResumeTournament(currentTournament));
   const canResumeRankMatch = Boolean(currentRank && canResumeRank(currentRank));
   const resultPending = Boolean(modeRound && battle?.phase === 'finished' && !settlement);
-  const confirmLeave = Boolean(modeRound && battle && (resultPending || battle.phase === 'actions' || battle.phase === 'replacement'));
+  const phase = battle?.phase;
+  const confirmLeave = resultPending || phase === 'actions' || phase === 'replacement';
 
   function showStreak(format: BattleFormat, progress?: StreakProgress) {
     setStreaks(previous => ({ ...previous, [format]: progress ?? null }));
@@ -127,6 +129,16 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
     });
     return () => { cancelled = true; };
   }, [format, mode, progressRefresh]);
+
+  useLayoutEffect(() => {
+    const url = new URL(window.location.href);
+    if (!phase && !url.pathname.startsWith('/battle/')) return;
+    const path = battlePaths[phase ?? 'selection'];
+    if (url.pathname !== path) {
+      url.pathname = path;
+      window.history.replaceState(window.history.state, '', url);
+    }
+  }, [phase]);
 
   useEffect(() => {
     if (!confirmLeave) return;
@@ -462,7 +474,7 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
             )}
             {chooseParty && <ChoiceField title="배틀 파티" value={partyId} empty="기본 연습 파티" oldLabel="저장한 파티"
               options={parties.map(entry => ({ id: entry.id, name: `${entry.name} (${entry.slots.length}/${partySize})` }))}
-              onChange={id => { setPartyId(id); setError(undefined); }} />}
+              onChange={id => { setPartyId(id); setBattleQuery('party', id || null); setError(undefined); }} />}
             <div className="actions">
               {mode === 'streak' ? <>
                 {canResume && <button type="button" disabled={pending !== null || Boolean(progressError)} onClick={() => void prepareStreak(false)}>도전 이어하기</button>}

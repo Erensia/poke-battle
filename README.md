@@ -87,6 +87,12 @@ MVP 기준 측정은 앱 `index-DPGaKbBz.js`와 Worker `engine.worker-CHzEsH33.j
 | 싱글 데미지 분석 | 30 | p95 0.7ms | p95 500ms |
 | 더블 데미지 분석 | 30 | p95 1.0ms | p95 500ms |
 
+### Vercel 배포 설정
+
+`vercel.json`은 Node.js 24에서 `npm ci`와 `npm run build`로 만든 `dist`를 제공하도록 설정합니다. 배틀과 도감 등 등록된 화면 주소는 `index.html`로 연결됩니다. [Vercel의 Vite 배포 안내](https://vercel.com/docs/frameworks/frontend/vite)
+
+선출 화면은 `/battle/setup`, 경기 중에는 `/battle/play`, 경기 결과는 `/battle/result`를 사용합니다. 진행·결과 주소를 새 탭에서 열거나 새로고침하면 배틀 준비로 돌아갑니다. 모드·형식·파티 쿼리는 유지되며, 저장한 진행 기록이 있으면 준비 화면에서 이어갈 수 있습니다. Vercel Preview와 운영 사이트의 저장소는 각 주소에 따로 보관됩니다.
+
 ## Showdown 원본 대조
 
 원본 비교에는 [Showdown `59d1ddf`](https://github.com/smogon/pokemon-showdown/tree/59d1ddf8aa3d01bb54ad3a5a0721b8543f5ceeb4)와 [Smogon 데미지 계산기](https://github.com/smogon/damage-calc)의 `@smogon/calc@0.12.0` 챔피언스 모드를 사용합니다.
