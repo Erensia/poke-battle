@@ -1,6 +1,6 @@
 # 포켓몬 배틀 웹앱
 
-AI 대전을 연습하고 배틀 중 데미지를 분석하는 웹앱입니다. [기획서와 MVP 범위](docs/기획서_포켓몬배틀웹앱_20261209_v0.2.md)
+AI 대전을 연습하고 배틀 중 데미지를 분석하는 웹앱입니다. [기획서와 MVP 범위](docs/00_MVP/기획서_포켓몬배틀웹앱_20261209_v0.2.md) · [Phase 1.0 개발 순서와 작업 방식](docs/01_Phase/01_phase1.0/README.md)
 
 ## M-D 연습 화면
 
@@ -58,7 +58,7 @@ npm run dev -- --host 127.0.0.1 --port 5175 --strictPort
 
 참가 폼과 지닌물건 목록은 Pokémon HOME의 2026-12-02 M-D 공지를 기준으로 고정합니다. 포켓몬·지닌물건 이름은 공지의 다국어 목록을, 기술·특성 이름은 PokéAPI `5787c89`를 사용합니다. 기술 수치와 습득 관계는 고정된 챔피언스 엔진에서 가져오며, 한국어 효과 설명이 아직 없는 기술은 도감에 준비 중으로 표시합니다. [M-D 공식 공지](https://news.pokemon-home.com/ko/page/878.html) [기술 이름 원본](https://github.com/PokeAPI/pokeapi/blob/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/move_names.csv) [특성 이름 원본](https://github.com/PokeAPI/pokeapi/blob/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/ability_names.csv) [PokéAPI 라이선스](public/licenses/pokeapi.txt)
 
-브라우저 Worker는 `@pkmn/sim@0.11.2`에 `@pkmn/mods@0.11.2`의 챔피언스 M-D 형식을 등록합니다. `node scripts/update-md-roster.mjs`로 공식 폼 288개와 지닌물건 178개를 대조하고, 각 폼의 대표 구성을 싱글·더블 엔진으로 검증한 뒤 목록을 재생성할 수 있습니다. 기술·특성 등 세부 효과의 공식 게임 대조 범위는 [배틀 엔진 상세설계서](docs/상세설계서_배틀엔진·모드_20261209_v0.2.md)를 참조하세요.
+브라우저 Worker는 `@pkmn/sim@0.11.2`에 `@pkmn/mods@0.11.2`의 챔피언스 M-D 형식을 등록합니다. `node scripts/update-md-roster.mjs`로 공식 폼 288개와 지닌물건 178개를 대조하고, 각 폼의 대표 구성을 싱글·더블 엔진으로 검증한 뒤 목록을 재생성할 수 있습니다. 기술·특성 등 세부 효과의 공식 게임 대조 범위는 [배틀 엔진 상세설계서](docs/00_MVP/상세설계서_배틀엔진·모드_20261209_v0.2.md)를 참조하세요.
 
 ## 브라우저 테스트
 
