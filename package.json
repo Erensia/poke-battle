@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "verify:champions": "node scripts/verify-champions.mjs",
+    "benchmark:battle": "npm run build && node scripts/benchmark-battle.mjs",
     "test:browser": "npm run build && playwright test"
   },
   "dependencies": {

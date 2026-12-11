@@ -69,6 +69,24 @@ npx playwright install chromium
 npm run test:browser
 ```
 
+### 배틀 응답성 검증
+
+`npm run benchmark:battle`은 프로덕션 빌드를 만든 뒤 브라우저에서 N-02의 응답성 기준을 측정합니다. 브라우저와 Node.js 버전, CPU, 빌드 파일명, 표본 수와 결과를 JSON으로 출력합니다.
+
+- **명령 접수**는 싱글 화면에서 기술 확정 클릭부터 Worker로 명령을 보내기까지 30건을 측정합니다. 최댓값 기준은 100ms입니다.
+- **턴 처리·데미지 분석**은 싱글·더블 각각 연승·랭크·토너먼트 경기의 첫 턴 조건을 섞어 항목별 30건을 측정합니다. Worker 요청부터 응답까지의 p95 기준은 턴 처리 1초, 데미지 분석 500ms입니다.
+- 워밍업 표본은 집계에서 제외합니다. 화면 렌더링과 연출 시간은 집계에 포함하지 않습니다.
+
+MVP 기준 측정은 앱 `index-DPGaKbBz.js`와 Worker `engine.worker-CHzEsH33.js`로 진행했습니다. 환경은 Windows x64, Intel Core i5-12500T, Chrome 158.0.8127.109, Node.js 24.18.0입니다.
+
+| 항목 | 표본 | 측정값 | 기준 |
+| --- | ---: | ---: | ---: |
+| 싱글 명령 접수 | 30 | 최대 1.3ms | 최대 100ms |
+| 싱글 턴 처리 | 30 | p95 60.9ms | p95 1,000ms |
+| 더블 턴 처리 | 30 | p95 679.9ms | p95 1,000ms |
+| 싱글 데미지 분석 | 30 | p95 0.7ms | p95 500ms |
+| 더블 데미지 분석 | 30 | p95 1.0ms | p95 500ms |
+
 ## Showdown 원본 대조
 
 원본 비교에는 [Showdown `59d1ddf`](https://github.com/smogon/pokemon-showdown/tree/59d1ddf8aa3d01bb54ad3a5a0721b8543f5ceeb4)와 [Smogon 데미지 계산기](https://github.com/smogon/damage-calc)의 `@smogon/calc@0.12.0` 챔피언스 모드를 사용합니다.
