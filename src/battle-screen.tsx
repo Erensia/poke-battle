@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { BattlePanel } from './battle-panel.tsx';
 import { partySize, type Party } from './builds.ts';
 import type { BattleCommand, BattleView, FieldView } from './engine/battle.ts';
@@ -35,6 +35,8 @@ function setBattleQuery(key: 'mode' | 'format', value: string | null) {
 
 export function BattleScreen({ engine }: { engine: EngineClient }) {
   const pendingRef = useRef(false);
+  const battleSection = useRef<HTMLElement>(null);
+  const focusBeforeAction = useRef<HTMLElement>(null);
   const [pending, setPending] = useState<Pending | null>(null);
   const [error, setError] = useState<{ message: string; area: 'battle' | 'verification' }>();
   const [verification, setVerification] = useState<Verification>();
@@ -136,8 +138,31 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
     return () => window.removeEventListener('beforeunload', warn);
   }, [confirmLeave]);
 
+  function rememberBattleFocus() {
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && battleSection.current?.contains(active)) focusBeforeAction.current = active;
+  }
+
+  useLayoutEffect(() => {
+    const section = battleSection.current;
+    const previous = focusBeforeAction.current;
+    if (!section || !previous || (pending !== null && !evolution)) return;
+    if (!evolution) focusBeforeAction.current = null;
+
+    // Disabled and replaced turn controls can release focus to the document body.
+    const active = document.activeElement;
+    if (active !== document.body && active !== previous) return;
+    if (!evolution && section.contains(previous) && !previous.matches(':disabled')) {
+      previous.focus();
+      return;
+    }
+    const next = section.querySelector<HTMLElement>('[data-battle-focus]:not(:disabled)') ?? section.querySelector('h2');
+    next?.focus();
+  }, [battle, pending, evolution]);
+
   async function runAction(type: Pending, action: () => Promise<void>) {
     if (pendingRef.current) return;
+    if (type !== 'verify') rememberBattleFocus();
     pendingRef.current = true;
     setPending(type);
     setError(undefined);
@@ -224,6 +249,7 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
   }
 
   function closeBattle() {
+    rememberBattleFocus();
     setBattle(undefined);
     setModeRound(undefined);
     setSettlement(undefined);
@@ -352,8 +378,8 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
   return (
     <>
       <h1>M-D 배틀 연습</h1>
-      <section aria-labelledby="battle-heading" aria-busy={pending !== null && pending !== 'verify'}>
-        <h2 id="battle-heading">{rules.label}</h2>
+      <section ref={battleSection} aria-labelledby="battle-heading" aria-busy={pending !== null && pending !== 'verify'}>
+        <h2 id="battle-heading" tabIndex={-1}>{rules.label}</h2>
         <p>파티에서 {rules.picks}마리를 선출해 연습 상대와 대전합니다. 100턴까지 승부가 나지 않으면 무승부로 끝납니다.</p>
         {(!battle || battle.phase === 'selection') && <p>연습 상대 AI는 내 파티 전체와 확정한 선출·행동을 보고 대응합니다.</p>}
         {streakRound && <p>연승 챌린지 · {streakRound.round}라운드 · 상대 {battle?.opponentName}</p>}

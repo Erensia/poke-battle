@@ -49,7 +49,7 @@ function SingleActions({ view, busy, submit, analysis }: ActionProps) {
           )}
           <div className="move-options">
             {slot.moves.map(move => (
-              <button className="secondary" type="button" key={move.slot} aria-pressed={draft?.slot === move.slot} onClick={() => setSelectedMove(move.slot)}>
+              <button className="secondary" type="button" key={move.slot} data-battle-focus="" aria-pressed={draft?.slot === move.slot} onClick={() => setSelectedMove(move.slot)}>
                 <MoveLabel {...move} />
               </button>
             ))}
@@ -62,7 +62,8 @@ function SingleActions({ view, busy, submit, analysis }: ActionProps) {
         <fieldset className="actions" disabled={busy}>
           <legend>{view.phase === 'replacement' ? '교체할 포켓몬을 선택해 주세요' : '교체'}</legend>
           {view.bench.map(pokemon => (
-            <button type="button" key={pokemon.slot} onClick={() => submit([{ type: 'switch', position: 0, slot: pokemon.slot }])}>
+            <button type="button" key={pokemon.slot} data-battle-focus={view.phase === 'replacement' ? '' : undefined}
+              onClick={() => submit([{ type: 'switch', position: 0, slot: pokemon.slot }])}>
               {pokemon.name} · HP {pokemon.hp}/{pokemon.maxHp}
             </button>
           ))}
@@ -102,7 +103,7 @@ function DoubleActions({ view, busy, submit, analysis }: ActionProps) {
             {slot.moves.length > 0 && (
               <div className="move-options">
                 {slot.moves.map(option => (
-                  <button className="secondary" type="button" key={option.slot} aria-pressed={move?.slot === option.slot}
+                  <button className="secondary" type="button" key={option.slot} data-battle-focus="" aria-pressed={move?.slot === option.slot}
                     onClick={() => choose({ type: 'move', position, slot: option.slot, mega: false,
                       target: option.targets.length === 1 ? option.targets[0].location : undefined })}>
                     <MoveLabel {...option} />
@@ -126,7 +127,7 @@ function DoubleActions({ view, busy, submit, analysis }: ActionProps) {
             {slot.canSwitch && (
               <div className="actions">
                 {view.bench.map(pokemon => (
-                  <button className="secondary" type="button" key={pokemon.slot}
+                  <button className="secondary" type="button" key={pokemon.slot} data-battle-focus={replacement ? '' : undefined}
                     aria-pressed={action?.type === 'switch' && action.slot === pokemon.slot}
                     disabled={selected.some(other => other.position !== position && other.type === 'switch' && other.slot === pokemon.slot)}
                     onClick={() => choose({ type: 'switch', position, slot: pokemon.slot })}>
@@ -170,7 +171,7 @@ export function BattlePanel({ engine, view, busy, send, resultActions, evolution
           {view.roster.map((pokemon, index) => {
             const order = picks.indexOf(index);
             return (
-              <button type="button" key={pokemon.name} aria-pressed={order >= 0}
+              <button type="button" key={pokemon.name} data-battle-focus="" aria-pressed={order >= 0}
                 disabled={busy || (order < 0 && picks.length === rules.picks)}
                 onClick={() => setPicks(previous => previous.includes(index) ? previous.filter(pick => pick !== index) : [...previous, index])}>
                 <strong>{pokemon.name}</strong>
@@ -191,12 +192,14 @@ export function BattlePanel({ engine, view, busy, send, resultActions, evolution
   const Actions = view.format === 'singles' ? SingleActions : DoubleActions;
   return (
     <>
-      <h3 aria-live="polite">{view.result ? `경기 종료 · ${matchOutcomeLabels[view.result]}` : `${view.turn}턴`}</h3>
+      <h3 aria-live="polite" tabIndex={view.phase === 'finished' ? -1 : undefined} data-battle-focus={view.phase === 'finished' ? '' : undefined}>
+        {view.result ? `경기 종료 · ${matchOutcomeLabels[view.result]}` : `${view.turn}턴`}
+      </h3>
       <BattleField view={view} evolution={evolution} />
       {evolution && (
         <div className="actions evolution-controls">
           <p role="status">{fieldSlotLabel(evolution.side, evolution.position, view.format === 'doubles')} · {evolution.form.name} 메가진화</p>
-          <button className="secondary" type="button" onClick={onSkipEvolution}>연출 건너뛰기</button>
+          <button className="secondary" type="button" data-battle-focus="" onClick={onSkipEvolution}>연출 건너뛰기</button>
         </div>
       )}
       {view.phase === 'finished' ? (

@@ -87,7 +87,8 @@ test('M-D 싱글에서 선출하고 메가진화한 뒤 경기를 마친다', as
   await expect(flamethrower).toHaveText(/불꽃 · 특수 · 기본 명중률 100% · PP \d+/);
   await flamethrower.click();
   await moves.getByRole('button', { name: '기술 확정' }).click();
-  await singles.getByRole('button', { name: '연출 건너뛰기' }).click();
+  await expect(singles.getByRole('button', { name: '연출 건너뛰기' })).toBeFocused();
+  await page.keyboard.press('Enter');
   await expect(singles.getByText('메가리자몽Y', { exact: true })).toBeVisible();
   await expect(ally.getByRole('img', { name: '메가리자몽Y 폼 아이콘' })).toBeVisible();
   await expect(field.getByRole('group', { name: '현재 필드 효과' }).getByText(/쾌청 · \d+턴 남음/)).toBeVisible();
