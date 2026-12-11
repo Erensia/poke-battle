@@ -34,6 +34,11 @@ export type DamageResult =
 export type AnalysisResult = { revision: number; version: string; outgoing: DamageResult; incoming: DamageResult };
 
 const generation = Generations.get(0);
+type CalcGeneration = typeof generation;
+type CalcItem = NonNullable<ReturnType<CalcGeneration['items']['get']>>;
+
+// Water Compaction raises Defense after a Water hit. Existing stages already include previous triggers.
+const postHitAbilities = new Set(['watercompaction']);
 
 const weather: Record<string, State.Field['weather']> = {
   sunnyday: 'Sun', raindance: 'Rain', sandstorm: 'Sand', snowscape: 'Snow', hail: 'Hail',
@@ -66,20 +71,25 @@ function visibleMoveAndEquipment(battle: Battle, nickname: string) {
     if (event === '-endability') ability = '';
     if (event === '-item') item = effect;
     if (event === '-enditem') item = '';
+    if (event === '-mega' && battle.dex.items.get(details[0] ?? '').megaStone) item = details[0];
   }
   return { names, ability, item };
 }
 
 function optionsFor(battle: Battle, opponent: Pokemon): AnalysisOptions {
   const { forms, natures } = getCatalog();
-  const form = forms.find(candidate => candidate.id === toID(opponent.species.baseSpecies));
+  const { species } = opponent;
+  const originalForms = typeof species.battleOnly === 'string' ? [species.battleOnly] : species.battleOnly ?? [];
+  const form = [species.id, ...originalForms.map(toID), toID(species.baseSpecies)]
+    .map(id => forms.find(candidate => candidate.id === id)).find(candidate => candidate !== undefined);
   const published = visibleMoveAndEquipment(battle, opponent.name);
   const byId = new Map((form?.moves ?? []).map(move => [move.id, { ...move, revealed: false }]));
   for (const name of published.names) {
     const move = battle.dex.moves.get(name);
     if (move.exists) byId.set(move.id, { id: move.id, name: displayName(move.name), revealed: true });
   }
-  const abilities = Object.values(opponent.species.abilities).map(name => ({ id: toID(name), name: displayName(name) }));
+  const abilities = form?.id === species.id ? form.abilities :
+    Object.values(species.abilities).map(name => ({ id: toID(name), name: displayName(name) }));
   return {
     opponent: displayName(opponent.species.name),
     moves: [...byId.values()].sort((left, right) => Number(right.revealed) - Number(left.revealed)),
@@ -152,6 +162,21 @@ function canHit(attacker: Pokemon, defender: Pokemon, move: Move) {
 }
 
 type CalcOptions = NonNullable<ConstructorParameters<typeof CalcPokemon>[2]>;
+type CalcSpecies = NonNullable<CalcOptions['overrides']>;
+
+function withEngineMegaStones(battle: Battle): CalcGeneration {
+  return {
+    ...generation,
+    items: {
+      get(id) {
+        const item = battle.dex.items.get(id);
+        if (!item.megaStone || item.isNonstandard) return generation.items.get(id);
+        return { id, kind: 'Item', name: item.name as CalcItem['name'], megaStone: item.megaStone as CalcItem['megaStone'] };
+      },
+      [Symbol.iterator]() { return generation.items[Symbol.iterator](); },
+    },
+  };
+}
 
 function calcOptions(pokemon: Pokemon, species: Pokemon['species'], build: Pick<CalcOptions, 'ability' | 'item' | 'evs' | 'nature'>): CalcOptions {
   return {
@@ -160,9 +185,11 @@ function calcOptions(pokemon: Pokemon, species: Pokemon['species'], build: Pick<
     status: pokemon.status as CalcOptions['status'],
     boosts: { ...pokemon.boosts },
     overrides: {
+      name: species.name as CalcSpecies['name'],
       baseStats: { ...species.baseStats },
-      types: [...species.types] as NonNullable<NonNullable<CalcOptions['overrides']>['types']>,
+      types: [...species.types] as NonNullable<CalcSpecies['types']>,
       weightkg: species.weightkg,
+      nfe: species.nfe,
     },
   };
 }
@@ -181,10 +208,14 @@ function previewDirection(battle: Battle, source: Pokemon, target: Pokemon, move
   }
   if (!atk.hp.length || !def.hp.length) return unavailable('공개 HP 비율에 맞는 정수 HP가 없습니다. 상대 능력치 가정을 조정해 주세요.');
   if (!generation.moves.get(move.id)) return unavailable('현재 계산기가 이 기술을 지원하지 않습니다.');
-  for (const { name, options } of [atk, def]) {
-    if (!generation.species.get(toID(name)) || (options.item && !generation.items.get(toID(options.item))) ||
-        (options.ability && !generation.abilities.get(toID(options.ability)))) {
-      return unavailable('현재 계산기가 이 폼, 특성 또는 지닌물건을 지원하지 않습니다.');
+  const calcGeneration = withEngineMegaStones(battle);
+  for (const { options } of [atk, def]) {
+    if (options.item && !calcGeneration.items.get(toID(options.item))) {
+      return unavailable('현재 계산기가 이 지닌물건을 지원하지 않습니다.');
+    }
+    const ability = toID(options.ability);
+    if (ability && !generation.abilities.get(ability) && !postHitAbilities.has(ability)) {
+      return unavailable('현재 계산기가 이 특성을 지원하지 않습니다.');
     }
   }
 
@@ -199,7 +230,7 @@ function previewDirection(battle: Battle, source: Pokemon, target: Pokemon, move
         isWonderRoom: Boolean(battle.field.pseudoWeather.wonderroom),
         attackerSide: sideOf(source), defenderSide: sideOf(target),
       });
-      const hit = new CalcMove(0, move.name, {
+      const hit = new CalcMove(calcGeneration, move.name, {
         isCrit: false,
         overrides: {
           basePower: move.basePower,
@@ -207,8 +238,8 @@ function previewDirection(battle: Battle, source: Pokemon, target: Pokemon, move
           target: targets <= 1 ? 'normal' : move.target as 'allAdjacent' | 'allAdjacentFoes',
         },
       });
-      const result = calculate(0, new CalcPokemon(0, atk.name, { ...atk.options, curHP: attackerHp }),
-        new CalcPokemon(0, def.name, { ...def.options, curHP: defenderHp }), hit, field);
+      const result = calculate(calcGeneration, new CalcPokemon(calcGeneration, atk.name, { ...atk.options, curHP: attackerHp }),
+        new CalcPokemon(calcGeneration, def.name, { ...def.options, curHP: defenderHp }), hit, field);
       const rolls = typeof result.damage === 'number' ? [result.damage] : result.damage;
       if (!rolls.length || !rolls.every(roll => typeof roll === 'number' && Number.isFinite(roll))) {
         return unavailable('현재 효과의 피해 분포를 검증할 수 없습니다.');
