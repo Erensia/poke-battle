@@ -22,7 +22,7 @@ const baseline = {
 const kinds = new Set(['fields', 'short_desc', 'callback', 'replay']);
 const pending = new Set(['research_pending', 'writing_pending', 'review_pending', 'unconfirmed', 'open_error']);
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
-const hasDescription = value => nonempty(value) && !/준비\s*중/.test(value);
+const hasDescription = value => nonempty(value) && /\p{Script=Hangul}/u.test(value) && !/준비\s*중/.test(value);
 const strings = value => Array.isArray(value) && value.every(nonempty);
 const nonemptyStrings = value => strings(value) && value.length > 0;
 const orderTuples = values => values.map(value => JSON.stringify(value)).sort();
@@ -49,10 +49,11 @@ function inspectSource(text) {
   const binding = declaration?.declarations?.[0];
   const issues = [];
   const keys = new Set();
+  const duplicateKeys = new Set();
   if (errors.length || program.body.length !== 1 || declaration?.type !== 'VariableDeclaration'
     || declaration.kind !== 'const' || declaration.declarations.length !== 1
     || binding?.id?.name !== 'moveDescriptions' || binding.init?.type !== 'ObjectExpression') {
-    return { keys, issues: ['SOURCE_DECLARATION'] };
+    return { keys, duplicateKeys, issues: ['SOURCE_DECLARATION'] };
   }
   for (const property of binding.init.properties) {
     const key = property.key?.type === 'Identifier' ? property.key.name : property.key?.value;
@@ -61,10 +62,13 @@ function inspectSource(text) {
       issues.push(`SOURCE_PROPERTY:${property.start}`);
       continue;
     }
-    if (keys.has(key)) issues.push(`DUPLICATE_KEY:${key}:${property.start}`);
+    if (keys.has(key)) {
+      duplicateKeys.add(key);
+      issues.push(`DUPLICATE_KEY:${key}:${property.start}`);
+    }
     keys.add(key);
   }
-  return { keys, issues };
+  return { keys, duplicateKeys, issues };
 }
 
 function recordIssues(record, initial, product, catalogText, context) {
@@ -153,7 +157,8 @@ function verify(ledger, syntax, product, catalog, initial, final) {
   const outstanding = [];
   for (const [id, move] of known) {
     const record = records.get(id);
-    if (syntax.keys.has(id) && hasDescription(product[id]) && runtime.get(id)?.description === product[id]) counts.registered++;
+    const declaredOnce = syntax.keys.has(id) && !syntax.duplicateKeys.has(id);
+    if (declaredOnce && hasDescription(product[id]) && runtime.get(id)?.description === product[id]) counts.registered++;
     if (!record) { issues.push(`MISSING_RECORD:${id}`); continue; }
     if (record.nameKo !== move.names.ko) issues.push(`NAME:${id}`);
     const uniqueAndNamed = !duplicates.has(id) && record.nameKo === move.names.ko;
@@ -172,7 +177,7 @@ function verify(ledger, syntax, product, catalog, initial, final) {
     const reasons = recordIssues(record, initial.descriptions[id], product[id], runtime.get(id)?.description, baseline);
     if (!validLedger) reasons.push('BASELINE');
     for (const reason of reasons) issues.push(`${reason}:${id}`);
-    if (!reasons.length && uniqueAndNamed && syntax.keys.has(id) && !syntax.issues.some(issue => issue.startsWith(`DUPLICATE_KEY:${id}:`))) counts[record.status]++;
+    if (!reasons.length && uniqueAndNamed && declaredOnce) counts[record.status]++;
     else outstanding.push([id, 'invalidated', ...reasons]);
   }
   if (final && (counts.registered !== counts.total || counts.recorded !== counts.total
@@ -223,16 +228,18 @@ function selfTest() {
   exception.exception = { state: 'approved', approvalRef: 'fixture', scope: structuredClone(exception.unconfirmed), text, evidenceHash: exception.review.evidenceHash };
   const current = { ...catalog, moves: [{ ...entry, description: text }] };
   const syntax = inspectSource(`export const moveDescriptions = { ${id}: '${text}' };`);
-  const verifyCase = ({ moves = [record], ast = syntax, product = { [id]: text }, snapshot = current, initial = { catalog, descriptions: { [id]: old } } } = {}) =>
-    verify({ schemaVersion: 1, baseline, moves }, ast, product, snapshot, initial, true);
+  const verifyCase = ({ moves = [record], ast = syntax, product = { [id]: text }, snapshot = current, initial = { catalog, descriptions: { [id]: old } }, context = baseline } = {}) =>
+    verify({ schemaVersion: 1, baseline: context, moves }, ast, product, snapshot, initial, true);
   const edit = (base, mutate) => { const copy = structuredClone(base); mutate(copy); return copy; };
   const fails = (reason, input) => assert(verifyCase(input).issues.includes(reason), reason);
   const failsRecord = (reason, mutate, base = record) => fails(`${reason}:${id}`, { moves: [edit(base, mutate)] });
-  assert(inspectSource("export const moveDescriptions = { move: 'one', 'move': 'two' };").issues.some(issue => issue.startsWith('DUPLICATE_KEY:move:')));
+  const duplicated = verifyCase({ ast: inspectSource("export const moveDescriptions = { move: 'one', 'move': 'two' };") });
+  assert(duplicated.issues.some(issue => issue.startsWith('DUPLICATE_KEY:move:')));
+  assert.deepEqual([duplicated.counts.registered, duplicated.counts.verified], [0, 0]);
   fails('DUPLICATE_RECORD:move', { moves: [record, record] });
   fails('UNKNOWN_RECORD:bad', { moves: [record, { id: 'bad' }] });
   fails('UNKNOWN_KEY:bad', { product: { [id]: text, bad: text } });
-  for (const blank of ['', ' ', '준비 중']) fails('DESCRIPTION:move', { product: { [id]: blank } });
+  for (const blank of ['', ' ', '준비 중', 'English only']) fails('DESCRIPTION:move', { product: { [id]: blank } });
   for (const base of [record, exception]) {
     failsRecord('EVIDENCE', value => { value.evidence = []; }, base);
     failsRecord('EVIDENCE', value => { delete value.evidence[0].ref; }, base);
@@ -243,7 +250,14 @@ function selfTest() {
       value => { value.evidence[0].observed = 'changed'; },
       value => { value.unconfirmed.push({ effect: 'other', reason: 'changed' }); },
     ]) failsRecord('EVIDENCE_HASH', mutate, base);
-    assert.notEqual(evidenceHash(base), evidenceHash(base, { ...baseline, packages: { ...baseline.packages, '@pkmn/sim': '0.11.3' } }));
+    const versionChanged = { ...baseline, packages: { ...baseline.packages, '@pkmn/sim': '0.11.3' } };
+    assert.notEqual(evidenceHash(base), evidenceHash(base, versionChanged));
+    const invalid = verifyCase({ context: versionChanged, moves: [base] });
+    assert(invalid.issues.includes('BASELINE:move'));
+    assert.equal(invalid.counts[base.status], 0);
+    const formatChanged = verifyCase({ context: { ...baseline, formats: baseline.formats.slice(0, 1) }, moves: [base] });
+    assert(formatChanged.issues.includes('BASELINE:move'));
+    assert.equal(formatChanged.counts[base.status], 0);
   }
   failsRecord('REVIEW', value => { value.review = null; });
   failsRecord('REVIEW', value => { value.review.mode = 'independent'; });
