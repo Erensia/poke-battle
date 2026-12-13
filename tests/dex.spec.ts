@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { getDexCatalog } from '../src/engine/dex-catalog.ts';
+import { registerChampions } from '../src/engine/register-champions.ts';
 
 test('포켓몬 이름과 도감 번호로 찾고 습득 기술을 양방향으로 확인한다', async ({ page }) => {
   await page.goto('/dex');
@@ -91,3 +94,44 @@ test('M-D 공식 폼을 검색해 새 폼의 기술·특성·메가스톤을 지
   await expect(form).toHaveValue('heatran');
   await expect(page.getByLabel('지닌물건')).toHaveValue('heatranite');
 });
+
+const representativeMoves = [
+  { id: 'moonblast', action: 'new' },
+  { id: 'protect', action: 'revise' },
+  { id: 'flamethrower', action: 'keep' },
+  { id: 'tripleaxel', action: 'new' },
+];
+
+for (const { id, action } of representativeMoves) {
+  test(`${id}의 검증 문구와 카탈로그 정보를 두 경로에서 표시한다`, async ({ page }) => {
+    const ledgerUrl = new URL('../docs/01_Phase/01_phase1.0/02_dex-move-descriptions/move-effect-verification.json', import.meta.url);
+    const ledger = JSON.parse(readFileSync(ledgerUrl, 'utf8')) as {
+      moves: { id: string; status: string; action: string; review: { text: string } }[];
+    };
+    registerChampions();
+    const catalog = getDexCatalog();
+    const record = ledger.moves.find(move => move.id === id)!;
+    expect(record.status).toBe('verified');
+    expect(record.action).toBe(action);
+    const move = catalog.moves.find(move => move.id === id)!;
+    const learners = catalog.forms.filter(form => form.moveIds.includes(id));
+    const assertDetail = async () => {
+      await expect(page.getByRole('heading', { name: move.names.ko, exact: true })).toBeVisible();
+      await expect(page.locator('.dex-description span')).toHaveText(record.review.text);
+      const facts = page.locator('.dex-facts dd');
+      await expect(facts.nth(2)).toHaveText(String(move.power));
+      await expect(facts.nth(3)).toHaveText(move.accuracy === true ? '명중 판정 없음' : `${move.accuracy}%`);
+      await expect(facts.nth(4)).toHaveText(String(move.pp));
+      const links = page.getByRole('region', { name: /이 기술을 배우는 포켓몬/ }).getByRole('link');
+      await expect(links).toHaveCount(learners.length);
+      const hrefs = await links.evaluateAll(elements => elements.map(el => el.getAttribute('href')).sort());
+      expect(hrefs).toEqual(learners.map(form => `/dex/${form.id}`).sort());
+    };
+    await page.goto(`/moves/${id}`);
+    await assertDetail();
+    await page.goto(`/dex/${learners[0].id}`);
+    await page.getByRole('region', { name: /습득 기술/ }).locator(`a[href="/moves/${id}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`/moves/${id}$`));
+    await assertDetail();
+  });
+}
