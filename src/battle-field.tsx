@@ -19,9 +19,9 @@ export function fieldSlotLabel(side: MegaEvolution['side'], position: number, do
   return doubles ? `${label} ${position === 0 ? 'A' : 'B'}` : label;
 }
 
-function FormEmblem({ form, reveal = false }: { form: BattleForm; reveal?: boolean }) {
+function FormEmblem({ form, reveal = false }: { form: BattleForm | Rival; reveal?: boolean }) {
   const [primary, secondary] = form.types;
-  const angle = [...form.formId].reduce((hash, character) => (hash * 31 + character.charCodeAt(0)) % 360, 0);
+  const angle = [...(form.formId ?? '')].reduce((hash, character) => (hash * 31 + character.charCodeAt(0)) % 360, 0);
   const style = {
     '--form-primary': typeColors[primary] ?? typeColors.Normal,
     '--form-secondary': typeColors[secondary] ?? '#394761',
@@ -52,8 +52,9 @@ function FieldCard({ fighter, slot, evolution }: { fighter: Ally | Rival | null;
           </div>
           <strong className="field-name">{fighter.name}</strong>
           <span className="field-types">{fighter.types.map(type => typeNames[type] ?? type).join(' · ')}</span>
-          <progress aria-label={`${slot} HP`} max={100} value={hpPercent} />
-          <span>{ally ? `HP ${ally.hp}/${ally.maxHp}` : `HP ${hpPercent}%`} {hpPercent === 0 ? '기절' : statuses[fighter.status]}</span>
+          <progress aria-label={`${slot} HP`} max={100} value={hpPercent ?? undefined} />
+          <span>{ally ? `HP ${ally.hp}/${ally.maxHp}` : hpPercent === null ? 'HP 미확인' : `HP ${hpPercent}%`}{' '}
+            {hpPercent === 0 ? '기절' : statuses[fighter.status ?? '']}</span>
           {ally && (
             <details className="field-stats">
               <summary>아군 능력치</summary>

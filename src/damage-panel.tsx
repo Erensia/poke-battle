@@ -5,7 +5,7 @@ import type { EngineClient } from './engine/client.ts';
 import type { AnalysisOptions, AnalysisRequest, AnalysisResult, DamageResult } from './engine/damage-preview.ts';
 import { ChoiceField, errorMessage } from './library-ui.tsx';
 
-type Pair = Pick<AnalysisRequest, 'revision' | 'ally' | 'opponent'>;
+type Pair = Pick<AnalysisRequest, 'battleId' | 'revision' | 'ally' | 'opponent'>;
 type DraftMove = Extract<SlotAction, { type: 'move' }>;
 export type OpponentAssumptions = Pick<AnalysisRequest, 'ability' | 'item' | 'nature' | 'points'> & { incomingMove?: string };
 type Props = {
@@ -27,7 +27,15 @@ function range(values: [number, number], digits = 0) {
   return first === last ? first : `${first}~${last}`;
 }
 
-function Result({ name, result }: { name: string; result: DamageResult }) {
+const weatherNames = { sunnyday: '쾌청', raindance: '비', sandstorm: '모래바람', snowscape: '눈' };
+
+function weatherNotice({ weather, outgoing, incoming }: AnalysisResult) {
+  if (outgoing.state !== 'assumed' && incoming.state !== 'assumed') return;
+  if (weather.status === 'suppressed') return `${weatherNames[weather.candidate]} 효과가 무효화된 상태로 계산했어요.`;
+  if (weather.status === 'applied' && weather.omittedUnrevealedSlots) return '다른 상대 포켓몬의 미공개 특성은 날씨 무효화 판정에 반영하지 않았어요.';
+}
+
+function Result({ name, result, equivalentWeather }: { name: string; result: DamageResult; equivalentWeather: boolean }) {
   return (
     <div className="damage-result" role="group" aria-label={name}>
       <h4>{name}</h4>
@@ -41,47 +49,53 @@ function Result({ name, result }: { name: string; result: DamageResult }) {
           {result.targets > 1 && <div><dt>동시 대상</dt><dd>{result.targets}마리 보정 적용</dd></div>}
         </dl>
       )}
+      {result.state === 'assumed' && equivalentWeather && <p>이 피해 수치는 날씨 적용 여부와 관계없이 같아요.</p>}
     </div>
   );
 }
 
-function Calculator({ engine, view, pair, options, move, enabled, assumptions, onAssumptions }: {
-  engine: EngineClient; view: FieldView; pair: Pair; options: AnalysisOptions; move?: DraftMove; enabled: boolean;
+function Calculator({ engine, view, pair, options, move, assumptions, onAssumptions }: {
+  engine: EngineClient; view: FieldView; pair: Pair; options: AnalysisOptions; move?: DraftMove;
   assumptions?: OpponentAssumptions; onAssumptions: (name: string, value: OpponentAssumptions) => void;
 }) {
-  const selected: OpponentAssumptions = assumptions ?? {
-    ability: options.abilities.length === 1 ? options.abilities[0].id : '',
-    item: '', nature: 'hardy', points: emptyPoints,
+  const savedAbility = assumptions?.ability ?? '';
+  const savedItem = assumptions?.item ?? '';
+  const selected: OpponentAssumptions = {
+    ability: options.abilities.some(option => option.id === savedAbility) ? savedAbility : options.abilities.length === 1 ? options.abilities[0].id : '',
+    item: options.items.some(option => option.id === savedItem) ? savedItem : '',
+    nature: assumptions?.nature ?? 'hardy', points: assumptions?.points ?? emptyPoints,
+    incomingMove: assumptions?.incomingMove === '' || options.moves.some(option => option.id === assumptions?.incomingMove) ? assumptions?.incomingMove : undefined,
   };
   const { ability, item, nature, points } = selected;
   const incoming = selected.incomingMove ?? options.moves.find(option => option.revealed)?.id ?? '';
   const change = (value: Partial<OpponentAssumptions>) => onAssumptions(options.opponent, { ...selected, ...value });
   const [mega, setMega] = useState<boolean>();
-  const [calculation, setCalculation] = useState<{ request: AnalysisRequest; result?: AnalysisResult; error?: string }>();
+  const [calculation, setCalculation] = useState<{ engine: EngineClient; request: AnalysisRequest; result?: AnalysisResult; error?: string }>();
   const canMega = view.player[pair.ally].canMega;
   const previewMega = canMega && (mega ?? Boolean(move?.mega));
   const outgoingMove = move?.target !== undefined && move.target < 0 ? null : move?.slot ?? null;
-  const { revision, ally, opponent } = pair;
+  const { battleId, revision, ally, opponent } = pair;
   const abilityId = options.knownAbility?.id ?? ability;
   const itemId = options.knownItem?.id ?? item;
   const request = useMemo<AnalysisRequest>(() => ({
-    type: 'damage-analysis', revision, ally, opponent, outgoingMove, incomingMove: incoming,
+    type: 'damage-analysis', battleId, revision, ally, opponent, outgoingMove, incomingMove: incoming,
     ability: abilityId, item: itemId, nature, points, mega: previewMega,
-  }), [revision, ally, opponent, outgoingMove, incoming, abilityId, itemId, nature, points, previewMega]);
+  }), [battleId, revision, ally, opponent, outgoingMove, incoming, abilityId, itemId, nature, points, previewMega]);
   const ready = Boolean(abilityId) && (outgoingMove !== null || Boolean(incoming));
 
   useEffect(() => {
-    if (!enabled || !ready) return;
+    if (!ready) return;
     let current = true;
     engine.request(request, 'damage-analysis').then(({ result }) => {
-      if (current && result.revision === request.revision) setCalculation({ request, result });
+      if (current && result.battleId === request.battleId && result.revision === request.revision) setCalculation({ engine, request, result });
     }).catch(error => {
-      if (current) setCalculation({ request, error: errorMessage(error) });
+      if (current) setCalculation({ engine, request, error: errorMessage(error) });
     });
     return () => { current = false; };
-  }, [enabled, engine, ready, request]);
+  }, [engine, ready, request]);
 
-  const current = calculation?.request === request ? calculation : undefined;
+  const current = calculation?.engine === engine && calculation.request === request ? calculation : undefined;
+  const notice = current?.result && weatherNotice(current.result);
   const abilityName = options.knownAbility?.name ?? options.abilities.find(option => option.id === ability)?.name;
   const itemName = options.knownItem?.name ?? options.items.find(option => option.id === item)?.name ?? '없음';
   const natureName = options.natures.find(option => option.id === nature)?.name;
@@ -120,12 +134,13 @@ function Calculator({ engine, view, pair, options, move, enabled, assumptions, o
       <p>명중하고 급소에 맞지 않았을 때의 예상치입니다. 기절 확률과 피격 후 HP에는 이후 회복·반동·턴 종료 효과를 포함하지 않습니다.</p>
       {move?.target !== undefined && move.target < 0 && <p>선택한 기술은 아군을 대상으로 합니다.</p>}
       {!ready && <p role="status">상대 특성과 분석할 기술을 선택해 주세요.</p>}
-      {enabled && ready && !current && <p role="status">현재 턴의 피해를 계산하고 있습니다.</p>}
-      {enabled && current?.error && <p role="alert">{current.error}</p>}
-      {enabled && current?.result && (
+      {ready && !current && <p role="status">현재 턴의 피해를 계산하고 있습니다.</p>}
+      {ready && current?.error && <p role="alert">{current.error}</p>}
+      {ready && current?.result && (
         <div className="damage-results" aria-live="polite">
-          <Result name="주는 피해" result={current.result.outgoing} />
-          <Result name="받는 피해" result={current.result.incoming} />
+          {notice && <p>{notice}</p>}
+          <Result name="주는 피해" result={current.result.outgoing} equivalentWeather={current.result.weather.status === 'indeterminate'} />
+          <Result name="받는 피해" result={current.result.incoming} equivalentWeather={current.result.weather.status === 'indeterminate'} />
           <p className="dex-source">데이터 버전 {current.result.version}</p>
         </div>
       )}
@@ -133,43 +148,51 @@ function Calculator({ engine, view, pair, options, move, enabled, assumptions, o
   );
 }
 
+function AnalysisContent({ engine, view, pair, move, assumptions, onAssumptions }: Pick<Props, 'engine' | 'view' | 'assumptions' | 'onAssumptions'> & { pair: Pair; move?: DraftMove }) {
+  const [response, setResponse] = useState<{ engine: EngineClient; options?: AnalysisOptions; error?: string }>();
+  useEffect(() => {
+    let current = true;
+    engine.request({ type: 'analysis-options', ...pair }, 'analysis-options').then(({ battleId, revision, options }) => {
+      if (current && battleId === pair.battleId && revision === pair.revision) setResponse({ engine, options });
+    }).catch(error => {
+      if (current) setResponse({ engine, error: errorMessage(error) });
+    });
+    return () => { current = false; };
+  }, [engine, pair]);
+
+  const data = response?.engine === engine ? response : undefined;
+  if (!data) return <p role="status">분석 조건을 불러오고 있습니다.</p>;
+  if (data.error) return <p role="alert">{data.error}</p>;
+  if (!data.options) return null;
+  return <Calculator engine={engine} view={view} pair={pair} options={data.options} move={move}
+    assumptions={assumptions[data.options.opponent]} onAssumptions={onAssumptions} />;
+}
+
 export function DamagePanel({ engine, view, drafts, open, busy, onToggle, assumptions, onAssumptions }: Props) {
   const [allyPosition, setAllyPosition] = useState<number>();
   const [opponentPosition, setOpponentPosition] = useState<number>();
-  const [data, setData] = useState<{ key: string; options?: AnalysisOptions; error?: string }>();
   const trigger = useRef<HTMLButtonElement>(null);
   const allies = view.player.flatMap((slot, position) => slot.fighter && slot.fighter.hp > 0 ? [{ position, name: slot.fighter.name }] : []);
-  const opponents = view.opponent.flatMap((slot, position) => slot && slot.hpPercent > 0 ? [{ position, name: slot.name }] : []);
+  const opponents = view.opponent.flatMap((slot, position) => slot?.occupancy === 'active' ? [{ position, name: slot.name }] : []);
   const ally = allies.find(slot => slot.position === allyPosition) ?? allies[0];
   const move = drafts.find((action): action is DraftMove => action.type === 'move' && action.position === ally?.position);
   const selectedTarget = move?.target && move.target > 0 ? move.target - 1 : undefined;
   const opponent = opponents.find(slot => slot.position === (selectedTarget ?? opponentPosition)) ?? opponents[0];
   const selectedAlly = ally?.position;
   const selectedOpponent = opponent?.position;
-  const key = `${view.revision}:${selectedAlly}:${selectedOpponent}`;
+  const { battleId, revision } = view;
+  const key = `${battleId}:${revision}:${selectedAlly}:${selectedOpponent}`;
   const pair = useMemo(() => selectedAlly === undefined || selectedOpponent === undefined ? undefined : {
-    revision: view.revision, ally: selectedAlly, opponent: selectedOpponent,
-  }, [view.revision, selectedAlly, selectedOpponent]);
+    battleId, revision, ally: selectedAlly, opponent: selectedOpponent,
+  }, [battleId, revision, selectedAlly, selectedOpponent]);
 
-  useEffect(() => {
-    if (!open || busy || !pair) return;
-    let current = true;
-    engine.request({ type: 'analysis-options', ...pair }, 'analysis-options').then(({ options }) => {
-      if (current) setData({ key, options });
-    }).catch(error => {
-      if (current) setData({ key, error: errorMessage(error) });
-    });
-    return () => { current = false; };
-  }, [open, busy, engine, key, pair]);
-
-  const visible = data?.key === key ? data : undefined;
   return (
     <div className="damage-inspector">
       <button ref={trigger} type="button" className="secondary" aria-expanded={open} aria-controls="damage-preview-panel"
         onClick={() => onToggle(!open)}>{open ? '데미지 분석 닫기' : '데미지 분석 열기'}</button>
       <section hidden={!open} className="damage-panel" id="damage-preview-panel" aria-label="데미지 분석">
         <h3>데미지 분석</h3>
-        {pair ? (
+        {open && (busy ? <p role="status">턴을 처리하고 있습니다.</p> : pair ? (
           <>
             {view.format === 'doubles' && (
               <div className="form-grid">
@@ -181,13 +204,9 @@ export function DamagePanel({ engine, view, drafts, open, busy, onToggle, assump
                 ) : <p>선택한 공격 대상 · {opponent?.name}</p>}
               </div>
             )}
-            {busy && <p role="status">턴을 처리하고 있습니다.</p>}
-            {!busy && !visible && <p role="status">분석 조건을 불러오고 있습니다.</p>}
-            {!busy && visible?.error && <p role="alert">{visible.error}</p>}
-            {visible?.options && <Calculator key={key} engine={engine} view={view} pair={pair} options={visible.options} move={move}
-              enabled={open && !busy} assumptions={assumptions[visible.options.opponent]} onAssumptions={onAssumptions} />}
+            <AnalysisContent key={key} engine={engine} view={view} pair={pair} move={move} assumptions={assumptions} onAssumptions={onAssumptions} />
           </>
-        ) : <p>필드에 양쪽 포켓몬이 있어야 분석할 수 있습니다.</p>}
+        ) : <p>필드에 양쪽 포켓몬이 있어야 분석할 수 있습니다.</p>)}
         <button className="secondary" type="button" onClick={() => { onToggle(false); trigger.current?.focus(); }}>분석 닫기</button>
       </section>
     </div>

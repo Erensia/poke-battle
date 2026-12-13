@@ -25,7 +25,7 @@ function activePair(ally: PokemonSet, foe: PokemonSet) {
 }
 
 function query(foe: PokemonSet): AnalysisRequest {
-  return { type: 'damage-analysis', revision: 1, ally: 0, opponent: 0, outgoingMove: 1, incomingMove: toID(foe.moves[0]),
+  return { type: 'damage-analysis', battleId: 'fixture', revision: 1, ally: 0, opponent: 0, outgoingMove: 1, incomingMove: toID(foe.moves[0]),
     ability: toID(foe.ability), item: '', nature: 'hardy', points: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, mega: false };
 }
 

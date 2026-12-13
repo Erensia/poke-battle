@@ -99,7 +99,7 @@ async function measureWorker({ workerUrl, count }) {
 
         const ally = 0;
         const opponent = Math.max(0, (actions[ally].target ?? 1) - 1);
-        const pair = { revision: view.revision, ally, opponent };
+        const pair = { battleId: view.battleId, revision: view.revision, ally, opponent };
         const { options } = await request({ type: 'analysis-options', ...pair });
         const analysis = await request({ type: 'damage-analysis', ...pair, outgoingMove: actions[ally].slot, incomingMove: '',
           ability: options.knownAbility?.id ?? options.abilities[0].id, item: '', nature: 'hardy', mega: actions[ally].mega,

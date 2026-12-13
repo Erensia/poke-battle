@@ -1,10 +1,12 @@
-import { extractChannelMessages, toID, type Battle, type Move, type Pokemon } from '@pkmn/sim';
+import { toID, type Battle, type Move, type Pokemon } from '@pkmn/sim';
 import { calculate, Field, Generations, Move as CalcMove, Pokemon as CalcPokemon, type State } from '@smogon/calc';
 import { dataVersion, pointsTotal, statPointCap, stats, totalStatPointCap, type Option, type StatPoints } from '../builds.ts';
 import { getCatalog } from './catalog.ts';
 import { displayName } from './names.ts';
+import { publicLines, readPublicSlots, type PublicEntry, type PublicHp, type PublicSlots } from './public-slots.ts';
+import { resolvePreviewWeather, type PreviewWeather, type WeatherFactor } from './preview-weather.ts';
 
-type Pair = { revision: number; ally: number; opponent: number };
+type Pair = { battleId: string; revision: number; ally: number; opponent: number };
 export type AnalysisOptionsRequest = Pair & { type: 'analysis-options' };
 export type AnalysisRequest = Pair & {
   type: 'damage-analysis';
@@ -29,9 +31,10 @@ export type AnalysisOptions = {
 
 type Range = [number, number];
 export type DamageResult =
-  | { state: 'unavailable' | 'no-damage'; message: string }
+  | { state: 'unavailable'; message: string; reason?: 'weather-unresolved' }
+  | { state: 'no-damage'; message: string }
   | { state: 'assumed'; damage: Range; percent: Range; knockout: Range; remaining: Range; hp: Range; maxHp: number; accuracy: number | true; targets: number };
-export type AnalysisResult = { revision: number; version: string; outgoing: DamageResult; incoming: DamageResult };
+export type AnalysisResult = { battleId: string; revision: number; version: string; weather: PreviewWeather; outgoing: DamageResult; incoming: DamageResult };
 
 const generation = Generations.get(0);
 type CalcGeneration = typeof generation;
@@ -56,66 +59,55 @@ const supportedVolatiles = new Set([
 const protectedItems = new Set(['focussash', 'focusband']);
 
 const unavailable = (message: string): DamageResult => ({ state: 'unavailable', message });
+const publicFormRequired = '상대의 공개 폼을 확인할 수 없어 분석을 보류했어요.';
+const publicStateRequired = '현재 공개 정보로 이 방향의 데미지 계산에 필요한 조건을 확인할 수 없어요.';
 
-function visibleMoveAndEquipment(battle: Battle, nickname: string) {
-  const names = new Set<string>();
-  let ability = '';
-  let item: string | null = null;
-  // Only the public protocol channel may contribute opponent observations.
-  const lines = extractChannelMessages(battle.log.join('\n'), [0])[0];
-  for (const line of lines) {
-    const [, event, actor, effect, ...details] = line.split('|');
-    if (!actor || !/^p2[a-z]?: /.test(actor) || actor.slice(actor.indexOf(': ') + 2) !== nickname) continue;
-    if (event === 'move' && !details.some(value => value.startsWith('[from]'))) names.add(effect);
-    if (event === '-ability') ability = effect;
-    if (event === '-endability') ability = '';
-    if (event === '-item') item = effect;
-    if (event === '-enditem') item = '';
-    if (event === '-mega' && battle.dex.items.get(details[0] ?? '').megaStone) item = details[0];
-  }
-  return { names, ability, item };
-}
-
-function optionsFor(battle: Battle, opponent: Pokemon): AnalysisOptions {
+function optionsFor(battle: Battle, opponent: PublicEntry, species: Pokemon['species']): AnalysisOptions {
   const { forms, natures } = getCatalog();
-  const { species } = opponent;
   const originalForms = typeof species.battleOnly === 'string' ? [species.battleOnly] : species.battleOnly ?? [];
   const form = [species.id, ...originalForms.map(toID), toID(species.baseSpecies)]
     .map(id => forms.find(candidate => candidate.id === id)).find(candidate => candidate !== undefined);
-  const published = visibleMoveAndEquipment(battle, opponent.name);
   const byId = new Map((form?.moves ?? []).map(move => [move.id, { ...move, revealed: false }]));
-  for (const name of published.names) {
+  for (const name of opponent.moves) {
     const move = battle.dex.moves.get(name);
     if (move.exists) byId.set(move.id, { id: move.id, name: displayName(move.name), revealed: true });
   }
   const abilities = form?.id === species.id ? form.abilities :
     Object.values(species.abilities).map(name => ({ id: toID(name), name: displayName(name) }));
   return {
-    opponent: displayName(opponent.species.name),
+    opponent: displayName(species.name),
     moves: [...byId.values()].sort((left, right) => Number(right.revealed) - Number(left.revealed)),
     abilities,
     items: form?.items ?? [],
     natures,
-    knownAbility: published.ability ? { id: toID(published.ability), name: displayName(published.ability) } : null,
-    knownItem: published.item === null ? null : { id: toID(published.item), name: published.item ? displayName(published.item) : '없음' },
+    knownAbility: opponent.abilityId ? { id: opponent.abilityId, name: displayName(battle.dex.abilities.get(opponent.abilityId).name) } : null,
+    knownItem: opponent.item === null ? null : { id: opponent.item, name: opponent.item ? displayName(battle.dex.items.get(opponent.item).name) : '없음' },
   };
 }
 
-function activePair(battle: Battle, pair: Pair) {
+function activePair(battle: Battle, pair: Pair, publicState: PublicSlots) {
+  if (!Number.isInteger(pair.ally) || !Number.isInteger(pair.opponent)) throw new Error('필드에 있는 포켓몬을 선택해 주세요.');
   const ally = battle.p1.active[pair.ally];
-  const opponent = battle.p2.active[pair.opponent];
-  if (!ally || ally.fainted || !opponent || opponent.fainted) throw new Error('필드에 있는 포켓몬을 선택해 주세요.');
-  return { ally, opponent };
+  const opponent = publicState.slots.p2[pair.opponent];
+  if (!ally || ally.fainted || opponent?.occupancy !== 'active') throw new Error('필드에 있는 포켓몬을 선택해 주세요.');
+  const species = battle.dex.species.get(opponent.publicFormId ?? '');
+  if (!species.exists) throw new Error(publicFormRequired);
+  return { ally, opponent, species };
 }
 
 export function analysisOptions(battle: Battle, query: AnalysisOptionsRequest) {
-  return optionsFor(battle, activePair(battle, query).opponent);
+  const { opponent, species } = activePair(battle, query, readPublicSlots(battle.dex, publicLines(battle), battle.activePerHalf));
+  return optionsFor(battle, opponent, species);
 }
 
-export function publicHpCandidates(percent: number, maxHp: number) {
-  const minimum = Math.max(1, Math.floor((percent - 1) * maxHp / 100) + 1);
-  const maximum = Math.min(maxHp, Math.floor(percent * maxHp / 100));
-  return Array.from({ length: Math.max(0, maximum - minimum + 1) }, (_, offset) => minimum + offset);
+export function publicHpCandidates({ percent, color }: PublicHp, maxHp: number) {
+  if (percent < 1 || percent > 100) return [];
+  const minimum = percent === 1 ? 1 : Math.ceil(percent * maxHp / 100);
+  const maximum = Math.min(maxHp, Math.ceil((percent + 1) * maxHp / 100) - 1);
+  const candidates = Array.from({ length: Math.max(0, maximum - minimum + 1) }, (_, offset) => minimum + offset);
+  if (percent === 20 && color) return candidates.filter(hp => (hp * 5 > maxHp ? 'y' : 'r') === color);
+  if (percent === 50 && color) return candidates.filter(hp => (hp * 2 > maxHp ? 'g' : 'y') === color);
+  return candidates;
 }
 
 export function summarizeDamage(samples: { hp: number; rolls: number[] }[], maxHp: number) {
@@ -134,12 +126,11 @@ export function summarizeDamage(samples: { hp: number; rolls: number[] }[], maxH
   };
 }
 
-function sideOf(pokemon: Pokemon): State.Side {
-  const flags = pokemon.side.sideConditions;
+function sideOf(hasSideEffect: (id: string) => boolean, hasVolatile: (id: string) => boolean): State.Side {
   return {
-    isReflect: Boolean(flags.reflect), isLightScreen: Boolean(flags.lightscreen), isAuroraVeil: Boolean(flags.auroraveil),
-    isTailwind: Boolean(flags.tailwind), isCharge: Boolean(pokemon.volatiles.charge),
-    isHelpingHand: Boolean(pokemon.volatiles.helpinghand), isPowerTrick: Boolean(pokemon.volatiles.powertrick),
+    isReflect: hasSideEffect('reflect'), isLightScreen: hasSideEffect('lightscreen'), isAuroraVeil: hasSideEffect('auroraveil'),
+    isTailwind: hasSideEffect('tailwind'), isCharge: hasVolatile('charge'),
+    isHelpingHand: hasVolatile('helpinghand'), isPowerTrick: hasVolatile('powertrick'),
   };
 }
 
@@ -148,17 +139,18 @@ function hasUnsupportedState(pokemon: Pokemon) {
     pokemon.getTypes().join(',') !== pokemon.species.types.join(',');
 }
 
-function targetCount(attacker: Pokemon, move: Move) {
-  const count = (side: Pokemon[]) => side.filter(mon => mon && mon !== attacker && !mon.fainted && !mon.volatiles.commanding).length;
-  if (move.target === 'allAdjacent') return count(attacker.side.active) + count(attacker.side.foe.active);
-  if (move.target === 'allAdjacentFoes') return count(attacker.side.foe.active);
+function targetCount(attacker: CalcFighter, move: Move, publicState: PublicSlots, battle: Battle) {
+  const own = battle.p1.active.filter(mon => mon && !mon.fainted && !mon.volatiles.commanding).length;
+  const foes = publicState.slots.p2.filter(entry => entry?.occupancy === 'active' && !entry.effects.has('commanding')).length;
+  if (move.target === 'allAdjacent') return own + foes - 1;
+  if (move.target === 'allAdjacentFoes') return attacker.side === 'p1' ? foes : own;
   return 1;
 }
 
-function canHit(attacker: Pokemon, defender: Pokemon, move: Move) {
-  if (move.category === 'Status' || ['allAdjacent', 'allAdjacentFoes'].includes(move.target)) return true;
-  const battle = attacker.battle;
-  return !battle.actions.targetTypeChoices(move.target) || battle.validTarget(defender, attacker, move.target);
+function canHit(battle: Battle, move: Move) {
+  if (!battle.actions.targetTypeChoices(move.target)) return true;
+  // Every foe is adjacent in the supported singles and doubles formats.
+  return move.target !== 'adjacentAlly' && move.target !== 'adjacentAllyOrSelf';
 }
 
 type CalcOptions = NonNullable<ConstructorParameters<typeof CalcPokemon>[2]>;
@@ -178,12 +170,13 @@ function withEngineMegaStones(battle: Battle): CalcGeneration {
   };
 }
 
-function calcOptions(pokemon: Pokemon, species: Pokemon['species'], build: Pick<CalcOptions, 'ability' | 'item' | 'evs' | 'nature'>): CalcOptions {
+function calcOptions(species: Pokemon['species'], state: Pick<CalcOptions, 'status' | 'boosts' | 'level'>,
+  build: Pick<CalcOptions, 'ability' | 'item' | 'evs' | 'nature'>): CalcOptions {
   return {
     ...build,
-    level: 50,
-    status: pokemon.status as CalcOptions['status'],
-    boosts: { ...pokemon.boosts },
+    level: state.level,
+    status: state.status,
+    boosts: { ...state.boosts },
     overrides: {
       name: species.name as CalcSpecies['name'],
       baseStats: { ...species.baseStats },
@@ -194,65 +187,113 @@ function calcOptions(pokemon: Pokemon, species: Pokemon['species'], build: Pick<
   };
 }
 
-type CalcFighter = { name: string; options: CalcOptions; hp: number[]; maxHp: number };
+type CalcFighter = {
+  name: string; options: CalcOptions; hp: number[]; maxHp: number; side: 'p1' | 'p2'; fieldSide: State.Side;
+  unsupported: boolean; missingState: boolean;
+};
+export type DamageSample = { attackerHp: number; hp: number; rolls: number[] };
+type DirectionEvaluation = { result: DamageResult; samples?: DamageSample[]; alternate?: DamageSample[] };
 
-function previewDirection(battle: Battle, source: Pokemon, target: Pokemon, move: Move, atk: CalcFighter, def: CalcFighter, megaWeather?: State.Field['weather']): DamageResult {
-  if (move.category === 'Status' && move.id !== 'painsplit') return { state: 'no-damage', message: '직접 피해를 주지 않는 변화 기술입니다.' };
-  if (!canHit(source, target, move)) return unavailable('선택한 포켓몬은 이 기술의 대상이 될 수 없습니다.');
+export function sameDamageSamples(first: DamageSample[], second: DamageSample[]) {
+  const key = ({ attackerHp, hp }: DamageSample) => `${attackerHp}:${hp}`;
+  if (!first.length || first.length !== second.length) return false;
+  const byHp = new Map(second.map(sample => [key(sample), sample.rolls]));
+  if (byHp.size !== second.length || new Set(first.map(key)).size !== first.length) return false;
+  return first.every(sample => {
+    const other = byHp.get(key(sample));
+    if (!other || !sample.rolls.length || sample.rolls.length !== other.length) return false;
+    const sorted = [...sample.rolls].sort((a, b) => a - b);
+    return [...other].sort((a, b) => a - b).every((roll, index) => Number.isInteger(roll) && roll === sorted[index]);
+  });
+}
+
+function previewDirection(battle: Battle, publicState: PublicSlots, move: Move, atk: CalcFighter, def: CalcFighter, common: PreviewWeather): DirectionEvaluation {
+  const fail = (message: string): DirectionEvaluation => ({ result: unavailable(message) });
+  if (move.category === 'Status' && move.id !== 'painsplit') return { result: { state: 'no-damage', message: '직접 피해를 주지 않는 변화 기술입니다.' } };
+  if (!canHit(battle, move)) return fail('선택한 포켓몬은 이 기술의 대상이 될 수 없습니다.');
   if (move.multihit || move.basePowerCallback || move.damageCallback || move.ohko || move.id === 'painsplit' || move.willCrit) {
-    return unavailable('연속 공격, 가변 위력, 일격기 또는 확정 급소 등 이 기술의 효과는 아직 분석을 지원하지 않습니다.');
+    return fail('연속 공격, 가변 위력, 일격기 또는 확정 급소 등 이 기술의 효과는 아직 분석을 지원하지 않습니다.');
   }
-  if (hasUnsupportedState(source) || hasUnsupportedState(target)) return unavailable('현재 포켓몬에게 적용된 효과 중 아직 분석할 수 없는 조건이 있습니다.');
+  if (atk.unsupported || def.unsupported) return fail('현재 포켓몬에게 적용된 효과 중 아직 분석할 수 없는 조건이 있습니다.');
+  if (atk.missingState || def.missingState) return fail(publicStateRequired);
   if (protectedItems.has(toID(def.options.item)) || toID(def.options.ability) === 'sturdy') {
-    return unavailable('기절을 막는 지닌물건이나 특성이 포함된 경우는 아직 분석을 지원하지 않습니다.');
+    return fail('기절을 막는 지닌물건이나 특성이 포함된 경우는 아직 분석을 지원하지 않습니다.');
   }
-  if (!atk.hp.length || !def.hp.length) return unavailable('공개 HP 비율에 맞는 정수 HP가 없습니다. 상대 능력치 가정을 조정해 주세요.');
-  if (!generation.moves.get(move.id)) return unavailable('현재 계산기가 이 기술을 지원하지 않습니다.');
+  if (!atk.hp.length || !def.hp.length) return fail('공개 HP 비율에 맞는 정수 HP가 없습니다. 상대 능력치 가정을 조정해 주세요.');
+  if (!generation.moves.get(move.id)) return fail('현재 계산기가 이 기술을 지원하지 않습니다.');
   const calcGeneration = withEngineMegaStones(battle);
   for (const { options } of [atk, def]) {
     if (options.item && !calcGeneration.items.get(toID(options.item))) {
-      return unavailable('현재 계산기가 이 지닌물건을 지원하지 않습니다.');
+      return fail('현재 계산기가 이 지닌물건을 지원하지 않습니다.');
     }
     const ability = toID(options.ability);
     if (ability && !generation.abilities.get(ability) && !postHitAbilities.has(ability)) {
-      return unavailable('현재 계산기가 이 특성을 지원하지 않습니다.');
+      return fail('현재 계산기가 이 특성을 지원하지 않습니다.');
     }
   }
 
-  const targets = targetCount(source, move);
-  const samples: { hp: number; rolls: number[] }[] = [];
-  for (const attackerHp of atk.hp) {
-    for (const defenderHp of def.hp) {
-      const field = new Field({
-        gameType: battle.gameType === 'doubles' ? 'Doubles' : 'Singles',
-        weather: megaWeather ?? weather[battle.field.weather], terrain: terrain[battle.field.terrain],
-        isGravity: Boolean(battle.field.pseudoWeather.gravity), isMagicRoom: Boolean(battle.field.pseudoWeather.magicroom),
-        isWonderRoom: Boolean(battle.field.pseudoWeather.wonderroom),
-        attackerSide: sideOf(source), defenderSide: sideOf(target),
-      });
-      const hit = new CalcMove(calcGeneration, move.name, {
-        isCrit: false,
-        overrides: {
-          basePower: move.basePower,
-          type: move.type as NonNullable<NonNullable<ConstructorParameters<typeof CalcMove>[2]>['overrides']>['type'],
-          target: targets <= 1 ? 'normal' : move.target as 'allAdjacent' | 'allAdjacentFoes',
-        },
-      });
-      const result = calculate(calcGeneration, new CalcPokemon(calcGeneration, atk.name, { ...atk.options, curHP: attackerHp }),
-        new CalcPokemon(calcGeneration, def.name, { ...def.options, curHP: defenderHp }), hit, field);
-      const rolls = typeof result.damage === 'number' ? [result.damage] : result.damage;
-      if (!rolls.length || !rolls.every(roll => typeof roll === 'number' && Number.isFinite(roll))) {
-        return unavailable('현재 효과의 피해 분포를 검증할 수 없습니다.');
-      }
-      samples.push({ hp: defenderHp, rolls: rolls as number[] });
-    }
+  const targets = targetCount(atk, move, publicState, battle);
+  const fieldOptions = {
+    gameType: battle.gameType === 'doubles' ? 'Doubles' as const : 'Singles' as const,
+    terrain: terrain[battle.field.terrain],
+    isGravity: Boolean(battle.field.pseudoWeather.gravity), isMagicRoom: Boolean(battle.field.pseudoWeather.magicroom),
+    isWonderRoom: Boolean(battle.field.pseudoWeather.wonderroom),
+  };
+  const moveOptions = {
+    isCrit: false,
+    overrides: {
+      basePower: move.basePower,
+      type: move.type as NonNullable<NonNullable<ConstructorParameters<typeof CalcMove>[2]>['overrides']>['type'],
+      target: targets <= 1 ? 'normal' as const : move.target as 'allAdjacent' | 'allAdjacentFoes',
+    },
+  };
+  function fighter({ name, options }: CalcFighter, hp: number) {
+    const { overrides } = options;
+    const ability = common.status !== 'legacy' && toID(options.ability) === 'cloudnine' ? 'No Ability' : options.ability;
+    return new CalcPokemon(calcGeneration, name, {
+      ...options, ability, curHP: hp, boosts: { ...options.boosts }, evs: { ...options.evs },
+      overrides: overrides && { ...overrides, baseStats: { ...overrides.baseStats } as CalcSpecies['baseStats'], types: overrides.types && [...overrides.types] },
+    });
   }
-  return { state: 'assumed', ...summarizeDamage(samples, def.maxHp), accuracy: move.accuracy, targets };
+  function samplesFor(candidate: State.Field['weather']) {
+    const samples: DamageSample[] = [];
+    for (const attackerHp of atk.hp) {
+      for (const hp of def.hp) {
+        const field = new Field({ ...fieldOptions, weather: candidate, attackerSide: { ...atk.fieldSide }, defenderSide: { ...def.fieldSide } });
+        const hit = new CalcMove(calcGeneration, move.name, { ...moveOptions, overrides: { ...moveOptions.overrides } });
+        try {
+          const result = calculate(calcGeneration, fighter(atk, attackerHp), fighter(def, hp), hit, field);
+          const rolls = typeof result.damage === 'number' ? [result.damage] : result.damage;
+          if ((rolls.length !== 1 && rolls.length !== 16) || !rolls.every(roll => typeof roll === 'number' && Number.isInteger(roll))) return;
+          samples.push({ attackerHp, hp, rolls: rolls as number[] });
+        } catch {
+          return;
+        }
+      }
+    }
+    return samples;
+  }
+  const candidate = common.status === 'legacy' ? weather[battle.field.weather] :
+    common.status === 'suppressed' || !common.candidate ? undefined : weather[common.candidate];
+  const samples = samplesFor(candidate);
+  const alternate = common.status === 'indeterminate' ? samplesFor(undefined) : undefined;
+  if (common.status === 'indeterminate' && (!samples || !alternate || !sameDamageSamples(samples, alternate))) {
+    return { samples, alternate, result: { state: 'unavailable', reason: 'weather-unresolved',
+      message: '날씨 적용 여부를 확인할 수 없어 이 방향의 데미지 계산을 보류했어요.' } };
+  }
+  if (!samples) return fail('현재 효과의 피해 분포를 검증할 수 없습니다.');
+  return { samples, alternate, result: { state: 'assumed', ...summarizeDamage(samples, def.maxHp), accuracy: move.accuracy, targets } };
 }
 
-export function previewDamage(battle: Battle, query: AnalysisRequest): AnalysisResult {
-  const { ally, opponent } = activePair(battle, query);
-  const options = optionsFor(battle, opponent);
+function allyWeatherFactor(ally: Pokemon, assumedAbility?: string): WeatherFactor {
+  const ending = !assumedAbility && ally.abilityState.ending;
+  return !ally.fainted && !ally.volatiles.gastroacid && !ending && (assumedAbility ?? ally.ability) === 'cloudnine' ? 'active' : 'inactive';
+}
+
+export function evaluateDamage(battle: Battle, query: AnalysisRequest) {
+  const publicState = readPublicSlots(battle.dex, publicLines(battle), battle.activePerHalf);
+  const { ally, opponent, species } = activePair(battle, query, publicState);
+  const options = optionsFor(battle, opponent, species);
   const ability = options.knownAbility?.id ?? query.ability;
   const item = options.knownItem?.id ?? query.item;
   if (!ability || (!options.knownAbility && !options.abilities.some(candidate => candidate.id === ability))) {
@@ -268,32 +309,46 @@ export function previewDamage(battle: Battle, query: AnalysisRequest): AnalysisR
   if (query.mega && !temporaryMega) throw new Error('이 포켓몬은 지금 메가진화 후 분석을 할 수 없습니다.');
   const allySpecies = temporaryMega ?? ally.species;
   const allyAbility = temporaryMega ? temporaryMega.abilities[0] : ally.getAbility().name;
-  const megaWeather = temporaryMega && allyAbility === 'Drought' ? 'Sun' : temporaryMega && allyAbility === 'Drizzle' ? 'Rain' : undefined;
+  const validMegaWeather = temporaryMega && !ally.volatiles.gastroacid;
+  const megaWeather = validMegaWeather && allyAbility === 'Drought' ? 'sunnyday' : validMegaWeather && allyAbility === 'Drizzle' ? 'raindance' : undefined;
+  const allyFactors = battle.p1.active.map(mon => mon ? allyWeatherFactor(mon, mon === ally && temporaryMega ? toID(allyAbility) : undefined) : 'inactive');
+  const common = resolvePreviewWeather(battle.field.weather, megaWeather, allyFactors, publicState.slots.p2, query.opponent, ability);
 
-  const publicOptions = calcOptions(opponent, opponent.species, {
+  const publicOptions = calcOptions(species, { level: opponent.level, status: (opponent.status ?? '') as CalcOptions['status'], boosts: opponent.boosts }, {
     ability: battle.dex.abilities.get(ability).name,
     item: item ? battle.dex.items.get(item).name : undefined,
     nature: battle.dex.natures.get(query.nature).name,
     evs: { ...query.points },
   });
-  const opponentMaxHp = new CalcPokemon(0, opponent.species.name, publicOptions).maxHP();
-  const them = {
-    name: opponent.species.name, options: publicOptions, maxHp: opponentMaxHp,
-    hp: publicHpCandidates(Math.ceil(100 * opponent.hp / opponent.maxhp), opponentMaxHp),
+  const opponentMaxHp = new CalcPokemon(generation, species.name, publicOptions).maxHP();
+  const them: CalcFighter = {
+    name: species.name, options: publicOptions, maxHp: opponentMaxHp, side: 'p2',
+    hp: opponent.hp ? publicHpCandidates(opponent.hp, opponentMaxHp) : [],
+    fieldSide: sideOf(id => publicState.sideEffects.p2.has(id), id => opponent.effects.has(id) || opponent.turnEffects.has(id)),
+    unsupported: [...opponent.effects].some(id => !supportedVolatiles.has(id)),
+    missingState: opponent.transformed || !opponent.hp || opponent.status === null,
   };
-  const us = {
+  const us: CalcFighter = {
     name: allySpecies.name,
-    options: calcOptions(ally, allySpecies, { ability: allyAbility, item: ally.getItem().name, nature: ally.set.nature, evs: { ...ally.set.evs } }),
-    maxHp: ally.maxhp, hp: [ally.hp],
+    options: calcOptions(allySpecies, { level: ally.level, status: ally.status as CalcOptions['status'], boosts: ally.boosts },
+      { ability: allyAbility, item: ally.getItem().name, nature: ally.set.nature, evs: { ...ally.set.evs } }),
+    maxHp: ally.maxhp, hp: [ally.hp], side: 'p1',
+    fieldSide: sideOf(id => Boolean(ally.side.sideConditions[id]), id => Boolean(ally.volatiles[id])),
+    unsupported: hasUnsupportedState(ally), missingState: ally.transformed,
   };
   const playerRequest = battle.p1.activeRequest;
   const currentMove = query.outgoingMove === null || !playerRequest || !('active' in playerRequest)
     ? undefined : playerRequest.active[query.ally]?.moves[query.outgoingMove - 1];
-  const outgoing = currentMove && !currentMove.disabled
-    ? previewDirection(battle, ally, opponent, battle.dex.moves.get(currentMove.id), us, them, megaWeather)
-    : unavailable('아군이 사용할 기술을 먼저 선택해 주세요.');
-  const incoming = options.moves.some(move => move.id === query.incomingMove)
-    ? previewDirection(battle, opponent, ally, battle.dex.moves.get(query.incomingMove), them, us, megaWeather)
-    : unavailable('상대가 사용할 기술을 선택해 주세요.');
-  return { revision: query.revision, version: dataVersion, outgoing, incoming };
+  const outgoing: DirectionEvaluation = currentMove && !currentMove.disabled
+    ? previewDirection(battle, publicState, battle.dex.moves.get(currentMove.id), us, them, common)
+    : { result: unavailable('아군이 사용할 기술을 먼저 선택해 주세요.') };
+  const incoming: DirectionEvaluation = options.moves.some(move => move.id === query.incomingMove)
+    ? previewDirection(battle, publicState, battle.dex.moves.get(query.incomingMove), them, us, common)
+    : { result: unavailable('상대가 사용할 기술을 선택해 주세요.') };
+  const result: AnalysisResult = { battleId: query.battleId, revision: query.revision, version: dataVersion, weather: common, outgoing: outgoing.result, incoming: incoming.result };
+  return { result, outgoing, incoming };
+}
+
+export function previewDamage(battle: Battle, query: AnalysisRequest): AnalysisResult {
+  return evaluateDamage(battle, query).result;
 }

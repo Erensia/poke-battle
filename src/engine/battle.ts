@@ -11,6 +11,7 @@ import { readFieldEffects, type FieldEffect } from './field-effects.ts';
 import { fixtureTeams, practiceOpponent, rankOpponent, roundSeed, streakOpponent, tournamentOpponent } from './fixtures.ts';
 import { battleFormats, type BattleFormat } from './formats.ts';
 import { displayName } from './names.ts';
+import { publicLines, publicOpponent, readPublicSlots, type PublicOpponent, type PublicSlots } from './public-slots.ts';
 
 const turnLimit = 100;
 
@@ -51,7 +52,7 @@ export type FieldView = ViewInfo & {
   phase: 'actions' | 'replacement' | 'finished';
   turn: number;
   player: ActiveSlot[];
-  opponent: (BattleForm & { hpPercent: number; status: string } | null)[];
+  opponent: (PublicOpponent | null)[];
   bench: (Fighter & { slot: number })[];
   replacements: number;
   battleId: string;
@@ -69,8 +70,7 @@ export type BattleView = FieldView | (ViewInfo & {
 
 type Pokemon = Battle['p1']['pokemon'][number];
 
-function recentEvents(battle: Battle) {
-  const lines = extractChannelMessages(battle.log.join('\n'), [0])[0];
+function recentEvents(lines: readonly string[]) {
   const name = (actor: string) => displayName(actor.slice(actor.indexOf(': ') + 2));
   return lines.flatMap(line => {
     const [, kind, actor, detail, target] = line.split('|');
@@ -84,7 +84,7 @@ function recentEvents(battle: Battle) {
   }).slice(-8);
 }
 
-function battleForm({ species }: Pokemon): BattleForm {
+function battleForm({ species }: Pick<Pokemon, 'species'>): BattleForm {
   return { formId: species.id, name: displayName(species.name), types: [...species.types], mega: Boolean(species.isMega) };
 }
 
@@ -92,14 +92,21 @@ function fighter(pokemon: Pokemon): Fighter {
   return { ...battleForm(pokemon), hp: pokemon.hp, maxHp: pokemon.maxhp, status: pokemon.status, stats: { ...pokemon.storedStats } };
 }
 
-function targetsFor(battle: Battle, source: Pokemon, targetType: string) {
+function targetsFor(battle: Battle, source: Pokemon, targetType: string, opponent: PublicSlots['slots']['p2']) {
   if (battle.activePerHalf < 2 || !battle.actions.targetTypeChoices(targetType)) return [];
 
-  const candidates = [battle.p2, battle.p1].flatMap((side, half) => side.active.map((target, position) => ({
-    location: (half === 0 ? 1 : -1) * (position + 1),
-    label: `${half === 0 ? '상대' : '아군'} ${position === 0 ? 'A' : 'B'} · ${target && !target.fainted ? displayName(target.species.name) : '빈 자리'}`,
-    available: Boolean(target && !target.fainted && !target.volatiles.commanding),
-  }))).filter(target => battle.validTargetLoc(target.location, source, targetType));
+  const candidates = [
+    ...opponent.map((entry, position) => ({
+      location: position + 1,
+      label: `상대 ${position === 0 ? 'A' : 'B'} · ${entry?.occupancy === 'active' ? publicOpponent(battle.dex, entry).name : '빈 자리'}`,
+      available: entry?.occupancy === 'active' && !entry.effects.has('commanding'),
+    })),
+    ...battle.p1.active.map((target, position) => ({
+      location: -(position + 1),
+      label: `아군 ${position === 0 ? 'A' : 'B'} · ${target && !target.fainted ? displayName(target.species.name) : '빈 자리'}`,
+      available: Boolean(target && !target.fainted && !target.volatiles.commanding),
+    })),
+  ].filter(target => battle.validTargetLoc(target.location, source, targetType));
 
   const living = candidates.filter(target => target.available);
   // 기술이 빈 슬롯만 가리킬 수 있으면 엔진이 실패 처리를 할 수 있도록 그 좌표를 남긴다.
@@ -153,15 +160,15 @@ export class BattleSession {
   private notice?: string;
 
   analysisOptions(request: AnalysisOptionsRequest) {
-    return analysisOptions(this.analysisBattle(request.revision), request);
+    return analysisOptions(this.analysisBattle(request), request);
   }
 
   previewDamage(request: AnalysisRequest) {
-    return previewDamage(this.analysisBattle(request.revision), request);
+    return previewDamage(this.analysisBattle(request), request);
   }
 
-  private analysisBattle(revision: number) {
-    if (revision !== this.revision || this.battle?.requestState !== 'move' || this.battle.ended) {
+  private analysisBattle({ battleId, revision }: AnalysisOptionsRequest | AnalysisRequest) {
+    if (!battleId || battleId !== this.battleId || revision !== this.revision || this.battle?.requestState !== 'move' || this.battle.ended) {
       throw new Error('현재 턴에서 분석 대상을 다시 선택해 주세요.');
     }
     return this.battle;
@@ -270,11 +277,14 @@ export class BattleSession {
   private readView(logStart: number): BattleView {
     if (this.battle) {
       const battle = this.battle;
-      const evolutions = megaSlots(battle.log.slice(logStart)).flatMap(slot => {
-        const side = slot.side === 'player' ? battle.p1 : battle.p2;
-        const evolved = side.pokemon.find(pokemon => pokemon.species.isMega);
+      const delta = extractChannelMessages(battle.log.slice(logStart).join('\n'), [0])[0];
+      const evolutions = delta.flatMap(line => megaSlots([line]).flatMap(slot => {
+        const [, , , base, item] = line.split('|');
+        const species = battle.dex.species.get(battle.dex.items.get(item).megaStone?.[battle.dex.species.get(base).name] ?? '');
+        if (species.exists) return [{ ...slot, form: battleForm({ species }) }];
+        const evolved = slot.side === 'player' && battle.p1.pokemon.find(pokemon => pokemon.species.isMega);
         return evolved ? [{ ...slot, form: battleForm(evolved) }] : [];
-      });
+      }));
       return this.readField(battle, evolutions);
     }
     return {
@@ -291,6 +301,8 @@ export class BattleSession {
   }
 
   private readField(battle: Battle, megaEvolutions: MegaEvolution[] = []): FieldView {
+    const lines = publicLines(battle);
+    const { slots } = readPublicSlots(battle.dex, lines, battle.activePerHalf);
     const request = battle.p1.activeRequest;
     const active = request && 'active' in request ? request.active : [];
     const forced = request && 'forceSwitch' in request ? request.forceSwitch ?? [] : [];
@@ -311,7 +323,7 @@ export class BattleSession {
             name: displayName(move.move),
             pp: move.pp,
             details: exists ? { type, category, accuracy } : undefined,
-            targets: targetsFor(battle, pokemon, move.target ?? target),
+            targets: targetsFor(battle, pokemon, move.target ?? target, slots.p2),
           }];
         }),
         canSwitch: bench.length > 0 && (Boolean(forced[position]) || (canAct && !input.trapped)),
@@ -327,13 +339,11 @@ export class BattleSession {
       battleId: this.battleId,
       turn: Math.min(battle.turn, turnLimit),
       player,
-      opponent: battle.p2.active.map(pokemon => pokemon ? {
-        ...battleForm(pokemon), hpPercent: Math.ceil(100 * pokemon.hp / pokemon.maxhp), status: pokemon.status,
-      } : null),
+      opponent: slots.p2.map(entry => entry ? publicOpponent(battle.dex, entry) : null),
       bench,
       replacements: Math.min(forced.filter(Boolean).length, bench.length),
       result: battle.ended ? this.matchOutcome(battle) : null,
-      log: recentEvents(battle),
+      log: recentEvents(lines),
       megaEvolutions,
       effects: readFieldEffects(battle),
     };

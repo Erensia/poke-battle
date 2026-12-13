@@ -37,6 +37,7 @@ export class EngineClient {
     const worker = new Worker(new URL('./engine.worker.ts', import.meta.url), { type: 'module' });
     this.worker = worker;
     worker.onmessage = (event: MessageEvent<EngineReply>) => {
+      if (this.worker !== worker) return;
       const { id, response } = event.data;
       const pending = this.pending.get(id);
       if (!pending) return;
@@ -44,8 +45,9 @@ export class EngineClient {
       if (response.type === 'error') pending.reject(new Error(response.error));
       else pending.resolve(response);
     };
-    worker.onerror = () => this.disconnect();
-    worker.onmessageerror = () => this.disconnect();
+    const disconnectCurrent = () => { if (this.worker === worker) this.disconnect(); };
+    worker.onerror = disconnectCurrent;
+    worker.onmessageerror = disconnectCurrent;
     return worker;
   }
 }

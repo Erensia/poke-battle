@@ -16,7 +16,7 @@ export type EngineResponse =
   | { type: 'dex'; catalog: DexCatalog }
   | { type: 'build'; labels: BuildLabels }
   | { type: 'battle'; view: BattleView }
-  | { type: 'analysis-options'; options: AnalysisOptions }
+  | { type: 'analysis-options'; battleId: string; revision: number; options: AnalysisOptions }
   | { type: 'damage-analysis'; result: AnalysisResult }
   | { type: 'error'; error: string };
 export type EngineRequest = { id: number; command: EngineCommand };
@@ -31,7 +31,7 @@ function run(command: EngineCommand): EngineResponse {
     case 'catalog': return { type: 'catalog', catalog: getCatalog() };
     case 'dex': return { type: 'dex', catalog: getDexCatalog() };
     case 'validate-build': return { type: 'build', labels: validateBuild(command.build) };
-    case 'analysis-options': return { type: 'analysis-options', options: battle.analysisOptions(command) };
+    case 'analysis-options': return { type: 'analysis-options', battleId: command.battleId, revision: command.revision, options: battle.analysisOptions(command) };
     case 'damage-analysis': return { type: 'damage-analysis', result: battle.previewDamage(command) };
     default: return { type: 'battle', view: battle.respond(command) };
   }

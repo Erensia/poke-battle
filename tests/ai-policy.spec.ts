@@ -78,7 +78,7 @@ test('고정 편성의 데미지와 더블 전체 공격 보정을 그대로 계
   try {
     lead(opponent, 'team 1, 2, 3, 4', 'team 1, 2, 3, 4');
     const query = {
-      type: 'damage-analysis', revision: 1, ally: 0, opponent: 1, outgoingMove: 1, incomingMove: 'surf',
+      type: 'damage-analysis', battleId: 'fixture', revision: 1, ally: 0, opponent: 1, outgoingMove: 1, incomingMove: 'surf',
       ability: 'torrent', item: '', nature: 'hardy', points: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, mega: false,
     } as const;
     const result = previewDamage(opponent, query);
