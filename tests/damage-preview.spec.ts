@@ -297,3 +297,56 @@ test('W-02-05 the form update invalidates the previous panel response and assump
   await expect(panel.getByText('데이터 버전 current-replace')).toBeVisible();
   await expect(panel.getByText(/stale-before-replace/)).toHaveCount(0);
 });
+
+
+test('P2-01 상대 슬롯 A1 → B1 → A2의 지연 응답을 폐기한다', async ({ page }, testInfo) => {
+  await interceptPreview(page);
+  const battle = await startBattle(page, true);
+  const ally = battle.getByRole('group', { name: '아군 A · 리자몽' });
+  const target = ally.getByLabel('아군 A 기술 대상');
+  const panel = battle.getByRole('region', { name: '데미지 분석', exact: true });
+  const foe = (slot: string) => battle.getByRole('group', { name: '상대 ' + slot, exact: true }).locator('strong').innerText();
+  const requestAt = (index: number) => page.evaluate(index => window.previewHarness.requests[index].request, index);
+  const nextIndex = () => page.evaluate(() => window.previewHarness.requests.length);
+  const chooseAbility = async () => {
+    const ability = panel.getByLabel('상대 특성 가정');
+    await expect(ability).toBeVisible();
+    await ability.selectOption({ index: 1 });
+  };
+
+  await ally.getByRole('button', { name: '화염방사' }).click();
+  await target.selectOption('1');
+  await battle.getByRole('button', { name: '데미지 분석 열기' }).click();
+  await expect(panel.getByText('선택한 공격 대상 · ' + await foe('A'))).toBeVisible();
+  await chooseAbility();
+  const a1 = await waitRequest(page, 'damage-analysis');
+
+  const startB = await nextIndex();
+  await target.selectOption('2');
+  await expect(panel.getByText('선택한 공격 대상 · ' + await foe('B'))).toBeVisible();
+  await chooseAbility();
+  const b1 = await waitRequest(page, 'damage-analysis', startB);
+
+  const startA = await nextIndex();
+  await target.selectOption('1');
+  const selection = panel.getByText('선택한 공격 대상 · ' + await foe('A'));
+  await expect(selection).toBeVisible();
+  const a2 = await waitRequest(page, 'damage-analysis', startA);
+  const requests = await Promise.all([a1, b1, a2].map(requestAt));
+  expect(requests.map(item => item.command)).toMatchObject([{ opponent: 0 }, { opponent: 1 }, { opponent: 0 }]);
+  expect(new Set(requests.map(item => item.id)).size).toBe(3);
+  expect(requests[0].command).toEqual(requests[2].command);
+
+  await release(page, a2, 'success', 'current-slot-A2');
+  const result = panel.getByText('데이터 버전 current-slot-A2', { exact: true });
+  await expect(result).toBeVisible();
+  await release(page, a1, 'success', 'stale-slot-A1');
+  await release(page, b1, 'error', 'stale-slot-B1');
+  await expect(result).toBeVisible();
+  await expect(selection).toBeVisible();
+  await expect(panel.getByText(/stale-slot-/)).toHaveCount(0);
+  await testInfo.attach('preview-slot-order', {
+    body: JSON.stringify({ requests, delivered: ['A2', 'A1', 'B1'], visibleResult: await result.innerText() }, null, 2),
+    contentType: 'application/json',
+  });
+});
