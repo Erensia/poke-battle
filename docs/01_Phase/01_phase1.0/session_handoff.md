@@ -157,13 +157,14 @@ git pull --ff-only origin fix/damage-preview-weather
 - TypeScript·Vite 빌드, N-04-01~04 및 Chrome 1워커 전체 회귀 85/85가 통과했다. 기준 저장·배틀 코드와 IndexedDB 구조는 유지했다. 기존 8워커 시간 초과는 별도 후속 과제로 유지한다.
 - 최종 검수 대상은 `origin/uiux/storage-data-notice`다. `main` 병합은 최종 구현 검수와 사용자 승인 대기다.
 
-## 다음 작업
+## 작업 3 최종 승인과 종료
 
-1. 작업 3의 구현과 증적을 최종 검수한다. 사용자가 별도로 승인한 후 `main` 병합을 진행한다.
-2. 8워커 시간 초과와 더블 턴 p95는 별도 후속 과제로 추적한다.
+- 2026-12-14 사용자 최종 검수에서 [구현보고서](03_storage-data-notice/구현보고서_저장화면사이트데이터삭제안내_20261214.md)를 기준으로 **PASS** 및 `main` 병합 승인을 확인했다. 미해결 Critical·Major·Minor는 각각 0건이며, N-04-01~04는 4/4 PASS, m-01·m-02·S-01은 RESOLVED다. 검증 커밋 `1592302`의 TypeScript 검사, Vite 프로덕션 빌드 및 Chrome 1워커 전체 회귀 85/85 기록을 확인했다.
+- `git fetch origin` 후 로컬·원격 작업 브랜치는 `76df0b5`에서 일치했다. `1592302` 이후 변경은 구현보고서·화면 증적·진행 기록이었다. 최신 `origin/main`(`0bdeee5`)은 후보의 조상이므로 별도 충돌이나 통합 변경 없이 기존 검증 증적을 사용했다.
+- `main`을 `76df0b5`로 fast-forward하고 푸시했다. 로컬 `main`과 원격 `refs/heads/main`이 일치함을 확인해 작업 3을 **CLOSED**로 처리했다.
 
-## 집에서 사용할 프롬프트
+## 후속 관리
 
-```text
-poke-battle Phase 1.0 작업 3(N-04)의 수정 후보를 최종 검수해줘. git fetch origin으로 uiux/storage-data-notice의 상태를 확인하고 세션 인계의 ‘작업 3 구현과 자체 검증’과 연결된 구현보고서를 읽어줘. main 병합은 내 별도 승인 후 진행해줘.
-```
+- 기존 8워커 시간 초과 10건은 별도 테스트 환경 과제로 유지한다. 이번 병합에서 재실행하지 않았다.
+- `@pkmn/sim` 내부의 직접 `eval`에 대한 Vite 번들 경고는 별도 의존성 과제로 추적한다.
+- 더블 턴 p95 반복 측정은 기존 별도 성능 과제로 추적한다.
