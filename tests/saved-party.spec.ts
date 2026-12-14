@@ -12,7 +12,7 @@ const samples = [
 async function addSample(page: Page, [name, form, move, second]: readonly string[]) {
   await page.getByRole('button', { name: '새 샘플', exact: true }).click();
   await page.getByLabel('샘플 이름').fill(name);
-  await page.getByLabel('폼', { exact: true }).selectOption(form);
+  await page.getByLabel('포켓몬', { exact: true }).selectOption(form);
   await page.getByLabel('기술 1', { exact: true }).selectOption(move);
   if (second) await page.getByLabel('기술 2', { exact: true }).selectOption(second);
 }
@@ -149,7 +149,7 @@ test('호환되지 않는 기술과 포인트 배분, 참가할 수 없는 파�
   await page.goto('/samples');
   await addSample(page, samples[0]);
   await page.getByLabel('HP', { exact: true }).fill('33');
-  await page.getByLabel('폼', { exact: true }).selectOption('raichu');
+  await page.getByLabel('포켓몬', { exact: true }).selectOption('raichu');
   await page.getByRole('button', { name: '샘플 저장' }).click();
   await expect(page.getByRole('alert')).toContainText('배울 수 없는 기술');
   await expect(page.getByRole('alert')).toContainText('0~32');

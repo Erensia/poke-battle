@@ -105,8 +105,8 @@ export function SamplesScreen({ engine }: { engine: EngineClient }) {
               <legend>포켓몬 설정</legend>
               <div className="form-grid">
                 <label>샘플 이름<input value={draft.name} onChange={event => setDraft({ ...draft, name: event.target.value })} /></label>
-                <label>폼 검색<input type="search" placeholder="이름 또는 도감 번호" value={formQuery} onChange={event => setFormQuery(event.target.value)} /></label>
-                <ChoiceField title="폼" empty={formMatches.length ? '폼 선택' : '검색 결과 없음'} value={draft.build.formId}
+                <label>포켓몬 검색<input type="search" placeholder="이름 또는 도감 번호" value={formQuery} onChange={event => setFormQuery(event.target.value)} /></label>
+                <ChoiceField title="포켓몬" empty={formMatches.length ? '포켓몬 선택' : '검색 결과 없음'} value={draft.build.formId}
                   options={formOptions} oldLabel={draft.labels.form} onChange={id => {
                     const next = catalog.forms.find(entry => entry.id === id);
                     updateBuild({ formId: id, abilityId: draft.build.abilityId || next?.abilities[0]?.id || '' });

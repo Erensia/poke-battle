@@ -69,7 +69,7 @@ async function saveLibrary(page: Page) {
   await page.goto(samples.path);
   await list(page, samples).getByRole('button', { name: '새 샘플', exact: true }).click();
   await page.getByLabel('샘플 이름', { exact: true }).fill(sampleName);
-  await page.getByLabel('폼', { exact: true }).selectOption('charizard');
+  await page.getByLabel('포켓몬', { exact: true }).selectOption('charizard');
   await page.getByLabel('기술 1', { exact: true }).selectOption('flamethrower');
   await page.getByRole('button', { name: '샘플 저장', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText(sampleName + ' 샘플을 저장했습니다.');
@@ -221,7 +221,7 @@ test('N-04-03 저장 기록은 새로고침 뒤 유지되고 사이트 데이터
         if (populated) {
           await list(view, samples).getByRole('button', { name: sampleName, exact: true }).click();
           await expect(view.getByLabel('샘플 이름', { exact: true })).toHaveValue(sampleName);
-          await expect(view.getByLabel('폼', { exact: true })).toHaveValue('charizard');
+          await expect(view.getByLabel('포켓몬', { exact: true })).toHaveValue('charizard');
           await expect(view.getByLabel('기술 1', { exact: true })).toHaveValue('flamethrower');
         }
       } },

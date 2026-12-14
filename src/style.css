@@ -101,16 +101,19 @@ section + section {
 
 .field-side {
   display: grid;
-  grid-template-columns: minmax(0, 18rem);
+  grid-template-columns: minmax(0, 1fr);
+  justify-self: start;
+  width: min(18rem, 94%);
   gap: 0.5rem;
 }
 
 .field-side[data-doubles='true'] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(36.5rem, 94%);
 }
 
-.field-player {
-  justify-content: end;
+.field-opponent {
+  justify-self: end;
 }
 
 .field-card {

@@ -54,6 +54,46 @@ test('Worker가 M-D 싱글·더블과 편성 제한을 검증한다', async ({ p
   await expect(status).toHaveText(first, { useInnerText: true });
 });
 
+for (const format of ['singles', 'doubles'] as const) {
+  test(`배틀 필드는 아군 하단 왼쪽과 상대 상단 오른쪽을 유지한다 (${format})`, async ({ page }) => {
+    const doubles = format === 'doubles';
+    await page.goto(`/battle/setup?format=${format}`);
+    const battle = page.getByRole('region', { name: doubles ? '더블배틀' : '싱글배틀', exact: true });
+    await battle.getByRole('button', { name: '선출 준비' }).click();
+    const picks = battle.getByRole('group', { name: '선출 후보' }).getByRole('button');
+    for (let position = 0; position < (doubles ? 4 : 3); position += 1) {
+      await picks.nth(position).click();
+    }
+    await battle.getByRole('button', { name: '배틀 시작' }).click();
+
+    const field = battle.getByRole('group', { name: '배틀 필드' });
+    const ally = field.getByRole('group', { name: doubles ? '아군 A' : '아군', exact: true });
+    const opponent = field.getByRole('group', { name: doubles ? '상대 A' : '상대', exact: true });
+    await expect(ally).toBeVisible();
+    await expect(opponent).toBeVisible();
+
+    for (const size of [{ width: 360, height: 740 }, { width: 1280, height: 800 }]) {
+      await page.setViewportSize(size);
+      const allyPosition = (await ally.boundingBox())!;
+      const opponentPosition = (await opponent.boundingBox())!;
+      expect(allyPosition.x).toBeLessThan(opponentPosition.x);
+      expect(allyPosition.y).toBeGreaterThan(opponentPosition.y + opponentPosition.height);
+      expect(await field.evaluate(element => element.scrollWidth)).toBeLessThanOrEqual(
+        await field.evaluate(element => element.clientWidth),
+      );
+
+      if (doubles) {
+        const allyB = (await field.getByRole('group', { name: '아군 B', exact: true }).boundingBox())!;
+        const opponentB = (await field.getByRole('group', { name: '상대 B', exact: true }).boundingBox())!;
+        expect(allyB.x).toBeGreaterThan(allyPosition.x);
+        expect(opponentB.x).toBeGreaterThan(opponentPosition.x);
+        expect(allyB.y).toBe(allyPosition.y);
+        expect(opponentB.y).toBe(opponentPosition.y);
+      }
+    }
+  });
+}
+
 test('M-D 싱글에서 선출하고 메가진화한 뒤 경기를 마친다', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');

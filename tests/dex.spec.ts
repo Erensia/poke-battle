@@ -34,7 +34,7 @@ test('포켓몬 이름과 도감 번호로 찾고 습득 기술을 양방향으�
   await expect(learnset.getByRole('link', { name: /화염방사/ })).toBeVisible();
 
   await page.goto('/samples');
-  await page.getByLabel('폼', { exact: true }).selectOption('charizard');
+  await page.getByLabel('포켓몬', { exact: true }).selectOption('charizard');
   const firstMove = page.getByLabel('기술 1', { exact: true });
   await firstMove.selectOption({ label: '화염방사' });
   await expect(firstMove).toHaveValue('flamethrower');
@@ -79,8 +79,8 @@ test('M-D 공식 폼을 검색해 새 폼의 기술·특성·메가스톤을 지
   await expect(page.getByRole('region', { name: /이 기술을 배우는 포켓몬/ }).getByRole('link', { name: /히드런/ })).toBeVisible();
 
   await page.goto('/samples');
-  const form = page.getByLabel('폼', { exact: true });
-  await page.getByRole('searchbox', { name: '폼 검색' }).fill('#485');
+  const form = page.getByLabel('포켓몬', { exact: true });
+  await page.getByRole('searchbox', { name: '포켓몬 검색' }).fill('#485');
   await expect(form.locator('option')).toHaveCount(2);
   await form.selectOption('heatran');
   await page.getByLabel('샘플 이름').fill('히드런 연습');
