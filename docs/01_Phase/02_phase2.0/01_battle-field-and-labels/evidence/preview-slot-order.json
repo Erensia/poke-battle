@@ -1,0 +1,83 @@
+{
+  "candidate": "8b54dd98ebd16a9396513ea7d4ae5fc3c90de8a8",
+  "requests": [
+    {
+      "id": 4,
+      "command": {
+        "type": "damage-analysis",
+        "battleId": "5d04b6b0-966f-4a67-b4bd-257d888cddc3",
+        "revision": 2,
+        "ally": 0,
+        "opponent": 0,
+        "outgoingMove": 1,
+        "incomingMove": "",
+        "ability": "immunity",
+        "item": "",
+        "nature": "hardy",
+        "points": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "mega": false
+      }
+    },
+    {
+      "id": 6,
+      "command": {
+        "type": "damage-analysis",
+        "battleId": "5d04b6b0-966f-4a67-b4bd-257d888cddc3",
+        "revision": 2,
+        "ally": 0,
+        "opponent": 1,
+        "outgoingMove": 1,
+        "incomingMove": "",
+        "ability": "guts",
+        "item": "",
+        "nature": "hardy",
+        "points": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "mega": false
+      }
+    },
+    {
+      "id": 8,
+      "command": {
+        "type": "damage-analysis",
+        "battleId": "5d04b6b0-966f-4a67-b4bd-257d888cddc3",
+        "revision": 2,
+        "ally": 0,
+        "opponent": 0,
+        "outgoingMove": 1,
+        "incomingMove": "",
+        "ability": "immunity",
+        "item": "",
+        "nature": "hardy",
+        "points": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "mega": false
+      }
+    }
+  ],
+  "delivered": [
+    "A2",
+    "A1",
+    "B1"
+  ],
+  "visibleResult": "데이터 버전 current-slot-A2"
+}

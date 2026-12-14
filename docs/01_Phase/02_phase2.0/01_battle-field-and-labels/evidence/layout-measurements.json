@@ -1,0 +1,5510 @@
+{
+  "candidate": "8b54dd98ebd16a9396513ea7d4ae5fc3c90de8a8",
+  "fixedStreakSeed": 42,
+  "cases": [
+    {
+      "format": "singles",
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "test": "P2-01 싱글 상태와 필드 배치 360",
+      "states": [
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "selection",
+          "format": "singles",
+          "turn": 1,
+          "revision": 2,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽 출전",
+            "괴력몬 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": 118.296875,
+              "bottom": 435.90625,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": 130.09375,
+                "bottom": 258.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 326.609375,
+                    "top": 130.09375,
+                    "bottom": 258.5,
+                    "width": 275.625,
+                    "scrollWidth": 274,
+                    "clientWidth": 274,
+                    "label": "상대",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 142.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 115.703125
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": 270.5,
+                "bottom": 424.109375,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 309.015625,
+                    "top": 270.5,
+                    "bottom": 424.109375,
+                    "width": 275.625,
+                    "scrollWidth": 274,
+                    "clientWidth": 274,
+                    "label": "아군",
+                    "name": "리자몽",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 124.78125
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 114.75
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "mega-stage",
+          "format": "singles",
+          "turn": 1,
+          "revision": 2,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽 출전",
+            "괴력몬 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": 111.296875,
+              "bottom": 428.90625,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": 123.09375,
+                "bottom": 251.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 326.609375,
+                    "top": 123.09375,
+                    "bottom": 251.5,
+                    "width": 275.625,
+                    "scrollWidth": 274,
+                    "clientWidth": 274,
+                    "label": "상대",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 142.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 115.703125
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": 263.5,
+                "bottom": 417.109375,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 309.015625,
+                    "top": 263.5,
+                    "bottom": 417.109375,
+                    "width": 275.625,
+                    "scrollWidth": 274,
+                    "clientWidth": 274,
+                    "label": "아군",
+                    "name": "리자몽",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 124.78125
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 114.75
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "mega-complete",
+          "format": "singles",
+          "turn": 2,
+          "revision": 3,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽 출전",
+            "괴력몬 출전",
+            "리자몽 메가진화",
+            "리자몽의 화염방사 → 괴력몬",
+            "괴력몬의 스톤에지 → 리자몽"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": 111.296875,
+              "bottom": 478.140625,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": 123.09375,
+                "bottom": 251.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 326.609375,
+                    "top": 123.09375,
+                    "bottom": 251.5,
+                    "width": 275.625,
+                    "scrollWidth": 274,
+                    "clientWidth": 274,
+                    "label": "상대",
+                    "name": "괴력몬",
+                    "hpText": "HP 30% 화상",
+                    "progress": "30",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 142.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 108.15625
+                      },
+                      {
+                        "left": 108.15625,
+                        "right": 112
+                      },
+                      {
+                        "left": 112,
+                        "right": 140
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": 263.5,
+                "bottom": 417.109375,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 309.015625,
+                    "top": 263.5,
+                    "bottom": 417.109375,
+                    "width": 275.625,
+                    "scrollWidth": 274,
+                    "clientWidth": 274,
+                    "label": "아군",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 37/153",
+                    "progress": "25",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 160.875
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 107.203125
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "switch-before",
+          "format": "singles",
+          "turn": 2,
+          "revision": 3,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽 출전",
+            "괴력몬 출전",
+            "리자몽 메가진화",
+            "리자몽의 화염방사 → 괴력몬",
+            "괴력몬의 스톤에지 → 리자몽"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": 111.296875,
+              "bottom": 478.140625,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": 123.09375,
+                "bottom": 251.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 326.609375,
+                    "top": 123.09375,
+                    "bottom": 251.5,
+                    "width": 275.625,
+                    "scrollWidth": 274,
+                    "clientWidth": 274,
+                    "label": "상대",
+                    "name": "괴력몬",
+                    "hpText": "HP 30% 화상",
+                    "progress": "30",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 142.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 108.15625
+                      },
+                      {
+                        "left": 108.15625,
+                        "right": 112
+                      },
+                      {
+                        "left": 112,
+                        "right": 140
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": 263.5,
+                "bottom": 417.109375,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 309.015625,
+                    "top": 263.5,
+                    "bottom": 417.109375,
+                    "width": 275.625,
+                    "scrollWidth": 274,
+                    "clientWidth": 274,
+                    "label": "아군",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 37/153",
+                    "progress": "25",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 160.875
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 107.203125
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "switch-after",
+          "format": "singles",
+          "turn": 3,
+          "revision": 4,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽 출전",
+            "괴력몬 출전",
+            "리자몽 메가진화",
+            "리자몽의 화염방사 → 괴력몬",
+            "괴력몬의 스톤에지 → 리자몽",
+            "팬텀 출전",
+            "괴력몬의 탁쳐서떨구기 → 팬텀"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": -410.703125,
+              "bottom": -43.859375,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": -398.90625,
+                "bottom": -270.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 326.609375,
+                    "top": -398.90625,
+                    "bottom": -270.5,
+                    "width": 275.625,
+                    "scrollWidth": 274,
+                    "clientWidth": 274,
+                    "label": "상대",
+                    "name": "괴력몬",
+                    "hpText": "HP 24% 화상",
+                    "progress": "24",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 142.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 108.15625
+                      },
+                      {
+                        "left": 108.15625,
+                        "right": 112
+                      },
+                      {
+                        "left": 112,
+                        "right": 140
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": -258.5,
+                "bottom": -104.890625,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 309.015625,
+                    "top": -258.5,
+                    "bottom": -104.890625,
+                    "width": 275.625,
+                    "scrollWidth": 274,
+                    "clientWidth": 274,
+                    "label": "아군",
+                    "name": "팬텀",
+                    "hpText": "HP 88/135",
+                    "progress": "66",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 110.78125
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 107.203125
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "fainted-and-replacement-before",
+          "format": "singles",
+          "turn": 3,
+          "revision": 5,
+          "phase": "replacement",
+          "replacements": 1,
+          "log": [
+            "리자몽 메가진화",
+            "리자몽의 화염방사 → 괴력몬",
+            "괴력몬의 스톤에지 → 리자몽",
+            "팬텀 출전",
+            "괴력몬의 탁쳐서떨구기 → 팬텀",
+            "루카리오 출전",
+            "팬텀의 자폭 → 루카리오",
+            "팬텀 기절"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": -70.703125,
+              "bottom": 296.140625,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": -58.90625,
+                "bottom": 69.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 326.609375,
+                    "top": -58.90625,
+                    "bottom": 69.5,
+                    "width": 275.625,
+                    "scrollWidth": 274,
+                    "clientWidth": 274,
+                    "label": "상대",
+                    "name": "루카리오",
+                    "hpText": "HP 73%",
+                    "progress": "73",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 156.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 108.15625
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": 81.5,
+                "bottom": 235.109375,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 309.015625,
+                    "top": 81.5,
+                    "bottom": 235.109375,
+                    "width": 275.625,
+                    "scrollWidth": 274,
+                    "clientWidth": 274,
+                    "label": "아군",
+                    "name": "팬텀",
+                    "hpText": "HP 0/135 기절",
+                    "progress": "0",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 110.78125
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 99.65625
+                      },
+                      {
+                        "left": 99.65625,
+                        "right": 103.5
+                      },
+                      {
+                        "left": 103.5,
+                        "right": 131.5
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "replacement-after",
+          "format": "singles",
+          "turn": 4,
+          "revision": 6,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽의 화염방사 → 괴력몬",
+            "괴력몬의 스톤에지 → 리자몽",
+            "팬텀 출전",
+            "괴력몬의 탁쳐서떨구기 → 팬텀",
+            "루카리오 출전",
+            "팬텀의 자폭 → 루카리오",
+            "팬텀 기절",
+            "쏘콘 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": -70.703125,
+              "bottom": 296.140625,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": -58.90625,
+                "bottom": 69.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 326.609375,
+                    "top": -58.90625,
+                    "bottom": 69.5,
+                    "width": 275.625,
+                    "scrollWidth": 274,
+                    "clientWidth": 274,
+                    "label": "상대",
+                    "name": "루카리오",
+                    "hpText": "HP 73%",
+                    "progress": "73",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 156.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 108.15625
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": 81.5,
+                "bottom": 235.109375,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 309.015625,
+                    "top": 81.5,
+                    "bottom": 235.109375,
+                    "width": 275.625,
+                    "scrollWidth": 274,
+                    "clientWidth": 274,
+                    "label": "아군",
+                    "name": "쏘콘",
+                    "hpText": "HP 150/150",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 110.78125
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 114.75
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "format": "doubles",
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "test": "P2-01 더블 상태와 필드 배치 360",
+      "states": [
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "selection",
+          "format": "doubles",
+          "turn": 1,
+          "revision": 2,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽 출전",
+            "라이츄 출전",
+            "갸라도스 출전",
+            "괴력몬 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": 118.296875,
+              "bottom": 435.90625,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": 130.09375,
+                "bottom": 258.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 184.796875,
+                    "top": 130.09375,
+                    "bottom": 258.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 156.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 115.703125
+                      }
+                    ]
+                  },
+                  {
+                    "left": 192.796875,
+                    "right": 326.609375,
+                    "top": 130.09375,
+                    "bottom": 258.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 B",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 242.1875,
+                        "right": 284.1875
+                      },
+                      {
+                        "left": 201.796875,
+                        "right": 257.515625
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": 270.5,
+                "bottom": 424.109375,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 167.203125,
+                    "top": 270.5,
+                    "bottom": 424.109375,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 A",
+                    "name": "리자몽",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 124.78125
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 114.75
+                      }
+                    ]
+                  },
+                  {
+                    "left": 175.203125,
+                    "right": 309.015625,
+                    "top": 270.5,
+                    "bottom": 424.109375,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 B",
+                    "name": "라이츄",
+                    "hpText": "HP 135/135",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 224.59375,
+                        "right": 266.59375
+                      },
+                      {
+                        "left": 184.203125,
+                        "right": 256.5625
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "mega-stage",
+          "format": "doubles",
+          "turn": 1,
+          "revision": 2,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽 출전",
+            "라이츄 출전",
+            "갸라도스 출전",
+            "괴력몬 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": -18.703125,
+              "bottom": 298.90625,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": -6.90625,
+                "bottom": 121.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 184.796875,
+                    "top": -6.90625,
+                    "bottom": 121.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 156.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 115.703125
+                      }
+                    ]
+                  },
+                  {
+                    "left": 192.796875,
+                    "right": 326.609375,
+                    "top": -6.90625,
+                    "bottom": 121.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 B",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 242.1875,
+                        "right": 284.1875
+                      },
+                      {
+                        "left": 201.796875,
+                        "right": 257.515625
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": 133.5,
+                "bottom": 287.109375,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 167.203125,
+                    "top": 133.5,
+                    "bottom": 287.109375,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 A",
+                    "name": "리자몽",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 124.78125
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 114.75
+                      }
+                    ]
+                  },
+                  {
+                    "left": 175.203125,
+                    "right": 309.015625,
+                    "top": 133.5,
+                    "bottom": 287.109375,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 B",
+                    "name": "라이츄",
+                    "hpText": "HP 135/135",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 224.59375,
+                        "right": 266.59375
+                      },
+                      {
+                        "left": 184.203125,
+                        "right": 256.5625
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "mega-complete-and-fainted",
+          "format": "doubles",
+          "turn": 1,
+          "revision": 3,
+          "phase": "replacement",
+          "replacements": 1,
+          "log": [
+            "갸라도스 출전",
+            "괴력몬 출전",
+            "리자몽 메가진화",
+            "리자몽의 방어 → 리자몽",
+            "라이츄의 볼부비부비 → 갸라도스",
+            "괴력몬의 스톤에지 → 라이츄",
+            "갸라도스의 깨물어부수기 → 라이츄",
+            "라이츄 기절"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": -18.703125,
+              "bottom": 369.828125,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": -6.90625,
+                "bottom": 121.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 184.796875,
+                    "top": -6.90625,
+                    "bottom": 121.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 156.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 108.15625
+                      },
+                      {
+                        "left": 108.15625,
+                        "right": 112
+                      },
+                      {
+                        "left": 112,
+                        "right": 140
+                      }
+                    ]
+                  },
+                  {
+                    "left": 192.796875,
+                    "right": 326.609375,
+                    "top": -6.90625,
+                    "bottom": 121.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 B",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 242.1875,
+                        "right": 284.1875
+                      },
+                      {
+                        "left": 201.796875,
+                        "right": 257.515625
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": 133.5,
+                "bottom": 308.796875,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 167.203125,
+                    "top": 133.5,
+                    "bottom": 308.796875,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 A",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 152.78125
+                      },
+                      {
+                        "left": 82.78125,
+                        "right": 90.875
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 114.75
+                      }
+                    ]
+                  },
+                  {
+                    "left": 175.203125,
+                    "right": 309.015625,
+                    "top": 133.5,
+                    "bottom": 308.796875,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 B",
+                    "name": "라이츄",
+                    "hpText": "HP 0/135 기절",
+                    "progress": "0",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 224.59375,
+                        "right": 266.59375
+                      },
+                      {
+                        "left": 184.203125,
+                        "right": 241.46875
+                      },
+                      {
+                        "left": 241.46875,
+                        "right": 245.3125
+                      },
+                      {
+                        "left": 245.3125,
+                        "right": 273.3125
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "replacement-before",
+          "format": "doubles",
+          "turn": 1,
+          "revision": 3,
+          "phase": "replacement",
+          "replacements": 1,
+          "log": [
+            "갸라도스 출전",
+            "괴력몬 출전",
+            "리자몽 메가진화",
+            "리자몽의 방어 → 리자몽",
+            "라이츄의 볼부비부비 → 갸라도스",
+            "괴력몬의 스톤에지 → 라이츄",
+            "갸라도스의 깨물어부수기 → 라이츄",
+            "라이츄 기절"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": -0.703125,
+              "bottom": 387.828125,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": 11.09375,
+                "bottom": 139.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 184.796875,
+                    "top": 11.09375,
+                    "bottom": 139.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 156.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 108.15625
+                      },
+                      {
+                        "left": 108.15625,
+                        "right": 112
+                      },
+                      {
+                        "left": 112,
+                        "right": 140
+                      }
+                    ]
+                  },
+                  {
+                    "left": 192.796875,
+                    "right": 326.609375,
+                    "top": 11.09375,
+                    "bottom": 139.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 B",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 242.1875,
+                        "right": 284.1875
+                      },
+                      {
+                        "left": 201.796875,
+                        "right": 257.515625
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": 151.5,
+                "bottom": 326.796875,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 167.203125,
+                    "top": 151.5,
+                    "bottom": 326.796875,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 A",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 152.78125
+                      },
+                      {
+                        "left": 82.78125,
+                        "right": 90.875
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 114.75
+                      }
+                    ]
+                  },
+                  {
+                    "left": 175.203125,
+                    "right": 309.015625,
+                    "top": 151.5,
+                    "bottom": 326.796875,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 B",
+                    "name": "라이츄",
+                    "hpText": "HP 0/135 기절",
+                    "progress": "0",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 224.59375,
+                        "right": 266.59375
+                      },
+                      {
+                        "left": 184.203125,
+                        "right": 241.46875
+                      },
+                      {
+                        "left": 241.46875,
+                        "right": 245.3125
+                      },
+                      {
+                        "left": 245.3125,
+                        "right": 273.3125
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "replacement-after",
+          "format": "doubles",
+          "turn": 2,
+          "revision": 4,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "괴력몬 출전",
+            "리자몽 메가진화",
+            "리자몽의 방어 → 리자몽",
+            "라이츄의 볼부비부비 → 갸라도스",
+            "괴력몬의 스톤에지 → 라이츄",
+            "갸라도스의 깨물어부수기 → 라이츄",
+            "라이츄 기절",
+            "팬텀 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": -0.703125,
+              "bottom": 387.828125,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": 11.09375,
+                "bottom": 139.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 184.796875,
+                    "top": 11.09375,
+                    "bottom": 139.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 156.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 108.15625
+                      },
+                      {
+                        "left": 108.15625,
+                        "right": 112
+                      },
+                      {
+                        "left": 112,
+                        "right": 140
+                      }
+                    ]
+                  },
+                  {
+                    "left": 192.796875,
+                    "right": 326.609375,
+                    "top": 11.09375,
+                    "bottom": 139.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 B",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 242.1875,
+                        "right": 284.1875
+                      },
+                      {
+                        "left": 201.796875,
+                        "right": 257.515625
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": 151.5,
+                "bottom": 326.796875,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 167.203125,
+                    "top": 151.5,
+                    "bottom": 326.796875,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 A",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 152.78125
+                      },
+                      {
+                        "left": 82.78125,
+                        "right": 90.875
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 114.75
+                      }
+                    ]
+                  },
+                  {
+                    "left": 175.203125,
+                    "right": 309.015625,
+                    "top": 151.5,
+                    "bottom": 326.796875,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 B",
+                    "name": "팬텀",
+                    "hpText": "HP 135/135",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 224.59375,
+                        "right": 252.59375
+                      },
+                      {
+                        "left": 184.203125,
+                        "right": 256.5625
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "switch-before",
+          "format": "doubles",
+          "turn": 2,
+          "revision": 4,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "괴력몬 출전",
+            "리자몽 메가진화",
+            "리자몽의 방어 → 리자몽",
+            "라이츄의 볼부비부비 → 갸라도스",
+            "괴력몬의 스톤에지 → 라이츄",
+            "갸라도스의 깨물어부수기 → 라이츄",
+            "라이츄 기절",
+            "팬텀 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": -0.703125,
+              "bottom": 387.828125,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": 11.09375,
+                "bottom": 139.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 184.796875,
+                    "top": 11.09375,
+                    "bottom": 139.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 156.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 108.15625
+                      },
+                      {
+                        "left": 108.15625,
+                        "right": 112
+                      },
+                      {
+                        "left": 112,
+                        "right": 140
+                      }
+                    ]
+                  },
+                  {
+                    "left": 192.796875,
+                    "right": 326.609375,
+                    "top": 11.09375,
+                    "bottom": 139.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 B",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 242.1875,
+                        "right": 284.1875
+                      },
+                      {
+                        "left": 201.796875,
+                        "right": 257.515625
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": 151.5,
+                "bottom": 326.796875,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 167.203125,
+                    "top": 151.5,
+                    "bottom": 326.796875,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 A",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 152.78125
+                      },
+                      {
+                        "left": 82.78125,
+                        "right": 90.875
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 114.75
+                      }
+                    ]
+                  },
+                  {
+                    "left": 175.203125,
+                    "right": 309.015625,
+                    "top": 151.5,
+                    "bottom": 326.796875,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 B",
+                    "name": "팬텀",
+                    "hpText": "HP 135/135",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 224.59375,
+                        "right": 252.59375
+                      },
+                      {
+                        "left": 184.203125,
+                        "right": 256.5625
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "switch-after",
+          "format": "doubles",
+          "turn": 3,
+          "revision": 5,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "괴력몬의 스톤에지 → 라이츄",
+            "갸라도스의 깨물어부수기 → 라이츄",
+            "라이츄 기절",
+            "팬텀 출전",
+            "쏘콘 출전",
+            "팬텀의 방어 → 팬텀",
+            "괴력몬의 깨뜨리다 → 쏘콘",
+            "갸라도스의 깨물어부수기 → 쏘콘"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": -417.703125,
+              "bottom": -50.859375,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": -405.90625,
+                "bottom": -277.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 184.796875,
+                    "top": -405.90625,
+                    "bottom": -277.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 156.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 108.15625
+                      },
+                      {
+                        "left": 108.15625,
+                        "right": 112
+                      },
+                      {
+                        "left": 112,
+                        "right": 140
+                      }
+                    ]
+                  },
+                  {
+                    "left": 192.796875,
+                    "right": 326.609375,
+                    "top": -405.90625,
+                    "bottom": -277.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 B",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 242.1875,
+                        "right": 284.1875
+                      },
+                      {
+                        "left": 201.796875,
+                        "right": 257.515625
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": -265.5,
+                "bottom": -111.890625,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 167.203125,
+                    "top": -265.5,
+                    "bottom": -111.890625,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 A",
+                    "name": "쏘콘",
+                    "hpText": "HP 77/150",
+                    "progress": "52",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 110.78125
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 107.203125
+                      }
+                    ]
+                  },
+                  {
+                    "left": 175.203125,
+                    "right": 309.015625,
+                    "top": -265.5,
+                    "bottom": -111.890625,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 B",
+                    "name": "팬텀",
+                    "hpText": "HP 135/135",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 224.59375,
+                        "right": 252.59375
+                      },
+                      {
+                        "left": 184.203125,
+                        "right": 256.5625
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "double-faint",
+          "format": "doubles",
+          "turn": 3,
+          "revision": 6,
+          "phase": "replacement",
+          "replacements": 1,
+          "log": [
+            "괴력몬의 깨뜨리다 → 쏘콘",
+            "갸라도스의 깨물어부수기 → 쏘콘",
+            "루카리오 출전",
+            "갸라도스의 방어 → 갸라도스",
+            "팬텀의 자폭 → 루카리오",
+            "팬텀 기절",
+            "쏘콘의 대폭발 → 루카리오",
+            "쏘콘 기절"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": -159.703125,
+              "bottom": 207.140625,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": -147.90625,
+                "bottom": -19.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 184.796875,
+                    "top": -147.90625,
+                    "bottom": -19.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 156.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 108.15625
+                      },
+                      {
+                        "left": 108.15625,
+                        "right": 112
+                      },
+                      {
+                        "left": 112,
+                        "right": 140
+                      }
+                    ]
+                  },
+                  {
+                    "left": 192.796875,
+                    "right": 326.609375,
+                    "top": -147.90625,
+                    "bottom": -19.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 B",
+                    "name": "루카리오",
+                    "hpText": "HP 48%",
+                    "progress": "48",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 242.1875,
+                        "right": 298.1875
+                      },
+                      {
+                        "left": 201.796875,
+                        "right": 249.96875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": -7.5,
+                "bottom": 146.109375,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 167.203125,
+                    "top": -7.5,
+                    "bottom": 146.109375,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 A",
+                    "name": "쏘콘",
+                    "hpText": "HP 0/150 기절",
+                    "progress": "0",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 110.78125
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 99.65625
+                      },
+                      {
+                        "left": 99.65625,
+                        "right": 103.5
+                      },
+                      {
+                        "left": 103.5,
+                        "right": 131.5
+                      }
+                    ]
+                  },
+                  {
+                    "left": 175.203125,
+                    "right": 309.015625,
+                    "top": -7.5,
+                    "bottom": 146.109375,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 B",
+                    "name": "팬텀",
+                    "hpText": "HP 0/135 기절",
+                    "progress": "0",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 224.59375,
+                        "right": 252.59375
+                      },
+                      {
+                        "left": 184.203125,
+                        "right": 241.46875
+                      },
+                      {
+                        "left": 241.46875,
+                        "right": 245.3125
+                      },
+                      {
+                        "left": 245.3125,
+                        "right": 273.3125
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "pass-keeps-slot",
+          "format": "doubles",
+          "turn": 4,
+          "revision": 7,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "갸라도스의 깨물어부수기 → 쏘콘",
+            "루카리오 출전",
+            "갸라도스의 방어 → 갸라도스",
+            "팬텀의 자폭 → 루카리오",
+            "팬텀 기절",
+            "쏘콘의 대폭발 → 루카리오",
+            "쏘콘 기절",
+            "리자몽 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": -159.703125,
+              "bottom": 228.828125,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": -147.90625,
+                "bottom": -19.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 184.796875,
+                    "top": -147.90625,
+                    "bottom": -19.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 156.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 108.15625
+                      },
+                      {
+                        "left": 108.15625,
+                        "right": 112
+                      },
+                      {
+                        "left": 112,
+                        "right": 140
+                      }
+                    ]
+                  },
+                  {
+                    "left": 192.796875,
+                    "right": 326.609375,
+                    "top": -147.90625,
+                    "bottom": -19.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 B",
+                    "name": "루카리오",
+                    "hpText": "HP 48%",
+                    "progress": "48",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 242.1875,
+                        "right": 298.1875
+                      },
+                      {
+                        "left": 201.796875,
+                        "right": 249.96875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": -7.5,
+                "bottom": 167.796875,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 167.203125,
+                    "top": -7.5,
+                    "bottom": 167.796875,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 A",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 152.78125
+                      },
+                      {
+                        "left": 82.78125,
+                        "right": 90.875
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 114.75
+                      }
+                    ]
+                  },
+                  {
+                    "left": 175.203125,
+                    "right": 309.015625,
+                    "top": -7.5,
+                    "bottom": 167.796875,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 B",
+                    "name": "팬텀",
+                    "hpText": "HP 0/135 기절",
+                    "progress": "0",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 224.59375,
+                        "right": 252.59375
+                      },
+                      {
+                        "left": 184.203125,
+                        "right": 241.46875
+                      },
+                      {
+                        "left": 241.46875,
+                        "right": 245.3125
+                      },
+                      {
+                        "left": 245.3125,
+                        "right": 273.3125
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "opponent-B-target-after-pass",
+          "format": "doubles",
+          "turn": 5,
+          "revision": 8,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "팬텀의 자폭 → 루카리오",
+            "팬텀 기절",
+            "쏘콘의 대폭발 → 루카리오",
+            "쏘콘 기절",
+            "리자몽 출전",
+            "루카리오의 방어 → 루카리오",
+            "리자몽의 화염방사 → 루카리오",
+            "갸라도스의 폭포오르기 → 리자몽"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": -159.703125,
+              "bottom": 228.828125,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": -147.90625,
+                "bottom": -19.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 184.796875,
+                    "top": -147.90625,
+                    "bottom": -19.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 156.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 108.15625
+                      },
+                      {
+                        "left": 108.15625,
+                        "right": 112
+                      },
+                      {
+                        "left": 112,
+                        "right": 140
+                      }
+                    ]
+                  },
+                  {
+                    "left": 192.796875,
+                    "right": 326.609375,
+                    "top": -147.90625,
+                    "bottom": -19.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 B",
+                    "name": "루카리오",
+                    "hpText": "HP 48%",
+                    "progress": "48",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 242.1875,
+                        "right": 298.1875
+                      },
+                      {
+                        "left": 201.796875,
+                        "right": 249.96875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": -7.5,
+                "bottom": 167.796875,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 167.203125,
+                    "top": -7.5,
+                    "bottom": 167.796875,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 A",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 73/153",
+                    "progress": "48",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 152.78125
+                      },
+                      {
+                        "left": 82.78125,
+                        "right": 90.875
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 107.203125
+                      }
+                    ]
+                  },
+                  {
+                    "left": 175.203125,
+                    "right": 309.015625,
+                    "top": -7.5,
+                    "bottom": 167.796875,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 B",
+                    "name": "팬텀",
+                    "hpText": "HP 0/135 기절",
+                    "progress": "0",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 224.59375,
+                        "right": 252.59375
+                      },
+                      {
+                        "left": 184.203125,
+                        "right": 241.46875
+                      },
+                      {
+                        "left": 241.46875,
+                        "right": 245.3125
+                      },
+                      {
+                        "left": 245.3125,
+                        "right": 273.3125
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 360,
+            "height": 740
+          },
+          "stage": "null-slot-renderer-fixture",
+          "format": "doubles",
+          "turn": 5,
+          "revision": 9,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "팬텀의 자폭 → 루카리오",
+            "팬텀 기절",
+            "쏘콘의 대폭발 → 루카리오",
+            "쏘콘 기절",
+            "리자몽 출전",
+            "루카리오의 방어 → 루카리오",
+            "리자몽의 화염방사 → 루카리오",
+            "갸라도스의 폭포오르기 → 리자몽"
+          ],
+          "measure": {
+            "field": {
+              "left": 21.59375,
+              "right": 338.40625,
+              "top": -159.703125,
+              "bottom": 228.828125,
+              "width": 316.8125,
+              "scrollWidth": 315,
+              "clientWidth": 315
+            },
+            "left": 33.39375,
+            "right": 326.60625,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 50.984375,
+                "right": 326.609375,
+                "top": -147.90625,
+                "bottom": -19.5,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 50.984375,
+                    "right": 184.796875,
+                    "top": -147.90625,
+                    "bottom": -19.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 100.375,
+                        "right": 156.375
+                      },
+                      {
+                        "left": 59.984375,
+                        "right": 108.15625
+                      },
+                      {
+                        "left": 108.15625,
+                        "right": 112
+                      },
+                      {
+                        "left": 112,
+                        "right": 140
+                      }
+                    ]
+                  },
+                  {
+                    "left": 192.796875,
+                    "right": 326.609375,
+                    "top": -147.90625,
+                    "bottom": -19.5,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "상대 B",
+                    "name": "루카리오",
+                    "hpText": "HP 미확인",
+                    "progress": null,
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 242.1875,
+                        "right": 298.1875
+                      },
+                      {
+                        "left": 201.796875,
+                        "right": 265.421875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 33.390625,
+                "right": 309.015625,
+                "top": -7.5,
+                "bottom": 167.796875,
+                "width": 275.625,
+                "scrollWidth": 276,
+                "clientWidth": 276,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 33.390625,
+                    "right": 167.203125,
+                    "top": -7.5,
+                    "bottom": 167.796875,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 A",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 73/153",
+                    "progress": "48",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 82.78125,
+                        "right": 152.78125
+                      },
+                      {
+                        "left": 82.78125,
+                        "right": 90.875
+                      },
+                      {
+                        "left": 42.390625,
+                        "right": 107.203125
+                      }
+                    ]
+                  },
+                  {
+                    "left": 175.203125,
+                    "right": 309.015625,
+                    "top": -7.5,
+                    "bottom": 167.796875,
+                    "width": 133.8125,
+                    "scrollWidth": 132,
+                    "clientWidth": 132,
+                    "label": "아군 B",
+                    "name": null,
+                    "hpText": null,
+                    "progress": null,
+                    "empty": true,
+                    "stats": false,
+                    "content": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "format": "singles",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "test": "P2-01 싱글 상태와 필드 배치 1280",
+      "states": [
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "selection",
+          "format": "singles",
+          "turn": 1,
+          "revision": 2,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽 출전",
+            "괴력몬 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": 88.34375,
+              "bottom": 418.578125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 671,
+                "right": 959,
+                "top": 105.34375,
+                "bottom": 234.859375,
+                "width": 288,
+                "scrollWidth": 288,
+                "clientWidth": 288,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": 105.34375,
+                    "bottom": 234.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 778
+                      },
+                      {
+                        "left": 680,
+                        "right": 735.71875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 609,
+                "top": 246.859375,
+                "bottom": 401.578125,
+                "width": 288,
+                "scrollWidth": 288,
+                "clientWidth": 288,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": 246.859375,
+                    "bottom": 401.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군",
+                    "name": "리자몽",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 428
+                      },
+                      {
+                        "left": 330,
+                        "right": 402.359375
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "mega-stage",
+          "format": "singles",
+          "turn": 1,
+          "revision": 2,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽 출전",
+            "괴력몬 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": 88.34375,
+              "bottom": 418.578125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 671,
+                "right": 959,
+                "top": 105.34375,
+                "bottom": 234.859375,
+                "width": 288,
+                "scrollWidth": 288,
+                "clientWidth": 288,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": 105.34375,
+                    "bottom": 234.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 778
+                      },
+                      {
+                        "left": 680,
+                        "right": 735.71875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 609,
+                "top": 246.859375,
+                "bottom": 401.578125,
+                "width": 288,
+                "scrollWidth": 288,
+                "clientWidth": 288,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": 246.859375,
+                    "bottom": 401.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군",
+                    "name": "리자몽",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 428
+                      },
+                      {
+                        "left": 330,
+                        "right": 402.359375
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "mega-complete",
+          "format": "singles",
+          "turn": 2,
+          "revision": 3,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽 출전",
+            "괴력몬 출전",
+            "리자몽 메가진화",
+            "리자몽의 화염방사 → 괴력몬",
+            "괴력몬의 스톤에지 → 리자몽"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": 88.34375,
+              "bottom": 467.8125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 671,
+                "right": 959,
+                "top": 105.34375,
+                "bottom": 234.859375,
+                "width": 288,
+                "scrollWidth": 288,
+                "clientWidth": 288,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": 105.34375,
+                    "bottom": 234.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대",
+                    "name": "괴력몬",
+                    "hpText": "HP 30% 화상",
+                    "progress": "30",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 778
+                      },
+                      {
+                        "left": 680,
+                        "right": 728.171875
+                      },
+                      {
+                        "left": 728.171875,
+                        "right": 732.015625
+                      },
+                      {
+                        "left": 732.015625,
+                        "right": 760.015625
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 609,
+                "top": 246.859375,
+                "bottom": 401.578125,
+                "width": 288,
+                "scrollWidth": 288,
+                "clientWidth": 288,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": 246.859375,
+                    "bottom": 401.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 37/153",
+                    "progress": "25",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 464.09375
+                      },
+                      {
+                        "left": 330,
+                        "right": 394.8125
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "switch-before",
+          "format": "singles",
+          "turn": 2,
+          "revision": 3,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽 출전",
+            "괴력몬 출전",
+            "리자몽 메가진화",
+            "리자몽의 화염방사 → 괴력몬",
+            "괴력몬의 스톤에지 → 리자몽"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": 88.34375,
+              "bottom": 467.8125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 671,
+                "right": 959,
+                "top": 105.34375,
+                "bottom": 234.859375,
+                "width": 288,
+                "scrollWidth": 288,
+                "clientWidth": 288,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": 105.34375,
+                    "bottom": 234.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대",
+                    "name": "괴력몬",
+                    "hpText": "HP 30% 화상",
+                    "progress": "30",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 778
+                      },
+                      {
+                        "left": 680,
+                        "right": 728.171875
+                      },
+                      {
+                        "left": 728.171875,
+                        "right": 732.015625
+                      },
+                      {
+                        "left": 732.015625,
+                        "right": 760.015625
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 609,
+                "top": 246.859375,
+                "bottom": 401.578125,
+                "width": 288,
+                "scrollWidth": 288,
+                "clientWidth": 288,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": 246.859375,
+                    "bottom": 401.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 37/153",
+                    "progress": "25",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 464.09375
+                      },
+                      {
+                        "left": 330,
+                        "right": 394.8125
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "switch-after",
+          "format": "singles",
+          "turn": 3,
+          "revision": 4,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽 출전",
+            "괴력몬 출전",
+            "리자몽 메가진화",
+            "리자몽의 화염방사 → 괴력몬",
+            "괴력몬의 스톤에지 → 리자몽",
+            "팬텀 출전",
+            "괴력몬의 탁쳐서떨구기 → 팬텀"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": 74.34375,
+              "bottom": 453.8125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 671,
+                "right": 959,
+                "top": 91.34375,
+                "bottom": 220.859375,
+                "width": 288,
+                "scrollWidth": 288,
+                "clientWidth": 288,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": 91.34375,
+                    "bottom": 220.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대",
+                    "name": "괴력몬",
+                    "hpText": "HP 24% 화상",
+                    "progress": "24",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 778
+                      },
+                      {
+                        "left": 680,
+                        "right": 728.171875
+                      },
+                      {
+                        "left": 728.171875,
+                        "right": 732.015625
+                      },
+                      {
+                        "left": 732.015625,
+                        "right": 760.015625
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 609,
+                "top": 232.859375,
+                "bottom": 387.578125,
+                "width": 288,
+                "scrollWidth": 288,
+                "clientWidth": 288,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": 232.859375,
+                    "bottom": 387.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군",
+                    "name": "팬텀",
+                    "hpText": "HP 88/135",
+                    "progress": "66",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 414
+                      },
+                      {
+                        "left": 330,
+                        "right": 394.8125
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "fainted-and-replacement-before",
+          "format": "singles",
+          "turn": 3,
+          "revision": 5,
+          "phase": "replacement",
+          "replacements": 1,
+          "log": [
+            "리자몽 메가진화",
+            "리자몽의 화염방사 → 괴력몬",
+            "괴력몬의 스톤에지 → 리자몽",
+            "팬텀 출전",
+            "괴력몬의 탁쳐서떨구기 → 팬텀",
+            "루카리오 출전",
+            "팬텀의 자폭 → 루카리오",
+            "팬텀 기절"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": 74.34375,
+              "bottom": 453.8125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 671,
+                "right": 959,
+                "top": 91.34375,
+                "bottom": 220.859375,
+                "width": 288,
+                "scrollWidth": 288,
+                "clientWidth": 288,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": 91.34375,
+                    "bottom": 220.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대",
+                    "name": "루카리오",
+                    "hpText": "HP 73%",
+                    "progress": "73",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 792
+                      },
+                      {
+                        "left": 680,
+                        "right": 728.171875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 609,
+                "top": 232.859375,
+                "bottom": 387.578125,
+                "width": 288,
+                "scrollWidth": 288,
+                "clientWidth": 288,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": 232.859375,
+                    "bottom": 387.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군",
+                    "name": "팬텀",
+                    "hpText": "HP 0/135 기절",
+                    "progress": "0",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 414
+                      },
+                      {
+                        "left": 330,
+                        "right": 387.265625
+                      },
+                      {
+                        "left": 387.265625,
+                        "right": 391.109375
+                      },
+                      {
+                        "left": 391.109375,
+                        "right": 419.109375
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "replacement-after",
+          "format": "singles",
+          "turn": 4,
+          "revision": 6,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽의 화염방사 → 괴력몬",
+            "괴력몬의 스톤에지 → 리자몽",
+            "팬텀 출전",
+            "괴력몬의 탁쳐서떨구기 → 팬텀",
+            "루카리오 출전",
+            "팬텀의 자폭 → 루카리오",
+            "팬텀 기절",
+            "쏘콘 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": 74.34375,
+              "bottom": 453.8125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 671,
+                "right": 959,
+                "top": 91.34375,
+                "bottom": 220.859375,
+                "width": 288,
+                "scrollWidth": 288,
+                "clientWidth": 288,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": 91.34375,
+                    "bottom": 220.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대",
+                    "name": "루카리오",
+                    "hpText": "HP 73%",
+                    "progress": "73",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 792
+                      },
+                      {
+                        "left": 680,
+                        "right": 728.171875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 609,
+                "top": 232.859375,
+                "bottom": 387.578125,
+                "width": 288,
+                "scrollWidth": 288,
+                "clientWidth": 288,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": 232.859375,
+                    "bottom": 387.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군",
+                    "name": "쏘콘",
+                    "hpText": "HP 150/150",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 414
+                      },
+                      {
+                        "left": 330,
+                        "right": 402.359375
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "format": "doubles",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "test": "P2-01 더블 상태와 필드 배치 1280",
+      "states": [
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "selection",
+          "format": "doubles",
+          "turn": 1,
+          "revision": 2,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽 출전",
+            "라이츄 출전",
+            "갸라도스 출전",
+            "괴력몬 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": 88.34375,
+              "bottom": 418.578125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 375,
+                "right": 959,
+                "top": 105.34375,
+                "bottom": 234.859375,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 375,
+                    "right": 663,
+                    "top": 105.34375,
+                    "bottom": 234.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 440,
+                        "right": 496
+                      },
+                      {
+                        "left": 384,
+                        "right": 439.71875
+                      }
+                    ]
+                  },
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": 105.34375,
+                    "bottom": 234.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 B",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 778
+                      },
+                      {
+                        "left": 680,
+                        "right": 735.71875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 905,
+                "top": 246.859375,
+                "bottom": 401.578125,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": 246.859375,
+                    "bottom": 401.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 A",
+                    "name": "리자몽",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 428
+                      },
+                      {
+                        "left": 330,
+                        "right": 402.359375
+                      }
+                    ]
+                  },
+                  {
+                    "left": 617,
+                    "right": 905,
+                    "top": 246.859375,
+                    "bottom": 401.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 B",
+                    "name": "라이츄",
+                    "hpText": "HP 135/135",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 682,
+                        "right": 724
+                      },
+                      {
+                        "left": 626,
+                        "right": 698.359375
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "mega-stage",
+          "format": "doubles",
+          "turn": 1,
+          "revision": 2,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "리자몽 출전",
+            "라이츄 출전",
+            "갸라도스 출전",
+            "괴력몬 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": 31.34375,
+              "bottom": 361.578125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 375,
+                "right": 959,
+                "top": 48.34375,
+                "bottom": 177.859375,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 375,
+                    "right": 663,
+                    "top": 48.34375,
+                    "bottom": 177.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 440,
+                        "right": 496
+                      },
+                      {
+                        "left": 384,
+                        "right": 439.71875
+                      }
+                    ]
+                  },
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": 48.34375,
+                    "bottom": 177.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 B",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 778
+                      },
+                      {
+                        "left": 680,
+                        "right": 735.71875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 905,
+                "top": 189.859375,
+                "bottom": 344.578125,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": 189.859375,
+                    "bottom": 344.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 A",
+                    "name": "리자몽",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 428
+                      },
+                      {
+                        "left": 330,
+                        "right": 402.359375
+                      }
+                    ]
+                  },
+                  {
+                    "left": 617,
+                    "right": 905,
+                    "top": 189.859375,
+                    "bottom": 344.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 B",
+                    "name": "라이츄",
+                    "hpText": "HP 135/135",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 682,
+                        "right": 724
+                      },
+                      {
+                        "left": 626,
+                        "right": 698.359375
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "mega-complete-and-fainted",
+          "format": "doubles",
+          "turn": 1,
+          "revision": 3,
+          "phase": "replacement",
+          "replacements": 1,
+          "log": [
+            "갸라도스 출전",
+            "괴력몬 출전",
+            "리자몽 메가진화",
+            "리자몽의 방어 → 리자몽",
+            "라이츄의 볼부비부비 → 갸라도스",
+            "괴력몬의 스톤에지 → 라이츄",
+            "갸라도스의 깨물어부수기 → 라이츄",
+            "라이츄 기절"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": 31.34375,
+              "bottom": 410.8125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 375,
+                "right": 959,
+                "top": 48.34375,
+                "bottom": 177.859375,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 375,
+                    "right": 663,
+                    "top": 48.34375,
+                    "bottom": 177.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 440,
+                        "right": 496
+                      },
+                      {
+                        "left": 384,
+                        "right": 432.171875
+                      },
+                      {
+                        "left": 432.171875,
+                        "right": 436.015625
+                      },
+                      {
+                        "left": 436.015625,
+                        "right": 464.015625
+                      }
+                    ]
+                  },
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": 48.34375,
+                    "bottom": 177.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 B",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 778
+                      },
+                      {
+                        "left": 680,
+                        "right": 735.71875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 905,
+                "top": 189.859375,
+                "bottom": 344.578125,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": 189.859375,
+                    "bottom": 344.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 A",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 464.09375
+                      },
+                      {
+                        "left": 330,
+                        "right": 402.359375
+                      }
+                    ]
+                  },
+                  {
+                    "left": 617,
+                    "right": 905,
+                    "top": 189.859375,
+                    "bottom": 344.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 B",
+                    "name": "라이츄",
+                    "hpText": "HP 0/135 기절",
+                    "progress": "0",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 682,
+                        "right": 724
+                      },
+                      {
+                        "left": 626,
+                        "right": 683.265625
+                      },
+                      {
+                        "left": 683.265625,
+                        "right": 687.109375
+                      },
+                      {
+                        "left": 687.109375,
+                        "right": 715.109375
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "replacement-before",
+          "format": "doubles",
+          "turn": 1,
+          "revision": 3,
+          "phase": "replacement",
+          "replacements": 1,
+          "log": [
+            "갸라도스 출전",
+            "괴력몬 출전",
+            "리자몽 메가진화",
+            "리자몽의 방어 → 리자몽",
+            "라이츄의 볼부비부비 → 갸라도스",
+            "괴력몬의 스톤에지 → 라이츄",
+            "갸라도스의 깨물어부수기 → 라이츄",
+            "라이츄 기절"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": 31.34375,
+              "bottom": 410.8125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 375,
+                "right": 959,
+                "top": 48.34375,
+                "bottom": 177.859375,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 375,
+                    "right": 663,
+                    "top": 48.34375,
+                    "bottom": 177.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 440,
+                        "right": 496
+                      },
+                      {
+                        "left": 384,
+                        "right": 432.171875
+                      },
+                      {
+                        "left": 432.171875,
+                        "right": 436.015625
+                      },
+                      {
+                        "left": 436.015625,
+                        "right": 464.015625
+                      }
+                    ]
+                  },
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": 48.34375,
+                    "bottom": 177.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 B",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 778
+                      },
+                      {
+                        "left": 680,
+                        "right": 735.71875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 905,
+                "top": 189.859375,
+                "bottom": 344.578125,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": 189.859375,
+                    "bottom": 344.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 A",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 464.09375
+                      },
+                      {
+                        "left": 330,
+                        "right": 402.359375
+                      }
+                    ]
+                  },
+                  {
+                    "left": 617,
+                    "right": 905,
+                    "top": 189.859375,
+                    "bottom": 344.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 B",
+                    "name": "라이츄",
+                    "hpText": "HP 0/135 기절",
+                    "progress": "0",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 682,
+                        "right": 724
+                      },
+                      {
+                        "left": 626,
+                        "right": 683.265625
+                      },
+                      {
+                        "left": 683.265625,
+                        "right": 687.109375
+                      },
+                      {
+                        "left": 687.109375,
+                        "right": 715.109375
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "replacement-after",
+          "format": "doubles",
+          "turn": 2,
+          "revision": 4,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "괴력몬 출전",
+            "리자몽 메가진화",
+            "리자몽의 방어 → 리자몽",
+            "라이츄의 볼부비부비 → 갸라도스",
+            "괴력몬의 스톤에지 → 라이츄",
+            "갸라도스의 깨물어부수기 → 라이츄",
+            "라이츄 기절",
+            "팬텀 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": 31.34375,
+              "bottom": 410.8125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 375,
+                "right": 959,
+                "top": 48.34375,
+                "bottom": 177.859375,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 375,
+                    "right": 663,
+                    "top": 48.34375,
+                    "bottom": 177.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 440,
+                        "right": 496
+                      },
+                      {
+                        "left": 384,
+                        "right": 432.171875
+                      },
+                      {
+                        "left": 432.171875,
+                        "right": 436.015625
+                      },
+                      {
+                        "left": 436.015625,
+                        "right": 464.015625
+                      }
+                    ]
+                  },
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": 48.34375,
+                    "bottom": 177.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 B",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 778
+                      },
+                      {
+                        "left": 680,
+                        "right": 735.71875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 905,
+                "top": 189.859375,
+                "bottom": 344.578125,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": 189.859375,
+                    "bottom": 344.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 A",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 464.09375
+                      },
+                      {
+                        "left": 330,
+                        "right": 402.359375
+                      }
+                    ]
+                  },
+                  {
+                    "left": 617,
+                    "right": 905,
+                    "top": 189.859375,
+                    "bottom": 344.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 B",
+                    "name": "팬텀",
+                    "hpText": "HP 135/135",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 682,
+                        "right": 710
+                      },
+                      {
+                        "left": 626,
+                        "right": 698.359375
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "switch-before",
+          "format": "doubles",
+          "turn": 2,
+          "revision": 4,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "괴력몬 출전",
+            "리자몽 메가진화",
+            "리자몽의 방어 → 리자몽",
+            "라이츄의 볼부비부비 → 갸라도스",
+            "괴력몬의 스톤에지 → 라이츄",
+            "갸라도스의 깨물어부수기 → 라이츄",
+            "라이츄 기절",
+            "팬텀 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": 31.34375,
+              "bottom": 410.8125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 375,
+                "right": 959,
+                "top": 48.34375,
+                "bottom": 177.859375,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 375,
+                    "right": 663,
+                    "top": 48.34375,
+                    "bottom": 177.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 440,
+                        "right": 496
+                      },
+                      {
+                        "left": 384,
+                        "right": 432.171875
+                      },
+                      {
+                        "left": 432.171875,
+                        "right": 436.015625
+                      },
+                      {
+                        "left": 436.015625,
+                        "right": 464.015625
+                      }
+                    ]
+                  },
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": 48.34375,
+                    "bottom": 177.859375,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 B",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 778
+                      },
+                      {
+                        "left": 680,
+                        "right": 735.71875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 905,
+                "top": 189.859375,
+                "bottom": 344.578125,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": 189.859375,
+                    "bottom": 344.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 A",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 464.09375
+                      },
+                      {
+                        "left": 330,
+                        "right": 402.359375
+                      }
+                    ]
+                  },
+                  {
+                    "left": 617,
+                    "right": 905,
+                    "top": 189.859375,
+                    "bottom": 344.578125,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 B",
+                    "name": "팬텀",
+                    "hpText": "HP 135/135",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 682,
+                        "right": 710
+                      },
+                      {
+                        "left": 626,
+                        "right": 698.359375
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "switch-after",
+          "format": "doubles",
+          "turn": 3,
+          "revision": 5,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "괴력몬의 스톤에지 → 라이츄",
+            "갸라도스의 깨물어부수기 → 라이츄",
+            "라이츄 기절",
+            "팬텀 출전",
+            "쏘콘 출전",
+            "팬텀의 방어 → 팬텀",
+            "괴력몬의 깨뜨리다 → 쏘콘",
+            "갸라도스의 깨물어부수기 → 쏘콘"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": -430.65625,
+              "bottom": -51.1875,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 375,
+                "right": 959,
+                "top": -413.65625,
+                "bottom": -284.140625,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 375,
+                    "right": 663,
+                    "top": -413.65625,
+                    "bottom": -284.140625,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 440,
+                        "right": 496
+                      },
+                      {
+                        "left": 384,
+                        "right": 432.171875
+                      },
+                      {
+                        "left": 432.171875,
+                        "right": 436.015625
+                      },
+                      {
+                        "left": 436.015625,
+                        "right": 464.015625
+                      }
+                    ]
+                  },
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": -413.65625,
+                    "bottom": -284.140625,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 B",
+                    "name": "괴력몬",
+                    "hpText": "HP 100%",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 778
+                      },
+                      {
+                        "left": 680,
+                        "right": 735.71875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 905,
+                "top": -272.140625,
+                "bottom": -117.421875,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": -272.140625,
+                    "bottom": -117.421875,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 A",
+                    "name": "쏘콘",
+                    "hpText": "HP 77/150",
+                    "progress": "52",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 414
+                      },
+                      {
+                        "left": 330,
+                        "right": 394.8125
+                      }
+                    ]
+                  },
+                  {
+                    "left": 617,
+                    "right": 905,
+                    "top": -272.140625,
+                    "bottom": -117.421875,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 B",
+                    "name": "팬텀",
+                    "hpText": "HP 135/135",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 682,
+                        "right": 710
+                      },
+                      {
+                        "left": 626,
+                        "right": 698.359375
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "double-faint",
+          "format": "doubles",
+          "turn": 3,
+          "revision": 6,
+          "phase": "replacement",
+          "replacements": 1,
+          "log": [
+            "괴력몬의 깨뜨리다 → 쏘콘",
+            "갸라도스의 깨물어부수기 → 쏘콘",
+            "루카리오 출전",
+            "갸라도스의 방어 → 갸라도스",
+            "팬텀의 자폭 → 루카리오",
+            "팬텀 기절",
+            "쏘콘의 대폭발 → 루카리오",
+            "쏘콘 기절"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": -351.65625,
+              "bottom": 27.8125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 375,
+                "right": 959,
+                "top": -334.65625,
+                "bottom": -205.140625,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 375,
+                    "right": 663,
+                    "top": -334.65625,
+                    "bottom": -205.140625,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 440,
+                        "right": 496
+                      },
+                      {
+                        "left": 384,
+                        "right": 432.171875
+                      },
+                      {
+                        "left": 432.171875,
+                        "right": 436.015625
+                      },
+                      {
+                        "left": 436.015625,
+                        "right": 464.015625
+                      }
+                    ]
+                  },
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": -334.65625,
+                    "bottom": -205.140625,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 B",
+                    "name": "루카리오",
+                    "hpText": "HP 48%",
+                    "progress": "48",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 792
+                      },
+                      {
+                        "left": 680,
+                        "right": 728.171875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 905,
+                "top": -193.140625,
+                "bottom": -38.421875,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": -193.140625,
+                    "bottom": -38.421875,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 A",
+                    "name": "쏘콘",
+                    "hpText": "HP 0/150 기절",
+                    "progress": "0",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 414
+                      },
+                      {
+                        "left": 330,
+                        "right": 387.265625
+                      },
+                      {
+                        "left": 387.265625,
+                        "right": 391.109375
+                      },
+                      {
+                        "left": 391.109375,
+                        "right": 419.109375
+                      }
+                    ]
+                  },
+                  {
+                    "left": 617,
+                    "right": 905,
+                    "top": -193.140625,
+                    "bottom": -38.421875,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 B",
+                    "name": "팬텀",
+                    "hpText": "HP 0/135 기절",
+                    "progress": "0",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 682,
+                        "right": 710
+                      },
+                      {
+                        "left": 626,
+                        "right": 683.265625
+                      },
+                      {
+                        "left": 683.265625,
+                        "right": 687.109375
+                      },
+                      {
+                        "left": 687.109375,
+                        "right": 715.109375
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "pass-keeps-slot",
+          "format": "doubles",
+          "turn": 4,
+          "revision": 7,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "갸라도스의 깨물어부수기 → 쏘콘",
+            "루카리오 출전",
+            "갸라도스의 방어 → 갸라도스",
+            "팬텀의 자폭 → 루카리오",
+            "팬텀 기절",
+            "쏘콘의 대폭발 → 루카리오",
+            "쏘콘 기절",
+            "리자몽 출전"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": -329.65625,
+              "bottom": 49.8125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 375,
+                "right": 959,
+                "top": -312.65625,
+                "bottom": -183.140625,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 375,
+                    "right": 663,
+                    "top": -312.65625,
+                    "bottom": -183.140625,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 440,
+                        "right": 496
+                      },
+                      {
+                        "left": 384,
+                        "right": 432.171875
+                      },
+                      {
+                        "left": 432.171875,
+                        "right": 436.015625
+                      },
+                      {
+                        "left": 436.015625,
+                        "right": 464.015625
+                      }
+                    ]
+                  },
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": -312.65625,
+                    "bottom": -183.140625,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 B",
+                    "name": "루카리오",
+                    "hpText": "HP 48%",
+                    "progress": "48",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 792
+                      },
+                      {
+                        "left": 680,
+                        "right": 728.171875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 905,
+                "top": -171.140625,
+                "bottom": -16.421875,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": -171.140625,
+                    "bottom": -16.421875,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 A",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 153/153",
+                    "progress": "100",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 464.09375
+                      },
+                      {
+                        "left": 330,
+                        "right": 402.359375
+                      }
+                    ]
+                  },
+                  {
+                    "left": 617,
+                    "right": 905,
+                    "top": -171.140625,
+                    "bottom": -16.421875,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 B",
+                    "name": "팬텀",
+                    "hpText": "HP 0/135 기절",
+                    "progress": "0",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 682,
+                        "right": 710
+                      },
+                      {
+                        "left": 626,
+                        "right": 683.265625
+                      },
+                      {
+                        "left": 683.265625,
+                        "right": 687.109375
+                      },
+                      {
+                        "left": 687.109375,
+                        "right": 715.109375
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "opponent-B-target-after-pass",
+          "format": "doubles",
+          "turn": 5,
+          "revision": 8,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "팬텀의 자폭 → 루카리오",
+            "팬텀 기절",
+            "쏘콘의 대폭발 → 루카리오",
+            "쏘콘 기절",
+            "리자몽 출전",
+            "루카리오의 방어 → 루카리오",
+            "리자몽의 화염방사 → 루카리오",
+            "갸라도스의 폭포오르기 → 리자몽"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": -329.65625,
+              "bottom": 49.8125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 375,
+                "right": 959,
+                "top": -312.65625,
+                "bottom": -183.140625,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 375,
+                    "right": 663,
+                    "top": -312.65625,
+                    "bottom": -183.140625,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 440,
+                        "right": 496
+                      },
+                      {
+                        "left": 384,
+                        "right": 432.171875
+                      },
+                      {
+                        "left": 432.171875,
+                        "right": 436.015625
+                      },
+                      {
+                        "left": 436.015625,
+                        "right": 464.015625
+                      }
+                    ]
+                  },
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": -312.65625,
+                    "bottom": -183.140625,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 B",
+                    "name": "루카리오",
+                    "hpText": "HP 48%",
+                    "progress": "48",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 792
+                      },
+                      {
+                        "left": 680,
+                        "right": 728.171875
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 905,
+                "top": -171.140625,
+                "bottom": -16.421875,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": -171.140625,
+                    "bottom": -16.421875,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 A",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 73/153",
+                    "progress": "48",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 464.09375
+                      },
+                      {
+                        "left": 330,
+                        "right": 394.8125
+                      }
+                    ]
+                  },
+                  {
+                    "left": 617,
+                    "right": 905,
+                    "top": -171.140625,
+                    "bottom": -16.421875,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 B",
+                    "name": "팬텀",
+                    "hpText": "HP 0/135 기절",
+                    "progress": "0",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 682,
+                        "right": 710
+                      },
+                      {
+                        "left": 626,
+                        "right": 683.265625
+                      },
+                      {
+                        "left": 683.265625,
+                        "right": 687.109375
+                      },
+                      {
+                        "left": 687.109375,
+                        "right": 715.109375
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "stage": "null-slot-renderer-fixture",
+          "format": "doubles",
+          "turn": 5,
+          "revision": 9,
+          "phase": "actions",
+          "replacements": 0,
+          "log": [
+            "팬텀의 자폭 → 루카리오",
+            "팬텀 기절",
+            "쏘콘의 대폭발 → 루카리오",
+            "쏘콘 기절",
+            "리자몽 출전",
+            "루카리오의 방어 → 루카리오",
+            "리자몽의 화염방사 → 루카리오",
+            "갸라도스의 폭포오르기 → 리자몽"
+          ],
+          "measure": {
+            "field": {
+              "left": 304,
+              "right": 976,
+              "top": -329.65625,
+              "bottom": 49.8125,
+              "width": 672,
+              "scrollWidth": 670,
+              "clientWidth": 670
+            },
+            "left": 321,
+            "right": 959,
+            "rootSize": 16,
+            "rows": [
+              {
+                "left": 375,
+                "right": 959,
+                "top": -312.65625,
+                "bottom": -183.140625,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "opponent",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 375,
+                    "right": 663,
+                    "top": -312.65625,
+                    "bottom": -183.140625,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 A",
+                    "name": "갸라도스",
+                    "hpText": "HP 72% 마비",
+                    "progress": "72",
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 440,
+                        "right": 496
+                      },
+                      {
+                        "left": 384,
+                        "right": 432.171875
+                      },
+                      {
+                        "left": 432.171875,
+                        "right": 436.015625
+                      },
+                      {
+                        "left": 436.015625,
+                        "right": 464.015625
+                      }
+                    ]
+                  },
+                  {
+                    "left": 671,
+                    "right": 959,
+                    "top": -312.65625,
+                    "bottom": -183.140625,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "상대 B",
+                    "name": "루카리오",
+                    "hpText": "HP 미확인",
+                    "progress": null,
+                    "empty": false,
+                    "stats": false,
+                    "content": [
+                      {
+                        "left": 736,
+                        "right": 792
+                      },
+                      {
+                        "left": 680,
+                        "right": 743.625
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "left": 321,
+                "right": 905,
+                "top": -171.140625,
+                "bottom": -16.421875,
+                "width": 584,
+                "scrollWidth": 584,
+                "clientWidth": 584,
+                "side": "player",
+                "gap": 8,
+                "cards": [
+                  {
+                    "left": 321,
+                    "right": 609,
+                    "top": -171.140625,
+                    "bottom": -16.421875,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 A",
+                    "name": "메가리자몽Y",
+                    "hpText": "HP 73/153",
+                    "progress": "48",
+                    "empty": false,
+                    "stats": true,
+                    "content": [
+                      {
+                        "left": 386,
+                        "right": 464.09375
+                      },
+                      {
+                        "left": 330,
+                        "right": 394.8125
+                      }
+                    ]
+                  },
+                  {
+                    "left": 617,
+                    "right": 905,
+                    "top": -171.140625,
+                    "bottom": -16.421875,
+                    "width": 288,
+                    "scrollWidth": 286,
+                    "clientWidth": 286,
+                    "label": "아군 B",
+                    "name": null,
+                    "hpText": null,
+                    "progress": null,
+                    "empty": true,
+                    "stats": false,
+                    "content": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

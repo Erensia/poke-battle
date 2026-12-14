@@ -1,0 +1,661 @@
+{
+  "candidate": "8b54dd98ebd16a9396513ea7d4ae5fc3c90de8a8",
+  "node": "v24.18.0",
+  "channel": "chrome",
+  "chrome": "158.0.8127.109",
+  "workers": 1,
+  "stats": {
+    "startTime": "2026-12-14T07:38:27.867Z",
+    "duration": 222470.237,
+    "expected": 92,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "name": "확정된 싱글 행동에 따라 AI가 공격 또는 교체를 선택하고 실제 난수를 조회하지 않는다",
+      "file": "ai-policy.spec.ts",
+      "line": 26,
+      "status": "passed",
+      "durationMs": 188
+    },
+    {
+      "name": "더블 AI가 한 조합만 확정하고 동시 기절을 서로 다른 대기 포켓몬으로 교체한다",
+      "file": "ai-policy.spec.ts",
+      "line": 48,
+      "status": "passed",
+      "durationMs": 745
+    },
+    {
+      "name": "고정 편성의 데미지와 더블 전체 공격 보정을 그대로 계산한다",
+      "file": "ai-policy.spec.ts",
+      "line": 76,
+      "status": "passed",
+      "durationMs": 45
+    },
+    {
+      "name": "360px 싱글배틀을 키보드로 완주한다",
+      "file": "battle-keyboard.spec.ts",
+      "line": 83,
+      "status": "passed",
+      "durationMs": 2472
+    },
+    {
+      "name": "360px 더블배틀을 키보드로 완주한다",
+      "file": "battle-keyboard.spec.ts",
+      "line": 83,
+      "status": "passed",
+      "durationMs": 5582
+    },
+    {
+      "name": "1280px 싱글배틀을 키보드로 완주한다",
+      "file": "battle-keyboard.spec.ts",
+      "line": 83,
+      "status": "passed",
+      "durationMs": 2249
+    },
+    {
+      "name": "1280px 더블배틀을 키보드로 완주한다",
+      "file": "battle-keyboard.spec.ts",
+      "line": 83,
+      "status": "passed",
+      "durationMs": 5506
+    },
+    {
+      "name": "더블에서 키보드로 단일·다수·아군 대상 기술을 구분해 선택한다",
+      "file": "battle-keyboard.spec.ts",
+      "line": 134,
+      "status": "passed",
+      "durationMs": 2462
+    },
+    {
+      "name": "싱글에서 주는 피해와 받는 피해를 보고 기술 선택을 유지한다",
+      "file": "damage-preview.spec.ts",
+      "line": 34,
+      "status": "passed",
+      "durationMs": 1623
+    },
+    {
+      "name": "더블에서 실제로 고른 상대의 가정과 피해로 갱신한다",
+      "file": "damage-preview.spec.ts",
+      "line": 61,
+      "status": "passed",
+      "durationMs": 1550
+    },
+    {
+      "name": "W-04-04 and W-04-05 discard stale target, A→B→A, turn, envelope and battle responses",
+      "file": "damage-preview.spec.ts",
+      "line": 141,
+      "status": "passed",
+      "durationMs": 2524
+    },
+    {
+      "name": "W-06-02 closing, reopening and latest errors preserve target, switch and real mega drafts",
+      "file": "damage-preview.spec.ts",
+      "line": 199,
+      "status": "passed",
+      "durationMs": 1895
+    },
+    {
+      "name": "W-02-05 the form update invalidates the previous panel response and assumptions",
+      "file": "damage-preview.spec.ts",
+      "line": 255,
+      "status": "passed",
+      "durationMs": 1575
+    },
+    {
+      "name": "P2-01 상대 슬롯 A1 → B1 → A2의 지연 응답을 폐기한다",
+      "file": "damage-preview.spec.ts",
+      "line": 302,
+      "status": "passed",
+      "durationMs": 1636
+    },
+    {
+      "name": "공개용 화면 경로를 리라이트하고 프로덕션 빌드에서 하위 화면과 정적 파일을 불러온다",
+      "file": "deployment.spec.ts",
+      "line": 11,
+      "status": "passed",
+      "durationMs": 2275
+    },
+    {
+      "name": "세션 없이 진행·결과 주소로 접속하면 준비 화면과 쿼리 조건이 복원된다",
+      "file": "deployment.spec.ts",
+      "line": 33,
+      "status": "passed",
+      "durationMs": 294
+    },
+    {
+      "name": "진행 중 새로고침하면 같은 랭크 경기를 재개하고 결과를 저장한 뒤 준비 주소로 돌아온다",
+      "file": "deployment.spec.ts",
+      "line": 43,
+      "status": "passed",
+      "durationMs": 2636
+    },
+    {
+      "name": "단판 연습에서 다른 화면으로 이동하기 전에 진행 중인 경기를 알린다",
+      "file": "deployment.spec.ts",
+      "line": 68,
+      "status": "passed",
+      "durationMs": 1443
+    },
+    {
+      "name": "포켓몬 이름과 도감 번호로 찾고 습득 기술을 양방향으로 확인한다",
+      "file": "dex.spec.ts",
+      "line": 6,
+      "status": "passed",
+      "durationMs": 4912
+    },
+    {
+      "name": "기술 검색 순서, 검색 조건 복원, 가변 위력과 잘못된 주소를 확인한다",
+      "file": "dex.spec.ts",
+      "line": 43,
+      "status": "passed",
+      "durationMs": 4833
+    },
+    {
+      "name": "M-D 공식 폼을 검색해 새 폼의 기술·특성·메가스톤을 지정한 샘플을 저장한다",
+      "file": "dex.spec.ts",
+      "line": 68,
+      "status": "passed",
+      "durationMs": 4895
+    },
+    {
+      "name": "moonblast의 검증 문구와 카탈로그 정보를 두 경로에서 표시한다",
+      "file": "dex.spec.ts",
+      "line": 106,
+      "status": "passed",
+      "durationMs": 2931
+    },
+    {
+      "name": "protect의 검증 문구와 카탈로그 정보를 두 경로에서 표시한다",
+      "file": "dex.spec.ts",
+      "line": 106,
+      "status": "passed",
+      "durationMs": 2912
+    },
+    {
+      "name": "flamethrower의 검증 문구와 카탈로그 정보를 두 경로에서 표시한다",
+      "file": "dex.spec.ts",
+      "line": 106,
+      "status": "passed",
+      "durationMs": 2919
+    },
+    {
+      "name": "tripleaxel의 검증 문구와 카탈로그 정보를 두 경로에서 표시한다",
+      "file": "dex.spec.ts",
+      "line": 106,
+      "status": "passed",
+      "durationMs": 2891
+    },
+    {
+      "name": "더블에서 4마리를 선출하고 두 슬롯의 행동과 대상을 함께 확정해 완주한다",
+      "file": "doubles.spec.ts",
+      "line": 3,
+      "status": "passed",
+      "durationMs": 7187
+    },
+    {
+      "name": "필드 효과는 공개된 중첩 수와 지속시간만 전달한다",
+      "file": "engine-worker.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "Worker가 M-D 싱글·더블과 편성 제한을 검증한다",
+      "file": "engine-worker.spec.ts",
+      "line": 40,
+      "status": "passed",
+      "durationMs": 1155
+    },
+    {
+      "name": "배틀 필드는 아군 하단 왼쪽과 상대 상단 오른쪽을 유지한다 (singles)",
+      "file": "engine-worker.spec.ts",
+      "line": 58,
+      "status": "passed",
+      "durationMs": 1273
+    },
+    {
+      "name": "배틀 필드는 아군 하단 왼쪽과 상대 상단 오른쪽을 유지한다 (doubles)",
+      "file": "engine-worker.spec.ts",
+      "line": 58,
+      "status": "passed",
+      "durationMs": 1373
+    },
+    {
+      "name": "M-D 싱글에서 선출하고 메가진화한 뒤 경기를 마친다",
+      "file": "engine-worker.spec.ts",
+      "line": 97,
+      "status": "passed",
+      "durationMs": 2133
+    },
+    {
+      "name": "싱글에서 강제 교체가 끝나면 기술 선택으로 돌아간다",
+      "file": "engine-worker.spec.ts",
+      "line": 155,
+      "status": "passed",
+      "durationMs": 1554
+    },
+    {
+      "name": "Heatran의 일반·메가 양방향 데미지가 엔진의 16개 난수 범위와 일치한다",
+      "file": "md-damage.spec.ts",
+      "line": 46,
+      "status": "passed",
+      "durationMs": 17
+    },
+    {
+      "name": "Latias의 일반·메가 양방향 데미지가 엔진의 16개 난수 범위와 일치한다",
+      "file": "md-damage.spec.ts",
+      "line": 46,
+      "status": "passed",
+      "durationMs": 10
+    },
+    {
+      "name": "Latios의 일반·메가 양방향 데미지가 엔진의 16개 난수 범위와 일치한다",
+      "file": "md-damage.spec.ts",
+      "line": 46,
+      "status": "passed",
+      "durationMs": 7
+    },
+    {
+      "name": "상대가 메가진화할 때 공개된 스톤을 적용하고 탁쳐서떨구기 피해를 대조한다",
+      "file": "md-damage.spec.ts",
+      "line": 64,
+      "status": "passed",
+      "durationMs": 9
+    },
+    {
+      "name": "상대 가정은 공개된 폼의 기술·특성 목록을 사용한다",
+      "file": "md-damage.spec.ts",
+      "line": 86,
+      "status": "passed",
+      "durationMs": 3
+    },
+    {
+      "name": "M-D 폼 단위로 참가 자격과 특성을 적용하고 같은 종의 다른 폼은 중복으로 본다",
+      "file": "md-roster.spec.ts",
+      "line": 22,
+      "status": "passed",
+      "durationMs": 18
+    },
+    {
+      "name": "singles에서 새 폼이 포함된 저장 파티로 선출하고 메가히드런으로 전환한다",
+      "file": "md-roster.spec.ts",
+      "line": 50,
+      "status": "passed",
+      "durationMs": 55
+    },
+    {
+      "name": "doubles에서 새 폼이 포함된 저장 파티로 선출하고 메가히드런으로 전환한다",
+      "file": "md-roster.spec.ts",
+      "line": 50,
+      "status": "passed",
+      "durationMs": 539
+    },
+    {
+      "name": "연승 챌린지 싱글배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+      "file": "mode-completion.spec.ts",
+      "line": 114,
+      "status": "passed",
+      "durationMs": 4232
+    },
+    {
+      "name": "연승 챌린지 더블배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+      "file": "mode-completion.spec.ts",
+      "line": 114,
+      "status": "passed",
+      "durationMs": 5221
+    },
+    {
+      "name": "랭크 연습 싱글배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+      "file": "mode-completion.spec.ts",
+      "line": 114,
+      "status": "passed",
+      "durationMs": 3293
+    },
+    {
+      "name": "랭크 연습 더블배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+      "file": "mode-completion.spec.ts",
+      "line": 114,
+      "status": "passed",
+      "durationMs": 5135
+    },
+    {
+      "name": "토너먼트 싱글배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+      "file": "mode-completion.spec.ts",
+      "line": 114,
+      "status": "passed",
+      "durationMs": 8835
+    },
+    {
+      "name": "토너먼트 더블배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+      "file": "mode-completion.spec.ts",
+      "line": 114,
+      "status": "passed",
+      "durationMs": 5161
+    },
+    {
+      "name": "P2-01 싱글 상태와 필드 배치 360",
+      "file": "p2-01-layout.spec.ts",
+      "line": 221,
+      "status": "passed",
+      "durationMs": 2852
+    },
+    {
+      "name": "P2-01 더블 상태와 필드 배치 360",
+      "file": "p2-01-layout.spec.ts",
+      "line": 264,
+      "status": "passed",
+      "durationMs": 5603
+    },
+    {
+      "name": "P2-01 싱글 상태와 필드 배치 1280",
+      "file": "p2-01-layout.spec.ts",
+      "line": 221,
+      "status": "passed",
+      "durationMs": 2899
+    },
+    {
+      "name": "P2-01 더블 상태와 필드 배치 1280",
+      "file": "p2-01-layout.spec.ts",
+      "line": 264,
+      "status": "passed",
+      "durationMs": 5608
+    },
+    {
+      "name": "랭크 매칭은 가장 가까운 상대를 고르고 기획서의 레이팅 공식을 적용한다",
+      "file": "rank.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 3
+    },
+    {
+      "name": "랭크 경기를 재개하고 두 탭의 결과를 한 번만 반영하며 싱글과 더블을 따로 저장한다",
+      "file": "rank.spec.ts",
+      "line": 27,
+      "status": "passed",
+      "durationMs": 16175
+    },
+    {
+      "name": "샘플과 파티를 다시 불러오고 저장한 파티로 싱글을 완주한다",
+      "file": "saved-party.spec.ts",
+      "line": 30,
+      "status": "passed",
+      "durationMs": 11420
+    },
+    {
+      "name": "호환되지 않는 기술과 포인트 배분, 참가할 수 없는 파티를 거부한다",
+      "file": "saved-party.spec.ts",
+      "line": 148,
+      "status": "passed",
+      "durationMs": 3469
+    },
+    {
+      "name": "다른 탭의 수정과 충돌하면 기존 데이터와 작성 중인 내용을 유지한다",
+      "file": "saved-party.spec.ts",
+      "line": 174,
+      "status": "passed",
+      "durationMs": 2498
+    },
+    {
+      "name": "N-04-01·02 저장 화면의 안내, 대비, 조작 360px",
+      "file": "storage-data-notice.spec.ts",
+      "line": 97,
+      "status": "passed",
+      "durationMs": 10208
+    },
+    {
+      "name": "N-04-01·02 저장 화면의 안내, 대비, 조작 1280px",
+      "file": "storage-data-notice.spec.ts",
+      "line": 97,
+      "status": "passed",
+      "durationMs": 10222
+    },
+    {
+      "name": "N-04-03 저장 기록은 새로고침 뒤 유지되고 사이트 데이터 삭제 뒤 초기화된다",
+      "file": "storage-data-notice.spec.ts",
+      "line": 207,
+      "status": "passed",
+      "durationMs": 8754
+    },
+    {
+      "name": "m-02·S-01 샘플 조회 대기·실패 및 저장 실패에도 안내가 표시된다",
+      "file": "storage-data-notice.spec.ts",
+      "line": 297,
+      "status": "passed",
+      "durationMs": 4592
+    },
+    {
+      "name": "m-02·S-01 파티 조회 대기·실패 및 저장 실패에도 안내가 표시된다",
+      "file": "storage-data-notice.spec.ts",
+      "line": 297,
+      "status": "passed",
+      "durationMs": 4628
+    },
+    {
+      "name": "상대 팀을 시드로 재현하고 연속 라운드의 중복을 피하며 양쪽 형식에서 사용할 수 있다",
+      "file": "streak.spec.ts",
+      "line": 16,
+      "status": "passed",
+      "durationMs": 10
+    },
+    {
+      "name": "싱글 연승 도전에서 실제 승리 후 다음 경기로 진출하고 기권하면 최고 기록을 유지한다",
+      "file": "streak.spec.ts",
+      "line": 28,
+      "status": "passed",
+      "durationMs": 4918
+    },
+    {
+      "name": "기존 저장소를 이전하고 더블 재접속과 여러 탭의 경기 결과를 각각 한 번만 반영한다",
+      "file": "streak.spec.ts",
+      "line": 92,
+      "status": "passed",
+      "durationMs": 4389
+    },
+    {
+      "name": "결과 저장이 중간에 실패하면 라운드를 유지하고 같은 경기 결과를 다시 저장한다",
+      "file": "streak.spec.ts",
+      "line": 162,
+      "status": "passed",
+      "durationMs": 1633
+    },
+    {
+      "name": "시드로 8인 대진을 재현하고 AI 팀마다 싱글·더블 참가 자격을 검증한다",
+      "file": "tournament.spec.ts",
+      "line": 8,
+      "status": "passed",
+      "durationMs": 12
+    },
+    {
+      "name": "무승부 후 같은 상대와 재경기하고, 세 번 이기면 우승하며, 패배·기권하면 AI가 남은 대진을 마친다",
+      "file": "tournament.spec.ts",
+      "line": 24,
+      "status": "passed",
+      "durationMs": 3
+    },
+    {
+      "name": "singles 토너먼트 대진을 재개하고 저장 재시도와 다른 탭의 결과를 한 번만 반영한다",
+      "file": "tournament.spec.ts",
+      "line": 61,
+      "status": "passed",
+      "durationMs": 3691
+    },
+    {
+      "name": "doubles 토너먼트 대진을 재개하고 저장 재시도와 다른 탭의 결과를 한 번만 반영한다",
+      "file": "tournament.spec.ts",
+      "line": 61,
+      "status": "passed",
+      "durationMs": 3703
+    },
+    {
+      "name": "W-01-01 normal and sunny distributions match the M-D reproduction",
+      "file": "weather-preview.spec.ts",
+      "line": 109,
+      "status": "passed",
+      "durationMs": 19
+    },
+    {
+      "name": "W-01-02 ally Cloud Nine keeps the original sun but removes its damage effect",
+      "file": "weather-preview.spec.ts",
+      "line": 119,
+      "status": "passed",
+      "durationMs": 9
+    },
+    {
+      "name": "W-02-01 hidden abilities cannot change options, weather, status or directional output",
+      "file": "weather-preview.spec.ts",
+      "line": 129,
+      "status": "passed",
+      "durationMs": 9
+    },
+    {
+      "name": "W-02-02 selected assumptions, revealed precedence and unselected disclosure",
+      "file": "weather-preview.spec.ts",
+      "line": 146,
+      "status": "passed",
+      "durationMs": 4
+    },
+    {
+      "name": "W-02-03 a selected assumption does not resolve another unknown slot",
+      "file": "weather-preview.spec.ts",
+      "line": 161,
+      "status": "passed",
+      "durationMs": 3
+    },
+    {
+      "name": "W-02-04 the apparent form is the only input to view, targets, options and results",
+      "file": "weather-preview.spec.ts",
+      "line": 178,
+      "status": "passed",
+      "durationMs": 7
+    },
+    {
+      "name": "W-02-05 replace keeps the entry and public observations while updating form and assumptions",
+      "file": "weather-preview.spec.ts",
+      "line": 200,
+      "status": "passed",
+      "durationMs": 13
+    },
+    {
+      "name": "W-03-01 sun, rain, sand and snow match both directions in singles and doubles",
+      "file": "weather-preview.spec.ts",
+      "line": 219,
+      "status": "passed",
+      "durationMs": 120
+    },
+    {
+      "name": "W-03-02 Mega Charizard sets sun before suppression and Mega Altaria removes its old factor",
+      "file": "weather-preview.spec.ts",
+      "line": 241,
+      "status": "passed",
+      "durationMs": 17
+    },
+    {
+      "name": "W-03-03 Weather Ball, Solar Power, Mega Sol and suppressed mega Drought",
+      "file": "weather-preview.spec.ts",
+      "line": 261,
+      "status": "passed",
+      "durationMs": 16
+    },
+    {
+      "name": "W-04-01 zero, one and two factors follow switch, faint, Gastro Acid and Mummy",
+      "file": "weather-preview.spec.ts",
+      "line": 290,
+      "status": "passed",
+      "durationMs": 8
+    },
+    {
+      "name": "W-04-02 Skill Swap, slot move, re-entry, replace and partial transition m-04",
+      "file": "weather-preview.spec.ts",
+      "line": 312,
+      "status": "passed",
+      "durationMs": 5
+    },
+    {
+      "name": "W-04-03 newest weather or expiry wins when the last factor leaves",
+      "file": "weather-preview.spec.ts",
+      "line": 341,
+      "status": "passed",
+      "durationMs": 14
+    },
+    {
+      "name": "m-05 PreviewWeather constructors enforce candidate, source and omission invariants",
+      "file": "weather-preview.spec.ts",
+      "line": 354,
+      "status": "passed",
+      "durationMs": 2
+    },
+    {
+      "name": "W-04-04 weather ambiguity holds only the sensitive direction",
+      "file": "weather-preview.spec.ts",
+      "line": 363,
+      "status": "passed",
+      "durationMs": 4
+    },
+    {
+      "name": "W-04-05 same revision in a different battle cannot ask for options or calculation",
+      "file": "weather-preview.spec.ts",
+      "line": 377,
+      "status": "passed",
+      "durationMs": 11
+    },
+    {
+      "name": "W-04-06 Transform and Imposter copy values and keep the recipient Gastro Acid state",
+      "file": "weather-preview.spec.ts",
+      "line": 388,
+      "status": "passed",
+      "durationMs": 22
+    },
+    {
+      "name": "W-04-07 copied Cloud Nine survives the source leaving and expires with the copy",
+      "file": "weather-preview.spec.ts",
+      "line": 419,
+      "status": "passed",
+      "durationMs": 23
+    },
+    {
+      "name": "W-04-08 unknown copied ability is private and stays unresolved after donor disclosure",
+      "file": "weather-preview.spec.ts",
+      "line": 441,
+      "status": "passed",
+      "durationMs": 7
+    },
+    {
+      "name": "W-05-01 complete 85–100 distributions, HP candidate metrics and display rounding",
+      "file": "weather-preview.spec.ts",
+      "line": 463,
+      "status": "passed",
+      "durationMs": 37
+    },
+    {
+      "name": "W-05-02 comparator uses both HP keys and exact duplicates, with fixed and immune single rolls",
+      "file": "weather-preview.spec.ts",
+      "line": 487,
+      "status": "passed",
+      "durationMs": 3
+    },
+    {
+      "name": "W-05-03 neutral Cloud Nine copies preserve distinct distributions and direction order",
+      "file": "weather-preview.spec.ts",
+      "line": 500,
+      "status": "passed",
+      "durationMs": 11
+    },
+    {
+      "name": "W-05-04 M-D public rounding and color constraints give only legal HP candidates",
+      "file": "weather-preview.spec.ts",
+      "line": 522,
+      "status": "passed",
+      "durationMs": 6
+    },
+    {
+      "name": "W-06-01 analysis preserves serialized state, PRNG, queued moves, and the next turn",
+      "file": "weather-preview.spec.ts",
+      "line": 543,
+      "status": "passed",
+      "durationMs": 17
+    }
+  ]
+}

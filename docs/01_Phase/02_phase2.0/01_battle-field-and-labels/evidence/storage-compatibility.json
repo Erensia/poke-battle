@@ -1,0 +1,376 @@
+{
+  "baseline": "6a0bc2b",
+  "candidate": "8b54dd98ebd16a9396513ea7d4ae5fc3c90de8a8",
+  "origin": "http://127.0.0.1:49678",
+  "browser": "158.0.8127.109",
+  "buildAssets": {
+    "baseline": [
+      {
+        "path": "/assets/index-S6N-vH8z.js",
+        "sha256": "27a5b23609c86333fdd70baa1ae36cf1d673eec72fa0b10abd7ab4f3c0956b24"
+      },
+      {
+        "path": "/assets/index-DmSoBusC.css",
+        "sha256": "598c43207be72b0d0089462519a6e6d1847b0fae90d54ace5b943601621792e3"
+      }
+    ],
+    "candidate": [
+      {
+        "path": "/assets/index-1rs9WibS.js",
+        "sha256": "fd674994a90d9106bb11e93a70c2ede31231b3bcf3b486972e54c70459a6e125"
+      },
+      {
+        "path": "/assets/index-DkUkyBrI.css",
+        "sha256": "ada2721845ebdf1fcbafcf45778f7017ffd20a0e86317c28498c15aa8d4af89c"
+      }
+    ]
+  },
+  "database": {
+    "before": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [
+        {
+          "id": "0071b25f-2808-4459-965e-890f58d0ff44",
+          "name": "P201 기준 샘플",
+          "revision": 1,
+          "createdAt": "2026-12-14T07:43:18.172Z",
+          "updatedAt": "2026-12-14T07:43:18.172Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "build": {
+            "formId": "charizard",
+            "abilityId": "solarpower",
+            "natureId": "modest",
+            "itemId": "charizarditey",
+            "moveIds": [
+              "flamethrower",
+              "airslash"
+            ],
+            "statPoints": {
+              "hp": 0,
+              "atk": 0,
+              "def": 0,
+              "spa": 32,
+              "spd": 0,
+              "spe": 0
+            }
+          },
+          "labels": {
+            "form": "리자몽",
+            "ability": "선파워",
+            "nature": "조심",
+            "item": "리자몽나이트Y",
+            "moves": [
+              "화염방사",
+              "에어슬래시"
+            ]
+          }
+        }
+      ],
+      "parties": [
+        {
+          "id": "e41ecb76-d872-490a-9a24-dd73005c7354",
+          "name": "P201 기준 파티",
+          "revision": 1,
+          "createdAt": "2026-12-14T07:43:19.269Z",
+          "updatedAt": "2026-12-14T07:43:19.269Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "slots": [
+            {
+              "id": "d0f87c89-2b04-4692-a859-f6bd4a28e4aa",
+              "name": "P201 기준 샘플",
+              "sourceSampleId": "0071b25f-2808-4459-965e-890f58d0ff44",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "charizard",
+                "abilityId": "solarpower",
+                "natureId": "modest",
+                "itemId": "charizarditey",
+                "moveIds": [
+                  "flamethrower",
+                  "airslash"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 32,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "리자몽",
+                "ability": "선파워",
+                "nature": "조심",
+                "item": "리자몽나이트Y",
+                "moves": [
+                  "화염방사",
+                  "에어슬래시"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "afterEdit": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [
+        {
+          "id": "0071b25f-2808-4459-965e-890f58d0ff44",
+          "name": "P201 편집 샘플",
+          "revision": 2,
+          "createdAt": "2026-12-14T07:43:18.172Z",
+          "updatedAt": "2026-12-14T07:43:20.611Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "build": {
+            "formId": "charizard",
+            "abilityId": "solarpower",
+            "natureId": "modest",
+            "itemId": "charizarditey",
+            "moveIds": [
+              "flamethrower",
+              "airslash"
+            ],
+            "statPoints": {
+              "hp": 0,
+              "atk": 0,
+              "def": 0,
+              "spa": 32,
+              "spd": 0,
+              "spe": 0
+            }
+          },
+          "labels": {
+            "form": "리자몽",
+            "ability": "선파워",
+            "nature": "조심",
+            "item": "리자몽나이트Y",
+            "moves": [
+              "화염방사",
+              "에어슬래시"
+            ]
+          }
+        }
+      ],
+      "parties": [
+        {
+          "id": "e41ecb76-d872-490a-9a24-dd73005c7354",
+          "name": "P201 기준 파티",
+          "revision": 1,
+          "createdAt": "2026-12-14T07:43:19.269Z",
+          "updatedAt": "2026-12-14T07:43:19.269Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "slots": [
+            {
+              "id": "d0f87c89-2b04-4692-a859-f6bd4a28e4aa",
+              "name": "P201 기준 샘플",
+              "sourceSampleId": "0071b25f-2808-4459-965e-890f58d0ff44",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "charizard",
+                "abilityId": "solarpower",
+                "natureId": "modest",
+                "itemId": "charizarditey",
+                "moveIds": [
+                  "flamethrower",
+                  "airslash"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 32,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "리자몽",
+                "ability": "선파워",
+                "nature": "조심",
+                "item": "리자몽나이트Y",
+                "moves": [
+                  "화염방사",
+                  "에어슬래시"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "afterNew": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [
+        {
+          "id": "0071b25f-2808-4459-965e-890f58d0ff44",
+          "name": "P201 편집 샘플",
+          "revision": 2,
+          "createdAt": "2026-12-14T07:43:18.172Z",
+          "updatedAt": "2026-12-14T07:43:20.611Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "build": {
+            "formId": "charizard",
+            "abilityId": "solarpower",
+            "natureId": "modest",
+            "itemId": "charizarditey",
+            "moveIds": [
+              "flamethrower",
+              "airslash"
+            ],
+            "statPoints": {
+              "hp": 0,
+              "atk": 0,
+              "def": 0,
+              "spa": 32,
+              "spd": 0,
+              "spe": 0
+            }
+          },
+          "labels": {
+            "form": "리자몽",
+            "ability": "선파워",
+            "nature": "조심",
+            "item": "리자몽나이트Y",
+            "moves": [
+              "화염방사",
+              "에어슬래시"
+            ]
+          }
+        },
+        {
+          "id": "c1e4ed57-f383-41e9-a5be-a4d10df44189",
+          "name": "P201 알로라 라이츄",
+          "revision": 1,
+          "createdAt": "2026-12-14T07:43:21.887Z",
+          "updatedAt": "2026-12-14T07:43:21.887Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "build": {
+            "formId": "raichualola",
+            "abilityId": "surgesurfer",
+            "natureId": "timid",
+            "itemId": "sitrusberry",
+            "moveIds": [
+              "thunderbolt",
+              "psychic"
+            ],
+            "statPoints": {
+              "hp": 4,
+              "atk": 0,
+              "def": 0,
+              "spa": 0,
+              "spd": 0,
+              "spe": 32
+            }
+          },
+          "labels": {
+            "form": "라이츄 (알로라의 모습)",
+            "ability": "서핑테일",
+            "nature": "겁쟁이",
+            "item": "자뭉열매",
+            "moves": [
+              "10만볼트",
+              "사이코키네시스"
+            ]
+          }
+        }
+      ],
+      "parties": [
+        {
+          "id": "e41ecb76-d872-490a-9a24-dd73005c7354",
+          "name": "P201 기준 파티",
+          "revision": 1,
+          "createdAt": "2026-12-14T07:43:19.269Z",
+          "updatedAt": "2026-12-14T07:43:19.269Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "slots": [
+            {
+              "id": "d0f87c89-2b04-4692-a859-f6bd4a28e4aa",
+              "name": "P201 기준 샘플",
+              "sourceSampleId": "0071b25f-2808-4459-965e-890f58d0ff44",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "charizard",
+                "abilityId": "solarpower",
+                "natureId": "modest",
+                "itemId": "charizarditey",
+                "moveIds": [
+                  "flamethrower",
+                  "airslash"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 32,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "리자몽",
+                "ability": "선파워",
+                "nature": "조심",
+                "item": "리자몽나이트Y",
+                "moves": [
+                  "화염방사",
+                  "에어슬래시"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "formSearch": {
+    "byName": [
+      "라이츄",
+      "알로라"
+    ],
+    "byNumber": "#26",
+    "options": [
+      "raichu",
+      "raichualola"
+    ]
+  },
+  "restoredInputs": [
+    "raichualola",
+    "surgesurfer",
+    "timid",
+    "sitrusberry",
+    "thunderbolt",
+    "psychic",
+    "4",
+    "32"
+  ]
+}

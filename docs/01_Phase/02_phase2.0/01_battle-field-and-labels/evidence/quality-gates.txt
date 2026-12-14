@@ -1,0 +1,10 @@
+Node.js 24.18.0
+PLAYWRIGHT_CHANNEL=chrome
+Chrome 158.0.8127.109
+
+> npm run build && playwright test --workers=1 --reporter=line,json
+> tsc --noEmit && vite build
+vite v8.4.2 building client environment for production...
+✓ built in 933ms
+Running 92 tests using 1 worker
+  92 passed (3.7m)
