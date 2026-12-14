@@ -332,7 +332,7 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "대상의 남은 예약 행동을 사용자의 기술 직후로 앞당김. 이미 행동했거나 바로 다음 순서면 실패"
+        "activePerHalf가 1이면 실패한다. 대상의 move 행동이 남아 있으면 이미 바로 다음이어도 큐 앞으로 옮기고 성공한다."
       ],
       "evidence": [
         {
@@ -361,22 +361,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs afteryou onHit",
           "observed": "대상의 남은 예약 행동을 사용자의 기술 직후로 앞당김. 이미 행동했거나 바로 다음 순서면 실패; 동일 적용 구현 SHA-256 c70346e68cf73c20f52dacba92c2d1dfb4cbdb0832c53149abf015a81d1c99a9"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs afteryou.onHit; @pkmn/sim@0.11.2 build/esm/sim/battle-queue.mjs willMove, prioritizeAction",
+          "observed": "activePerHalf가 1이면 실패한다. 대상의 move 행동이 남아 있으면 이미 바로 다음이어도 큐 앞으로 옮기고 성공한다."
         }
       ],
-      "description": "대상이 이번 턴에 사용자의 바로 다음에 행동하도록 합니다. 대상이 이미 행동했거나 원래 바로 다음에 행동할 차례라면 실패합니다.",
+      "description": "복식에서 대상의 남은 기술을 사용자의 바로 다음에 실행하게 합니다. 대상에게 이번 턴에 실행할 기술이 남아 있지 않으면 실패합니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "대상이 이번 턴에 사용자의 바로 다음에 행동하도록 합니다. 대상이 이미 행동했거나 원래 바로 다음에 행동할 차례라면 실패합니다.",
-        "evidenceHash": "9456a347b7163938798a5a2a7caf6d5c79a12dba5bf729d0ff1443724fad2b48",
+        "text": "복식에서 대상의 남은 기술을 사용자의 바로 다음에 실행하게 합니다. 대상에게 이번 턴에 실행할 기술이 남아 있지 않으면 실패합니다.",
+        "evidenceHash": "2f5153df267f06fd976cdb00b07aed7814b4464ee07f1f4f9d724f74f5e9463f",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -1384,7 +1393,7 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "Snow 필요. 5턴/Light Clay 8턴. 급소와 틈새포착 예외. 2048/4096 또는 2732/4096"
+        "굴절 대상에 해당 종류의 Reflect/Light Screen이 존재하면 오로라베일은 추가 피해 감소를 적용하지 않는다. 급소 및 infiltrates에도 적용되지 않는다."
       ],
       "evidence": [
         {
@@ -1422,22 +1431,31 @@
           ],
           "ref": "Dex.forFormat(format).items.get(item).isNonstandard",
           "observed": "[[\"lightclay\",null]]"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs auroraveil.onTry, condition.onAnyModifyDamage; abilities.mjs infiltrator",
+          "observed": "굴절 대상에 해당 종류의 Reflect/Light Screen이 존재하면 오로라베일은 추가 피해 감소를 적용하지 않는다. 급소 및 infiltrates에도 적용되지 않는다."
         }
       ],
-      "description": "눈이 내릴 때만 사용할 수 있습니다. 5턴 동안 아군이 물리·특수 공격으로 받는 피해를 단식에서는 절반, 복식에서는 약 3분의 2로 줄입니다. 급소에는 적용되지 않으며, 빛의점토를 지니고 있으면 8턴 지속됩니다.",
+      "description": "눈이 내릴 때만 사용할 수 있습니다. 5턴 동안 아군이 받는 물리·특수 공격 피해를 단식에서 절반, 복식에서 약 3분의 2로 줄입니다. 급소나 틈새포착을 통한 공격에는 적용되지 않으며, 리플렉터·빛의장막과 같은 피해에 중첩되지 않습니다. 빛의점토를 지니면 8턴 지속됩니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "눈이 내릴 때만 사용할 수 있습니다. 5턴 동안 아군이 물리·특수 공격으로 받는 피해를 단식에서는 절반, 복식에서는 약 3분의 2로 줄입니다. 급소에는 적용되지 않으며, 빛의점토를 지니고 있으면 8턴 지속됩니다.",
-        "evidenceHash": "2f1f65ce42276384b17afc2cad379515922f5cbc06699455684f79fb43dc8aba",
+        "text": "눈이 내릴 때만 사용할 수 있습니다. 5턴 동안 아군이 받는 물리·특수 공격 피해를 단식에서 절반, 복식에서 약 3분의 2로 줄입니다. 급소나 틈새포착을 통한 공격에는 적용되지 않으며, 리플렉터·빛의장막과 같은 피해에 중첩되지 않습니다. 빛의점토를 지니면 8턴 지속됩니다.",
+        "evidenceHash": "e718362b6f6017680b830e4af45632160450cf415b491a06ee257a4ab7342b44",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -1451,9 +1469,19 @@
       "action": "keep",
       "changeReason": null,
       "effects": [
-        "같은 턴에 대상으로부터 실제 피해를 입으면 기본 위력 2배"
+        "같은 턴에 대상으로부터 실제 피해를 입으면 기본 위력 2배",
+        "현재 턴 같은 대상에게 피해를 입은 기록이 있으면 기본 위력이 2배다. 대상이 피해 없이 먼저 행동한 경우에는 오르지 않는다."
       ],
       "evidence": [
+        {
+          "kind": "fields",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "Dex.forFormat(format).moves.get(\"avalanche\")",
+          "observed": "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":60,\"accuracy\":100,\"basePowerCallback\":\"<콜백>\"}"
+        },
         {
           "kind": "callback",
           "formats": [
@@ -1471,6 +1499,15 @@
           ],
           "ref": "Dex.forFormat(...).moves.get(\"avalanche\").shortDesc",
           "observed": "Power doubles if user is damaged by the target."
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs avalanche.basePowerCallback",
+          "observed": "현재 턴 같은 대상에게 피해를 입은 기록이 있으면 기본 위력이 2배다. 대상이 피해 없이 먼저 행동한 경우에는 오르지 않는다."
         }
       ],
       "description": "같은 턴에 대상에게 피해를 입었으면 위력이 2배가 됩니다.",
@@ -1481,12 +1518,12 @@
       "status": "verified",
       "review": {
         "text": "같은 턴에 대상에게 피해를 입었으면 위력이 2배가 됩니다.",
-        "evidenceHash": "c4e65e540aad2bcd0f169ecbfc33cc517cdcc6aa18753ff365ba7c90008d4d0c",
+        "evidenceHash": "712140b4493600acdc0201d051144ab8ec3c48a2ec00be19a72b14ce8e5da45a",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-pilot-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -2505,10 +2542,10 @@
       "id": "bodyslam",
       "nameKo": "누르기",
       "batch": "A01",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "작아지기 상태의 명중 및 피해 보정이 빠졌다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":85,\"accuracy\":100,\"secondaries\":[{\"chance\":30,\"status\":\"par\"}]}"
+        "마비 확률은 30%다. minimize 플래그가 있는 공격은 작아진 대상의 명중 판정을 건너뛰고 피해가 2배가 된다."
       ],
       "evidence": [
         {
@@ -2528,22 +2565,31 @@
           ],
           "ref": "Dex.forFormat(format).moves.get(\"bodyslam\").shortDesc",
           "observed": "동일한 두 M-D shortDesc 확인; SHA-256 dace1692c5346c2475798b1402bbbd27c9801390a945354a35ad0ed36651fc18"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs bodyslam.flags.minimize 및 minimize.condition",
+          "observed": "마비 확률은 30%다. minimize 플래그가 있는 공격은 작아진 대상의 명중 판정을 건너뛰고 피해가 2배가 된다."
         }
       ],
-      "description": "30% 확률로 대상을 마비시킵니다.",
+      "description": "30% 확률로 대상을 마비시킵니다. 작아진 대상에게는 명중 판정 없이 2배의 피해를 줍니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "30% 확률로 대상을 마비시킵니다.",
-        "evidenceHash": "ee8def16fb3c80e11442b3baf2c3ba154d8fe9c6855a143a68bfa7d92972bd73",
+        "text": "30% 확률로 대상을 마비시킵니다. 작아진 대상에게는 명중 판정 없이 2배의 피해를 줍니다.",
+        "evidenceHash": "ab726db4bb5c8af5f67633e8599bcbaa89590db77c85343df04ce5fb237e4007",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -2652,10 +2698,10 @@
       "id": "bounce",
       "nameKo": "뛰어오르기",
       "batch": "B03",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "준비 턴에 피하는 효과와 M-D 카탈로그 내 명중 예외가 빠졌다.",
       "effects": [
-        "{\"target\":\"any\",\"category\":\"Physical\",\"basePower\":85,\"accuracy\":85,\"secondaries\":[{\"chance\":30,\"status\":\"par\"}]}"
+        "명중을 허용하는 코드 목록에서 M-D 도감에 등록된 기술은 thunder, hurricane, smackdown이다. 공격의 마비 확률 30%를 유지했다."
       ],
       "evidence": [
         {
@@ -2684,22 +2730,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs bounce onTryMove, condition",
           "observed": "동일 적용 구현 SHA-256 0348fcc095c9ba0f80fbe626f075e5a4ce33dae569e825a7bfde0fbe8fc67ba1"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs bounce.condition.onInvulnerability; M-D 카탈로그",
+          "observed": "명중을 허용하는 코드 목록에서 M-D 도감에 등록된 기술은 thunder, hurricane, smackdown이다. 공격의 마비 확률 30%를 유지했다."
         }
       ],
-      "description": "첫 턴에 뛰어오르고 다음 턴에 공격합니다. 30% 확률로 대상을 마비시킵니다.",
+      "description": "첫 턴에 뛰어올라 대부분의 기술을 피하고, 다음 턴에 공격합니다. 30% 확률로 대상을 마비시킵니다. 공중에 있어도 번개·폭풍·떨어뜨리기에는 맞을 수 있습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "첫 턴에 뛰어오르고 다음 턴에 공격합니다. 30% 확률로 대상을 마비시킵니다.",
-        "evidenceHash": "0bacd38c035268ac1f9d18ba57d0b9b45c92e206db36d16cfb9c8cee876f0410",
+        "text": "첫 턴에 뛰어올라 대부분의 기술을 피하고, 다음 턴에 공격합니다. 30% 확률로 대상을 마비시킵니다. 공중에 있어도 번개·폭풍·떨어뜨리기에는 맞을 수 있습니다.",
+        "evidenceHash": "77fa8d4ebb9a4649ae79db93c69c70e1cb5089d32b84172b97587c7db3d969d2",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -3071,10 +3126,10 @@
       "id": "bulldoze",
       "nameKo": "땅고르기",
       "batch": "A01",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "다른 상태 효과의 콜백에서 적용하는 땅고르기 위력 감소가 빠졌다.",
       "effects": [
-        "{\"target\":\"allAdjacent\",\"category\":\"Physical\",\"basePower\":60,\"accuracy\":100,\"secondaries\":[{\"chance\":100,\"boosts\":{\"spe\":-1}}]}"
+        "그래스필드에서는 대상이 접지 상태이고 반무적 상태가 아닐 때 땅고르기의 위력에 0.5를 적용한다. 스피드 하락은 유지된다."
       ],
       "evidence": [
         {
@@ -3094,22 +3149,31 @@
           ],
           "ref": "Dex.forFormat(format).moves.get(\"bulldoze\").shortDesc",
           "observed": "동일한 두 M-D shortDesc 확인; SHA-256 155c349def5020fca3da37aeb57baa78a395d3c4ec15470fd90c55437856f2a8"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs bulldoze.secondaries 및 grassyterrain.condition.onBasePower",
+          "observed": "그래스필드에서는 대상이 접지 상태이고 반무적 상태가 아닐 때 땅고르기의 위력에 0.5를 적용한다. 스피드 하락은 유지된다."
         }
       ],
-      "description": "맞은 포켓몬들의 스피드를 1랭크 낮춥니다.",
+      "description": "맞은 포켓몬들의 스피드를 1랭크 낮춥니다. 그래스필드의 영향을 받는 대상에게는 위력이 절반으로 줄어듭니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "맞은 포켓몬들의 스피드를 1랭크 낮춥니다.",
-        "evidenceHash": "40d83181b84e33dd3ca44ea65d8af51acd4136a6df896a391d9d23e9158e7500",
+        "text": "맞은 포켓몬들의 스피드를 1랭크 낮춥니다. 그래스필드의 영향을 받는 대상에게는 위력이 절반으로 줄어듭니다.",
+        "evidenceHash": "4df62e244cfd5100191cb4547cfbafe6008a6812211bed17f59fb2e9af62d8ef",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -3279,7 +3343,7 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Special\",\"basePower\":130,\"accuracy\":100,\"self\":{\"onHit\":\"<콜백>\"Fire\\\" ? \\\"???\\\" : type)); this.add('-start', pokemon, 'typechange', pokemon.getTypes().join('/'), '[from] move: Burn Up'); }\"}}"
+        "불꽃타입 사용자만 사용할 수 있고, 성공하면 사용자의 불꽃타입을 제거한다. self.onHit는 함수 타입으로 정규화했다."
       ],
       "evidence": [
         {
@@ -3289,7 +3353,7 @@
             "gen9championsvgc2026regmd"
           ],
           "ref": "Dex.forFormat(format).moves.get(\"burnup\") @pkmn/mods@0.11.2 build/champions/index.mjs",
-          "observed": "{\"target\":\"normal\",\"category\":\"Special\",\"basePower\":130,\"accuracy\":100,\"self\":{\"onHit\":\"<콜백>\"Fire\\\" ? \\\"???\\\" : type)); this.add('-start', pokemon, 'typechange', pokemon.getTypes().join('/'), '[from] move: Burn Up'); }\"}}"
+          "observed": "{\"target\":\"normal\",\"category\":\"Special\",\"basePower\":130,\"accuracy\":100,\"self\":{\"onHit\":\"<콜백>\"}}"
         },
         {
           "kind": "short_desc",
@@ -3306,8 +3370,8 @@
             "gen9championsbssregmd",
             "gen9championsvgc2026regmd"
           ],
-          "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs burnup onTryMove, secondaries.onHit",
-          "observed": "동일 적용 구현 SHA-256 311a4f56ee852acd713835109e379a8229721c121dd0b6d96972d2809989d69b"
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs burnup.onTryMove, self.onHit",
+          "observed": "불꽃타입 사용자만 사용할 수 있고, 성공하면 사용자의 불꽃타입을 제거한다. self.onHit는 함수 타입으로 정규화했다."
         }
       ],
       "description": "불꽃타입만 사용할 수 있습니다. 성공하면 사용자가 필드에 있는 동안 불꽃타입이 사라집니다.",
@@ -3318,12 +3382,12 @@
       "status": "verified",
       "review": {
         "text": "불꽃타입만 사용할 수 있습니다. 성공하면 사용자가 필드에 있는 동안 불꽃타입이 사라집니다.",
-        "evidenceHash": "c2bf15bee8ac06e7c23b92c59f532b51eab11fc367115dcfae7f71ee3e69d79a",
+        "evidenceHash": "fb560ff8f291f338a8f6a11fe9631dc9e56e9cded11ec15be17b4d8e634eacae",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -3386,7 +3450,7 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":65,\"accuracy\":90,\"secondaries\":[{}]}"
+        "hasSheerForce이면 설치가 생략된다. 대타 명중 콜백은 추가로 source.hp를 확인한다."
       ],
       "evidence": [
         {
@@ -3415,22 +3479,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs ceaselessedge onAfterHit, onAfterSubDamage",
           "observed": "동일 적용 구현 SHA-256 fc6b0d7afd0fa92c6209636aab6428839b6acec18fea775cd2591038d1e15243"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs ceaselessedge.onAfterHit, onAfterSubDamage; abilities.mjs sheerforce",
+          "observed": "hasSheerForce이면 설치가 생략된다. 대타 명중 콜백은 추가로 source.hp를 확인한다."
         }
       ],
-      "description": "공격이 명중하면 상대 진영에 압정을 한 겹 뿌립니다.",
+      "description": "공격이 명중하면 상대 진영에 압정을 한 겹 뿌립니다. 대타에 맞으면 사용자가 살아 있을 때 설치합니다. 우격다짐의 적용을 받으면 설치하지 않습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "공격이 명중하면 상대 진영에 압정을 한 겹 뿌립니다.",
-        "evidenceHash": "b2b346867d4a16e74d0cb282a18f51cad2798db66cfd0b6bb2b0f0d12d32325f",
+        "text": "공격이 명중하면 상대 진영에 압정을 한 겹 뿌립니다. 대타에 맞으면 사용자가 살아 있을 때 설치합니다. 우격다짐의 적용을 받으면 설치하지 않습니다.",
+        "evidenceHash": "6e6968036408889f69e8df9e34ad084a370b939cb14b61b0402084a0b3e24e69",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -4077,7 +4150,8 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "이번 턴 마지막으로 맞은 물리·특수 타격 피해 ×1.5. 연속 기술의 마지막 타격만 집계"
+        "이번 턴 마지막으로 맞은 물리·특수 타격 피해 ×1.5. 연속 기술의 마지막 타격만 집계",
+        "이번 턴에 피해를 준 마지막 상대의 기록으로 대상을 지정하고 기록의 피해량에 1.5를 곱한다."
       ],
       "evidence": [
         {
@@ -4087,7 +4161,7 @@
             "gen9championsvgc2026regmd"
           ],
           "ref": "Dex.forFormat(format).moves.get(\"comeuppance\") @pkmn/mods@0.11.2 build/champions/index.mjs",
-          "observed": "{\"target\":\"scripted\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100,\"damageCallback\":\"damageCallback(pokemon) { const lastDamagedBy = pokemon.getLastDamagedBy(true); if (lastDamagedBy !== undefined) { return (lastDamagedBy.damage * 1.5) || 1; } return 0; }\"}"
+          "observed": "{\"target\":\"scripted\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100,\"damageCallback\":\"<콜백>\"}"
         },
         {
           "kind": "short_desc",
@@ -4106,6 +4180,15 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs comeuppance damageCallback, onModifyTarget, onTry",
           "observed": "이번 턴 마지막으로 맞은 물리·특수 타격 피해 ×1.5. 연속 기술의 마지막 타격만 집계; 동일 적용 구현 SHA-256 515c09aff8f9ef0ccad969b1d191088681a298e8dfacf335d874b4a384bd3f1a"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs comeuppance.onTry, onModifyTarget, damageCallback; @pkmn/sim@0.11.2 build/esm/sim/pokemon.mjs getLastDamagedBy",
+          "observed": "이번 턴에 피해를 준 마지막 상대의 기록으로 대상을 지정하고 기록의 피해량에 1.5를 곱한다."
         }
       ],
       "description": "이번 턴에 마지막으로 자신을 물리·특수 공격한 상대에게 받은 피해의 1.5배를 돌려줍니다. 연속 공격은 마지막 타격만 계산하며, 공격받지 않았으면 실패합니다.",
@@ -4116,12 +4199,12 @@
       "status": "verified",
       "review": {
         "text": "이번 턴에 마지막으로 자신을 물리·특수 공격한 상대에게 받은 피해의 1.5배를 돌려줍니다. 연속 공격은 마지막 타격만 계산하며, 공격받지 않았으면 실패합니다.",
-        "evidenceHash": "349c89198225f06c4a7d576639749b3f6cbf102297ada60903cd2d785e113820",
+        "evidenceHash": "34294d7178564b9baa77be3e1d4c05fe28f1832909124f67de51bde4104f89ff",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -4572,7 +4655,8 @@
       "action": "keep",
       "changeReason": null,
       "effects": [
-        "{\"target\":\"scripted\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100,\"priority\":-5,\"damageCallback\":\"damageCallback(pokemon) { if (!pokemon.volatiles['counter']) return 0; return pokemon.volatiles['counter'].damage || 1; }\"}"
+        "{\"target\":\"scripted\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100,\"priority\":-5,\"damageCallback\":\"damageCallback(pokemon) { if (!pokemon.volatiles['counter']) return 0; return pokemon.volatiles['counter'].damage || 1; }\"}",
+        "이번 턴의 적격 물리 공격 기록에서 피해의 2배를 설정하며 기록이 없으면 실패한다. 구조화된 필드에는 함수 타입을 기록했다."
       ],
       "evidence": [
         {
@@ -4582,7 +4666,7 @@
             "gen9championsvgc2026regmd"
           ],
           "ref": "Dex.forFormat(format).moves.get(\"counter\") @pkmn/mods@0.11.2 build/champions/index.mjs",
-          "observed": "{\"target\":\"scripted\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100,\"priority\":-5,\"damageCallback\":\"damageCallback(pokemon) { if (!pokemon.volatiles['counter']) return 0; return pokemon.volatiles['counter'].damage || 1; }\"}"
+          "observed": "{\"target\":\"scripted\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100,\"priority\":-5,\"damageCallback\":\"<콜백>\"}"
         },
         {
           "kind": "short_desc",
@@ -4601,6 +4685,15 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs counter beforeTurnCallback, damageCallback, onTry, condition",
           "observed": "동일 적용 구현 SHA-256 4b896e0f09250c2576ec803ef1b2d4cb5c54a591d5914864609d4561e3a42975"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs counter.damageCallback, condition.onDamagingHit",
+          "observed": "이번 턴의 적격 물리 공격 기록에서 피해의 2배를 설정하며 기록이 없으면 실패한다. 구조화된 필드에는 함수 타입을 기록했다."
         }
       ],
       "description": "같은 턴에 받은 물리 공격 피해의 2배를 되돌려줍니다.",
@@ -4611,12 +4704,12 @@
       "status": "verified",
       "review": {
         "text": "같은 턴에 받은 물리 공격 피해의 2배를 되돌려줍니다.",
-        "evidenceHash": "5c4e830bbc553277ca25917a1d9adbb5e79a2c9c801d937650406a4e11d353fc",
+        "evidenceHash": "10591ae64eccc13a7f0d9c887b4f7076726fe9f51e845771bd930dfc59dfbe99",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -5310,9 +5403,9 @@
       "nameKo": "안개제거",
       "batch": "B04",
       "action": "revise",
-      "changeReason": "대상 진영에만 적용되는 벽 제거와 양쪽에 적용되는 설치기 제거의 경계가 빠졌다.",
+      "changeReason": "대상 진영에만 적용되는 벽 제거와 양쪽에 적용되는 설치기 제거의 경계가 빠졌다. 회피율 하락과 진영·필드 제거의 적용 조건을 분리하고, 대타를 틈새포착으로 무시하는 경우를 명시했다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Status\",\"basePower\":0,\"accuracy\":true,\"ignoreImmunity\":true}"
+        "대타와 infiltrates는 회피율 하락의 조건이다. 대상 진영의 Reflect·Light Screen·Aurora Veil·Safeguard·Mist와 양쪽 설치기 및 필드 제거는 회피율 하락 여부와 별개다. 흰안개가 하락을 막아도 그 흰안개는 제거된다."
       ],
       "evidence": [
         {
@@ -5341,22 +5434,40 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs defog onHit",
           "observed": "동일 적용 구현 SHA-256 4b6d29fb4fb3a8c7fb15d5eae4c509fd19f75fbb999f7a4536d8d7bfbd1df03d"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs defog.onHit; abilities.mjs infiltrator.onModifyMove; moves.mjs mist.condition",
+          "observed": "대타와 infiltrates는 회피율 하락의 조건이다. 대상 진영의 Reflect·Light Screen·Aurora Veil·Safeguard·Mist와 양쪽 설치기 및 필드 제거는 회피율 하락 여부와 별개다. 흰안개가 하락을 막아도 그 흰안개는 제거된다."
+        },
+        {
+          "kind": "replay",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "Battle seed 1,2,3,4. 파비코리(자연회복) 또는 크로뱃(틈새포착) 대 쥬피썬더. 양 진영에 설치기·벽을 두고 일렉트릭필드 설정 후 대타·흰안개 분기 대조.",
+          "observed": "회피율 랭크 변화는 일반 -1, 대타 0, 대타+틈새포착 -1, 흰안개 0. 네 경우 모두 양쪽 설치기·필드와 상대 벽·진영 효과 제거, 사용자 측 벽 유지."
         }
       ],
-      "description": "대상의 회피율을 1랭크 낮추고 대상 진영의 벽과 신비의부적·흰안개를 제거합니다. 양쪽 진영의 설치기와 깔려 있는 필드도 없앱니다.",
+      "description": "대상의 회피율을 1랭크 낮춥니다. 대타가 있는 대상의 회피율은 사용자가 틈새포착으로 대타를 무시할 때만 내려갑니다. 회피율이 내려가지 않아도 대상 진영의 벽·신비의부적·흰안개, 양쪽 진영의 설치기와 깔려 있는 필드를 제거합니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "대상의 회피율을 1랭크 낮추고 대상 진영의 벽과 신비의부적·흰안개를 제거합니다. 양쪽 진영의 설치기와 깔려 있는 필드도 없앱니다.",
-        "evidenceHash": "fe2faedd6755f96fb7720fd29def9232b657de1d560d4b1d4937998d34acc1b0",
+        "text": "대상의 회피율을 1랭크 낮춥니다. 대타가 있는 대상의 회피율은 사용자가 틈새포착으로 대타를 무시할 때만 내려갑니다. 회피율이 내려가지 않아도 대상 진영의 벽·신비의부적·흰안개, 양쪽 진영의 설치기와 깔려 있는 필드를 제거합니다.",
+        "evidenceHash": "4a37bb6593d9c5936b28cbf4b370fcd56d04fde599604776a1b5ed81ee3ffcf9",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -5483,10 +5594,10 @@
       "id": "dig",
       "nameKo": "구멍파기",
       "batch": "B05",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "준비 턴의 회피와 지진의 역방향 상호작용을 확인했다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":80,\"accuracy\":100}"
+        "땅속에서는 earthquake 및 magnitude 이외의 공격을 피한다. 해당 기술에 맞으면 피해는 2배이며, magnitude는 현재 카탈로그에 없다."
       ],
       "evidence": [
         {
@@ -5515,22 +5626,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs dig onTryMove, condition",
           "observed": "동일 적용 구현 SHA-256 cc610c053f6f4d2fde44c0da266ffa9b8eb5eac3b6eebff1db6141edefa71790"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs dig.condition.onInvulnerability, onSourceModifyDamage",
+          "observed": "땅속에서는 earthquake 및 magnitude 이외의 공격을 피한다. 해당 기술에 맞으면 피해는 2배이며, magnitude는 현재 카탈로그에 없다."
         }
       ],
-      "description": "첫 턴에 땅속으로 들어가고 다음 턴에 공격합니다.",
+      "description": "첫 턴에 땅속으로 들어가 대부분의 기술을 피하고, 다음 턴에 공격합니다. 땅속에 있을 때 지진에 맞으면 피해가 2배입니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "첫 턴에 땅속으로 들어가고 다음 턴에 공격합니다.",
-        "evidenceHash": "bcce59c5c41e96c3900cf78f319623aba2f3db350622587e9bcc94d35ba5d611",
+        "text": "첫 턴에 땅속으로 들어가 대부분의 기술을 피하고, 다음 턴에 공격합니다. 땅속에 있을 때 지진에 맞으면 피해가 2배입니다.",
+        "evidenceHash": "b03b6d7901dc03563240f214824219ba7d47798189a99a590d95eb91ad441880",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -5544,7 +5664,7 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "30% 발동 후 독·마비·수면 중 하나를 각각 같은 확률로 시도"
+        "엔진의 부가 효과 발동률은 30%이고, 발동하면 독·마비·잠듦 중 하나를 같은 확률로 시도한다. secondaries[0].onHit는 함수 타입으로 정규화했다."
       ],
       "evidence": [
         {
@@ -5554,7 +5674,7 @@
             "gen9championsvgc2026regmd"
           ],
           "ref": "Dex.forFormat(format).moves.get(\"direclaw\") @pkmn/mods@0.11.2 build/champions/index.mjs",
-          "observed": "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":80,\"accuracy\":100,\"secondaries\":[{\"chance\":30,\"onHit\":\"<콜백>\"psn\\\", \\\"par\\\", \\\"slp\\\"]); target.trySetStatus(status, source); }\"}]}"
+          "observed": "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":80,\"accuracy\":100,\"secondaries\":[{\"chance\":30,\"onHit\":\"<콜백>\"}]}"
         },
         {
           "kind": "short_desc",
@@ -5573,6 +5693,15 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs direclaw secondaries.onHit",
           "observed": "30% 발동 후 독·마비·수면 중 하나를 각각 같은 확률로 시도; 동일 적용 구현 SHA-256 22318ec90ff597495a6d8ec29d5600b8ae14dce8c7a723f43e8a44a8e2307420"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs direclaw.secondaries[0].onHit",
+          "observed": "엔진의 부가 효과 발동률은 30%이고, 발동하면 독·마비·잠듦 중 하나를 같은 확률로 시도한다. secondaries[0].onHit는 함수 타입으로 정규화했다."
         }
       ],
       "description": "30% 확률로 대상에게 독·마비·잠듦 중 하나를 무작위로 시도합니다.",
@@ -5583,12 +5712,12 @@
       "status": "verified",
       "review": {
         "text": "30% 확률로 대상에게 독·마비·잠듦 중 하나를 무작위로 시도합니다.",
-        "evidenceHash": "a03ddad8f67666f15effb44b79a3be3245a3655e2f12f13b0de763b136a7381c",
+        "evidenceHash": "8da08ec831488af73ceba9c046941affed7d0f5246ec3589f37b9ff3ea634f1e",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -5706,10 +5835,10 @@
       "id": "dive",
       "nameKo": "다이빙",
       "batch": "B05",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "준비 턴의 회피와 파도타기·바다회오리의 역방향 상호작용이 빠졌다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":80,\"accuracy\":100}"
+        "물속에서 surf·whirlpool에 맞을 수 있고 두 기술의 피해에 2배가 적용된다. 다른 공격의 일반 명중을 막는다."
       ],
       "evidence": [
         {
@@ -5738,22 +5867,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs dive onTryMove, condition",
           "observed": "동일 적용 구현 SHA-256 ab5437779c05ac5a45afe01a3edff6cf965a1ed7b56b737be295ae67dbd7ebc2"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs dive.condition.onInvulnerability, onSourceModifyDamage",
+          "observed": "물속에서 surf·whirlpool에 맞을 수 있고 두 기술의 피해에 2배가 적용된다. 다른 공격의 일반 명중을 막는다."
         }
       ],
-      "description": "첫 턴에 물속으로 들어가고 다음 턴에 공격합니다.",
+      "description": "첫 턴에 물속으로 들어가 대부분의 기술을 피하고, 다음 턴에 공격합니다. 물속에 있을 때 파도타기나 바다회오리에 맞으면 피해가 2배입니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "첫 턴에 물속으로 들어가고 다음 턴에 공격합니다.",
-        "evidenceHash": "226622a90f633ef15c52a95dc07cce334b9a70ce8de0e7ed06e400b5fa090a79",
+        "text": "첫 턴에 물속으로 들어가 대부분의 기술을 피하고, 다음 턴에 공격합니다. 물속에 있을 때 파도타기나 바다회오리에 맞으면 피해가 2배입니다.",
+        "evidenceHash": "c5b004008a782812f77d9e33b138ad90fbeebb9523fca646977970557d396303",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -5923,7 +6061,7 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":120,\"accuracy\":100,\"self\":{\"onHit\":\"<콜백>\"Electric\\\" ? \\\"???\\\" : type)); this.add('-start', pokemon, 'typechange', pokemon.getTypes().join('/'), '[from] move: Double Shock'); }\"}}"
+        "전기타입 사용자만 사용할 수 있고, 성공하면 사용자의 전기타입을 제거한다. self.onHit는 함수 타입으로 정규화했다."
       ],
       "evidence": [
         {
@@ -5933,7 +6071,7 @@
             "gen9championsvgc2026regmd"
           ],
           "ref": "Dex.forFormat(format).moves.get(\"doubleshock\") @pkmn/mods@0.11.2 build/champions/index.mjs",
-          "observed": "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":120,\"accuracy\":100,\"self\":{\"onHit\":\"<콜백>\"Electric\\\" ? \\\"???\\\" : type)); this.add('-start', pokemon, 'typechange', pokemon.getTypes().join('/'), '[from] move: Double Shock'); }\"}}"
+          "observed": "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":120,\"accuracy\":100,\"self\":{\"onHit\":\"<콜백>\"}}"
         },
         {
           "kind": "short_desc",
@@ -5950,8 +6088,8 @@
             "gen9championsbssregmd",
             "gen9championsvgc2026regmd"
           ],
-          "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs doubleshock onTryMove, secondaries.onHit",
-          "observed": "동일 적용 구현 SHA-256 7cb7648479d0c89a36bde97020c324e3258c9ee4645a7e46e7dc290595324f6b"
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs doubleshock.onTryMove, self.onHit",
+          "observed": "전기타입 사용자만 사용할 수 있고, 성공하면 사용자의 전기타입을 제거한다. self.onHit는 함수 타입으로 정규화했다."
         }
       ],
       "description": "전기타입만 사용할 수 있습니다. 성공하면 사용자가 필드에 있는 동안 전기타입이 사라집니다.",
@@ -5962,12 +6100,12 @@
       "status": "verified",
       "review": {
         "text": "전기타입만 사용할 수 있습니다. 성공하면 사용자가 필드에 있는 동안 전기타입이 사라집니다.",
-        "evidenceHash": "9353a119c85a84f803137bce64ee030b6688e9cf06a21b5871a585ecf83f77d3",
+        "evidenceHash": "4317b2d12bf5296dadbedf2fa77d7edc83cdf8ae2ecdfde1e85e985b39a91676",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -6388,10 +6526,10 @@
       "id": "dragonrush",
       "nameKo": "드래곤다이브",
       "batch": "B05",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "작아지기 상태의 명중 및 피해 보정이 빠졌다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":100,\"accuracy\":75,\"secondaries\":[{\"chance\":20,\"volatileStatus\":\"flinch\"}]}"
+        "풀죽음 확률은 20%다. minimize 플래그가 있는 공격은 작아진 대상의 명중 판정을 건너뛰고 피해가 2배가 된다."
       ],
       "evidence": [
         {
@@ -6420,22 +6558,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs dragonrush condition:flinch",
           "observed": "동일 적용 구현 SHA-256 b30020cc6221f8762089f37a00c3cf77a455a9f0b8b6761515740cc954f592ec"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs dragonrush.flags.minimize 및 minimize.condition",
+          "observed": "풀죽음 확률은 20%다. minimize 플래그가 있는 공격은 작아진 대상의 명중 판정을 건너뛰고 피해가 2배가 된다."
         }
       ],
-      "description": "20% 확률로 대상을 풀죽게 합니다.",
+      "description": "20% 확률로 대상을 풀죽게 합니다. 작아진 대상에게는 명중 판정 없이 2배의 피해를 줍니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "20% 확률로 대상을 풀죽게 합니다.",
-        "evidenceHash": "910690a4e1c896c23caa95344ef61f3dbb7c38218df8e10c4962ea73f655e4e2",
+        "text": "20% 확률로 대상을 풀죽게 합니다. 작아진 대상에게는 명중 판정 없이 2배의 피해를 줍니다.",
+        "evidenceHash": "2993054b150183a1510cfbf06dc325ad586282719349bc2135db69280a03d09c",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -7122,7 +7269,7 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Status\",\"basePower\":0,\"accuracy\":true,\"ignoreImmunity\":true,\"volatileStatus\":\"electrify\"}"
+        "대상의 대기 move가 없고 activeTurns가 0이 아닐 때 실패한다. 방금 교체로 들어와 activeTurns가 0인 대상은 이 판정에서 제외되고 타입 변경 상태는 그 턴에만 유지된다."
       ],
       "evidence": [
         {
@@ -7151,22 +7298,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs electrify onTryHit, condition, condition:electrify",
           "observed": "동일 적용 구현 SHA-256 3cfd3166b8879df03c0335f602cd24a71abdbe92bbe6863080a232ebcc50b5a8"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs electrify.onTryHit, condition.onModifyType; @pkmn/sim@0.11.2 build/esm/sim/battle.mjs activeTurns",
+          "observed": "대상의 대기 move가 없고 activeTurns가 0이 아닐 때 실패한다. 방금 교체로 들어와 activeTurns가 0인 대상은 이 판정에서 제외되고 타입 변경 상태는 그 턴에만 유지된다."
         }
       ],
-      "description": "이번 턴에 대상이 사용할 기술을 전기타입으로 바꿉니다. 대상이 이미 행동했다면 실패합니다.",
+      "description": "대상이 이번 턴에 사용할 기술을 전기타입으로 바꿉니다. 막 교체로 들어온 대상이 아니라면, 실행할 기술이 남아 있지 않을 때 실패합니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "이번 턴에 대상이 사용할 기술을 전기타입으로 바꿉니다. 대상이 이미 행동했다면 실패합니다.",
-        "evidenceHash": "59c78c48ef73f9905db5b5a648cb464f584bef59b39b38177410ecba7c177e71",
+        "text": "대상이 이번 턴에 사용할 기술을 전기타입으로 바꿉니다. 막 교체로 들어온 대상이 아니라면, 실행할 기술이 남아 있지 않을 때 실패합니다.",
+        "evidenceHash": "dc39f4f57e838ff1c124542cc34fd7c8cb5bda5501f17cbcbd506e55fa225f64",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -7351,10 +7507,10 @@
       "id": "encore",
       "nameKo": "앙코르",
       "batch": "B06",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "앵콜 적용 및 조기 종료를 좌우하는 마지막 기술과 잔여 PP 조건이 빠졌다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Status\",\"basePower\":0,\"accuracy\":100,\"ignoreImmunity\":true,\"volatileStatus\":\"encore\"}"
+        "대상의 직전 기술을 확인하고 PP가 없거나 재사용 불가 플래그면 실패한다. 행동이 이미 끝나면 적용 턴을 보정하며, 효과 도중 PP가 바닥나면 잔여 효과를 제거한다."
       ],
       "evidence": [
         {
@@ -7383,22 +7539,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs encore condition, condition:encore",
           "observed": "동일 적용 구현 SHA-256 748178873a2504f7bae589b7bb2f6951dce353b7338b4ceb28caa9077c5e1268"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs encore.condition.onStart 및 @pkmn/sim@0.11.2 build/esm/data/moves.mjs encore.condition.onResidual",
+          "observed": "대상의 직전 기술을 확인하고 PP가 없거나 재사용 불가 플래그면 실패한다. 행동이 이미 끝나면 적용 턴을 보정하며, 효과 도중 PP가 바닥나면 잔여 효과를 제거한다."
         }
       ],
-      "description": "대상이 마지막으로 사용한 기술만 3턴 동안 쓰게 합니다.",
+      "description": "대상이 마지막으로 쓴 기술만 3턴 동안 반복하게 합니다. 다시 쓰게 할 수 있는 기술이 없거나 그 기술의 PP가 다 떨어졌으면 실패하며, 지속 중에 PP가 다 떨어지면 효과가 끝납니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "대상이 마지막으로 사용한 기술만 3턴 동안 쓰게 합니다.",
-        "evidenceHash": "1829ddcb7a555b8382a2f14d0347cbfbad985c8120f75d64fbc80541b3c16fe8",
+        "text": "대상이 마지막으로 쓴 기술만 3턴 동안 반복하게 합니다. 다시 쓰게 할 수 있는 기술이 없거나 그 기술의 PP가 다 떨어졌으면 실패하며, 지속 중에 PP가 다 떨어지면 효과가 끝납니다.",
+        "evidenceHash": "4694c9a9c24b63a6b8e57908f47a9b237224de0f59afa9dcab28c8a330bbda6f",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -7412,7 +7577,8 @@
       "action": "revise",
       "changeReason": "대상의 HP가 사용자보다 높아야 피해를 준다는 조건을 명시했다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100,\"damageCallback\":\"damageCallback(pokemon, target) { return target.getUndynamaxedHP() - pokemon.hp; }\"}"
+        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100,\"damageCallback\":\"damageCallback(pokemon, target) { return target.getUndynamaxedHP() - pokemon.hp; }\"}",
+        "대상의 현재 HP가 사용자의 현재 HP보다 높을 때만 성공하며 두 값의 차이가 피해량이다."
       ],
       "evidence": [
         {
@@ -7422,7 +7588,7 @@
             "gen9championsvgc2026regmd"
           ],
           "ref": "Dex.forFormat(format).moves.get(\"endeavor\") @pkmn/mods@0.11.2 build/champions/index.mjs",
-          "observed": "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100,\"damageCallback\":\"damageCallback(pokemon, target) { return target.getUndynamaxedHP() - pokemon.hp; }\"}"
+          "observed": "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100,\"damageCallback\":\"<콜백>\"}"
         },
         {
           "kind": "short_desc",
@@ -7441,6 +7607,15 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs endeavor damageCallback, onTryImmunity",
           "observed": "동일 적용 구현 SHA-256 5eb352ffc66d2cdf9ae66a9fbcd56569d65406b96b63403d990f398ea7cf6cc5"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs endeavor.onTryImmunity, damageCallback",
+          "observed": "대상의 현재 HP가 사용자의 현재 HP보다 높을 때만 성공하며 두 값의 차이가 피해량이다."
         }
       ],
       "description": "대상의 현재 HP가 사용자보다 높을 때만 그 차이만큼 피해를 줍니다.",
@@ -7451,12 +7626,12 @@
       "status": "verified",
       "review": {
         "text": "대상의 현재 HP가 사용자보다 높을 때만 그 차이만큼 피해를 줍니다.",
-        "evidenceHash": "540834cf061595b107e84ee1515436ea5fd3967bd2ac012d0d4e8066cb53b200",
+        "evidenceHash": "33f3bd0af03eccd3f2a707366dbf5afa33af91fa52ead1259250a1f3df2d251f",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -7467,10 +7642,10 @@
       "id": "endure",
       "nameKo": "버티기",
       "batch": "B06",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "버티기의 종료 턴 행동과 방어 계열 연속 성공 판정이 빠졌다.",
       "effects": [
-        "{\"target\":\"self\",\"category\":\"Status\",\"basePower\":0,\"accuracy\":true,\"priority\":4,\"stallingMove\":true,\"ignoreImmunity\":true,\"volatileStatus\":\"endure\"}"
+        "남은 행동이 있어야 하며 StallMove를 통과해야 한다. 성공 시 stall을 적용한다. 해당 턴에 기술로 쓰러질 피해만 HP 1을 남기도록 줄인다."
       ],
       "evidence": [
         {
@@ -7499,22 +7674,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs endure onHit, onPrepareHit, condition, condition:endure",
           "observed": "동일 적용 구현 SHA-256 718edcd1dbf76b39ee6696c6f17719cea544caf567ca1bc6c140e5c0e721b41d"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs endure.onPrepareHit, onHit, condition.onDamage; conditions.mjs stall",
+          "observed": "남은 행동이 있어야 하며 StallMove를 통과해야 한다. 성공 시 stall을 적용한다. 해당 턴에 기술로 쓰러질 피해만 HP 1을 남기도록 줄인다."
         }
       ],
-      "description": "이번 턴에 쓰러질 공격을 받아도 HP를 최소 1 남깁니다.",
+      "description": "이번 턴에 쓰러질 공격을 받아도 HP를 최소 1 남깁니다. 방어 계열 기술로 연속 성공할수록 성공 확률이 낮아지며, 턴에 가장 늦게 행동하면 실패합니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "이번 턴에 쓰러질 공격을 받아도 HP를 최소 1 남깁니다.",
-        "evidenceHash": "88e3ca1814bc6080cfa6078ced980270749fcb54c6747395d461fea2f8eca70c",
+        "text": "이번 턴에 쓰러질 공격을 받아도 HP를 최소 1 남깁니다. 방어 계열 기술로 연속 성공할수록 성공 확률이 낮아지며, 턴에 가장 늦게 행동하면 실패합니다.",
+        "evidenceHash": "88d1e03bcac6829630c3bf2a937ba2d697236635232a0c33ef36f3e9ff63cfc1",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -8393,7 +8577,8 @@
       "action": "keep",
       "changeReason": null,
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Special\",\"basePower\":0,\"accuracy\":100,\"damageCallback\":\"damageCallback(pokemon) { const damage = pokemon.hp; pokemon.faint(); return damage; }\",\"selfdestruct\":\"ifHit\"}"
+        "{\"target\":\"normal\",\"category\":\"Special\",\"basePower\":0,\"accuracy\":100,\"damageCallback\":\"damageCallback(pokemon) { const damage = pokemon.hp; pokemon.faint(); return damage; }\",\"selfdestruct\":\"ifHit\"}",
+        "피해 계산 콜백은 사용자 현재 HP를 저장하고 사용자를 쓰러뜨린 뒤 저장한 값을 피해량으로 반환한다."
       ],
       "evidence": [
         {
@@ -8403,7 +8588,7 @@
             "gen9championsvgc2026regmd"
           ],
           "ref": "Dex.forFormat(format).moves.get(\"finalgambit\") @pkmn/mods@0.11.2 build/champions/index.mjs",
-          "observed": "{\"target\":\"normal\",\"category\":\"Special\",\"basePower\":0,\"accuracy\":100,\"damageCallback\":\"damageCallback(pokemon) { const damage = pokemon.hp; pokemon.faint(); return damage; }\",\"selfdestruct\":\"ifHit\"}"
+          "observed": "{\"target\":\"normal\",\"category\":\"Special\",\"basePower\":0,\"accuracy\":100,\"damageCallback\":\"<콜백>\",\"selfdestruct\":\"ifHit\"}"
         },
         {
           "kind": "short_desc",
@@ -8422,6 +8607,15 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs finalgambit damageCallback",
           "observed": "동일 적용 구현 SHA-256 3e322320e8aac8223b2a2a7045b5dcf925eddfd07a10ea678439b102b4fc752a"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs finalgambit.damageCallback",
+          "observed": "피해 계산 콜백은 사용자 현재 HP를 저장하고 사용자를 쓰러뜨린 뒤 저장한 값을 피해량으로 반환한다."
         }
       ],
       "description": "자신의 현재 HP만큼 피해를 주고 쓰러집니다.",
@@ -8432,12 +8626,12 @@
       "status": "verified",
       "review": {
         "text": "자신의 현재 HP만큼 피해를 주고 쓰러집니다.",
-        "evidenceHash": "f89397dfe4ab0854c8557d912b973a00f48e14f282640e3dc0603a31c2b1b6f8",
+        "evidenceHash": "b4f532b438253dbbaff6821dc36ab3f373e8d53b9bbefb9dc29e4bca5447fd9f",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -8653,10 +8847,10 @@
       "id": "firespin",
       "nameKo": "회오리불꽃",
       "batch": "B07",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "다른 구속 기술과 같은 지속 피해의 최대 HP 기준 및 도구 조건이 빠졌다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Special\",\"basePower\":35,\"accuracy\":85,\"volatileStatus\":\"partiallytrapped\"}"
+        "durationCallback은 초기값 5·6 중 하나이며 끝나는 턴의 잔여 피해 이전에 만료되어 4~5턴 적용된다. 조임밴드가 있으면 divisor는 6, 없으면 8이다."
       ],
       "evidence": [
         {
@@ -8694,22 +8888,40 @@
           ],
           "ref": "Dex.forFormat(format).items.get(item).isNonstandard",
           "observed": "[[\"bindingband\",null],[\"gripclaw\",\"Past\"]]"
+        },
+        {
+          "kind": "fields",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "Dex.forFormat(format).items.get(item).isNonstandard",
+          "observed": "[[\"bindingband\",null],[\"gripclaw\",\"Past\"]]"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/conditions.mjs partiallytrapped; M-D 아이템 정의",
+          "observed": "durationCallback은 초기값 5·6 중 하나이며 끝나는 턴의 잔여 피해 이전에 만료되어 4~5턴 적용된다. 조임밴드가 있으면 divisor는 6, 없으면 8이다."
         }
       ],
-      "description": "대상을 4~5턴 동안 가두고 지속 피해를 줍니다.",
+      "description": "대상을 4~5턴 동안 묶어 일반 교체를 막습니다. 대상이 매 턴 최대 HP의 8분의 1을 잃으며, 사용자가 조임밴드를 지니면 6분의 1을 잃습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "대상을 4~5턴 동안 가두고 지속 피해를 줍니다.",
-        "evidenceHash": "d3e02ea2dcaaad4f3e085f7a91c9b01720185ed41eb3c617015b41acd358f142",
+        "text": "대상을 4~5턴 동안 묶어 일반 교체를 막습니다. 대상이 매 턴 최대 HP의 8분의 1을 잃으며, 사용자가 조임밴드를 지니면 6분의 1을 잃습니다.",
+        "evidenceHash": "137ae5d9e54eefae29d4e523c5cd45e100c5acb7d9344d898b6d9624a75ebf3f",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -9139,10 +9351,10 @@
       "id": "fling",
       "nameKo": "내던지기",
       "batch": "B08",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "물건의 소모·추가 효과 및 던질 수 없는 경우의 실패 조건이 빠졌다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100}"
+        "던질 수 있는 아이템인지 검사한 뒤 basePower와 물건의 부가 효과를 지정한다. 던지기 상태의 onUpdate가 아이템을 소모한다."
       ],
       "evidence": [
         {
@@ -9171,22 +9383,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs fling onPrepareHit, condition",
           "observed": "동일 적용 구현 SHA-256 8a34aac2b6b0a06e3c5df996d90cd5fe05dcae7cf9314131007164f6214e1642"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs fling.onPrepareHit, condition.onUpdate",
+          "observed": "던질 수 있는 아이템인지 검사한 뒤 basePower와 물건의 부가 효과를 지정한다. 던지기 상태의 onUpdate가 아이템을 소모한다."
         }
       ],
-      "description": "지닌물건을 던져 공격합니다. 위력은 물건에 따라 달라집니다.",
+      "description": "지닌물건을 던져 공격합니다. 던진 물건을 소모하며, 물건에 따라 위력과 추가 효과가 달라집니다. 던질 수 있는 물건이 없으면 실패합니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "지닌물건을 던져 공격합니다. 위력은 물건에 따라 달라집니다.",
-        "evidenceHash": "f3efba9b348c692d64d19508da358f72d4195c81fe0dc22fb54edb5526c74a44",
+        "text": "지닌물건을 던져 공격합니다. 던진 물건을 소모하며, 물건에 따라 위력과 추가 효과가 달라집니다. 던질 수 있는 물건이 없으면 실패합니다.",
+        "evidenceHash": "212bcc767bdd72c984a957b85f9cc7c9d5b871a08cfee0c88baf16f31f140de4",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -9295,10 +9516,10 @@
       "id": "fly",
       "nameKo": "공중날기",
       "batch": "B08",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "준비 턴에 피하는 효과와 M-D 카탈로그 내 명중 예외가 빠졌다.",
       "effects": [
-        "{\"target\":\"any\",\"category\":\"Physical\",\"basePower\":90,\"accuracy\":95}"
+        "명중을 허용하는 코드 목록에서 M-D 도감에 등록된 기술은 thunder, hurricane, smackdown이다."
       ],
       "evidence": [
         {
@@ -9327,22 +9548,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs fly onTryMove, condition",
           "observed": "동일 적용 구현 SHA-256 85207dc18672ffaca891410b288b47e2ecee85eae7ebbab3525271f72b828e37"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs fly.condition.onInvulnerability; M-D 카탈로그",
+          "observed": "명중을 허용하는 코드 목록에서 M-D 도감에 등록된 기술은 thunder, hurricane, smackdown이다."
         }
       ],
-      "description": "첫 턴에 날아오르고 다음 턴에 공격합니다.",
+      "description": "첫 턴에 날아올라 대부분의 기술을 피하고, 다음 턴에 공격합니다. 공중에 있어도 번개·폭풍·떨어뜨리기에는 맞을 수 있습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "첫 턴에 날아오르고 다음 턴에 공격합니다.",
-        "evidenceHash": "c9e94e8637f5de749988ec93a3c6658ac2fae422a030935473fc0c535cbf1f88",
+        "text": "첫 턴에 날아올라 대부분의 기술을 피하고, 다음 턴에 공격합니다. 공중에 있어도 번개·폭풍·떨어뜨리기에는 맞을 수 있습니다.",
+        "evidenceHash": "bd2fa6c2e0b0298674956b7004e8c5186e36d81b7f4b4a47cbb92996b8a38d4a",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -9356,7 +9586,8 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "{\"target\":\"any\",\"category\":\"Physical\",\"basePower\":100,\"accuracy\":95}"
+        "{\"target\":\"any\",\"category\":\"Physical\",\"basePower\":100,\"accuracy\":95}",
+        "작아진 대상의 명중 판정을 건너뛰고 피해를 2배로 하는 기존 설명을 확인했다."
       ],
       "evidence": [
         {
@@ -9385,6 +9616,15 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs flyingpress onEffectiveness",
           "observed": "동일 적용 구현 SHA-256 701371f9719fcf9fceb6f973fd2c7704f5e029b37f4052f46d335dcd84496d51"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs flyingpress.flags.minimize 및 minimize.condition",
+          "observed": "작아진 대상의 명중 판정을 건너뛰고 피해를 2배로 하는 기존 설명을 확인했다."
         }
       ],
       "description": "격투와 비행 두 타입의 상성을 함께 적용합니다. 작아지기를 쓴 대상에게는 명중 판정 없이 2배의 피해를 줍니다.",
@@ -9395,12 +9635,12 @@
       "status": "verified",
       "review": {
         "text": "격투와 비행 두 타입의 상성을 함께 적용합니다. 작아지기를 쓴 대상에게는 명중 판정 없이 2배의 피해를 줍니다.",
-        "evidenceHash": "11555ecb520c2452d25eb89863c6131bd31f53d6be27296ae740557e4f924ce1",
+        "evidenceHash": "50175ba0de4f3ea9a6ea7e95b9eb74f5468793b9c18308b5e1fb620c4390911d",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -9518,10 +9758,10 @@
       "id": "focuspunch",
       "nameKo": "힘껏펀치",
       "batch": "B08",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "피해 전반이 아니라 자신에게 맞은 공격 기술이 집중을 끊고, 대타는 이 판정을 받지 않는다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":150,\"accuracy\":100,\"priority\":-3}"
+        "focuspunch 상태는 직접 도달한 변화 기술 이외의 onHit에서만 lostFocus를 기록한다. 대타가 받으면 사용자에게 해당 onHit가 도달하지 않는다."
       ],
       "evidence": [
         {
@@ -9550,22 +9790,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs focuspunch beforeMoveCallback, priorityChargeCallback, condition",
           "observed": "동일 적용 구현 SHA-256 76eb8b84bd7c22d09a24ab3f5ed525c81958f2d35f17d037e5c31f43242daee6"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs focuspunch.beforeMoveCallback, condition.onHit 및 substitute.condition.onTryPrimaryHit",
+          "observed": "focuspunch 상태는 직접 도달한 변화 기술 이외의 onHit에서만 lostFocus를 기록한다. 대타가 받으면 사용자에게 해당 onHit가 도달하지 않는다."
         }
       ],
-      "description": "공격하기 전에 피해를 입으면 실패합니다.",
+      "description": "기술을 쓰기 전에 사용자에게 공격 기술이 직접 맞으면 집중이 풀려 실패합니다. 대타가 대신 맞으면 집중이 풀리지 않습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "공격하기 전에 피해를 입으면 실패합니다.",
-        "evidenceHash": "cdf012e1719cdf8d60f3435492da015443a2471d05e59e5e7fd375ceecdc5bf8",
+        "text": "기술을 쓰기 전에 사용자에게 공격 기술이 직접 맞으면 집중이 풀려 실패합니다. 대타가 대신 맞으면 집중이 풀리지 않습니다.",
+        "evidenceHash": "c8786cc174ee88791cb39a209c9da809cf5a8086e230077620bfe1326b3d5468",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -10343,10 +10592,10 @@
       "id": "grassyglide",
       "nameKo": "그래스슬라이더",
       "batch": "B09",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "필드가 존재해도 사용자에게 접지 조건이 필요하다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":55,\"accuracy\":100}"
+        "grassyterrain이 적용되고 source.isGrounded()일 때만 priority + 1을 반환한다."
       ],
       "evidence": [
         {
@@ -10375,22 +10624,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs grassyglide onModifyPriority",
           "observed": "동일 적용 구현 SHA-256 01142583dd41c969e99decc0fe3a318d659cae2e03f5ddf8c056e8e34a762573"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs grassyglide.onModifyPriority",
+          "observed": "grassyterrain이 적용되고 source.isGrounded()일 때만 priority + 1을 반환한다."
         }
       ],
-      "description": "사용자가 그래스필드에 있으면 선공 우선도가 1 올라갑니다.",
+      "description": "그래스필드가 깔려 있고 사용자가 땅에 닿아 있으면 기술의 우선도가 1 올라갑니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "사용자가 그래스필드에 있으면 선공 우선도가 1 올라갑니다.",
-        "evidenceHash": "7c30c48b0152bed61a2360480f8c6bb886db4da1cdab8fc4fcaa4aa5214177ad",
+        "text": "그래스필드가 깔려 있고 사용자가 땅에 닿아 있으면 기술의 우선도가 1 올라갑니다.",
+        "evidenceHash": "9fc93505f1967024b1ff3ac88d12f697d588d082b15932d99ea9869fd3c4f685",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -11351,10 +11609,10 @@
       "id": "heatcrash",
       "nameKo": "히트스탬프",
       "batch": "B10",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "무게 기반 위력과 별도로 적용되는 작아지기 상태의 명중 및 피해 보정이 빠졌다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100}"
+        "무게 비율에 따라 위력이 40·60·80·100·120이다. 작아진 대상에게는 명중 판정을 건너뛰고 계산한 피해에 2배를 적용한다."
       ],
       "evidence": [
         {
@@ -11383,22 +11641,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs heatcrash basePowerCallback, onTryHit",
           "observed": "동일 적용 구현 SHA-256 cb2d1b8b1b4d8a11fc7308752b72bfb7a075d194fed82d274f9c7c330656d6bf"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs heatcrash.basePowerCallback, flags.minimize 및 minimize.condition",
+          "observed": "무게 비율에 따라 위력이 40·60·80·100·120이다. 작아진 대상에게는 명중 판정을 건너뛰고 계산한 피해에 2배를 적용한다."
         }
       ],
-      "description": "사용자가 대상보다 무거울수록 위력이 높아집니다.",
+      "description": "사용자가 대상보다 무거울수록 위력이 높아집니다. 작아진 대상에게는 명중 판정 없이 2배의 피해를 줍니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "사용자가 대상보다 무거울수록 위력이 높아집니다.",
-        "evidenceHash": "90e302b7916b9000311f6f843e4af7d6634e0698f454c79566ce43686a49c240",
+        "text": "사용자가 대상보다 무거울수록 위력이 높아집니다. 작아진 대상에게는 명중 판정 없이 2배의 피해를 줍니다.",
+        "evidenceHash": "a51b89a4b82a3a82ac09a399d0a44e9760f108fe4c1b161cbbfee6dd4a4e9af7",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -11458,10 +11725,10 @@
       "id": "heavyslam",
       "nameKo": "헤비봄버",
       "batch": "B10",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "무게 기반 위력과 별도로 적용되는 작아지기 상태의 명중 및 피해 보정이 빠졌다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100}"
+        "무게 비율에 따라 위력이 40·60·80·100·120이다. 작아진 대상에게는 명중 판정을 건너뛰고 계산한 피해에 2배를 적용한다."
       ],
       "evidence": [
         {
@@ -11490,22 +11757,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs heavyslam basePowerCallback, onTryHit",
           "observed": "동일 적용 구현 SHA-256 cb2d1b8b1b4d8a11fc7308752b72bfb7a075d194fed82d274f9c7c330656d6bf"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs heavyslam.basePowerCallback, flags.minimize 및 minimize.condition",
+          "observed": "무게 비율에 따라 위력이 40·60·80·100·120이다. 작아진 대상에게는 명중 판정을 건너뛰고 계산한 피해에 2배를 적용한다."
         }
       ],
-      "description": "사용자가 대상보다 무거울수록 위력이 높아집니다.",
+      "description": "사용자가 대상보다 무거울수록 위력이 높아집니다. 작아진 대상에게는 명중 판정 없이 2배의 피해를 줍니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "사용자가 대상보다 무거울수록 위력이 높아집니다.",
-        "evidenceHash": "3855968b7132df5e41f4c9a5ddfde3c06c5735fe63da44bf3a2330494d5262b2",
+        "text": "사용자가 대상보다 무거울수록 위력이 높아집니다. 작아진 대상에게는 명중 판정 없이 2배의 피해를 줍니다.",
+        "evidenceHash": "5719c6c799df3dfd307911072c2a1185809a0f4c48282f9c5c02dfc0b5c5b850",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -11886,10 +12162,10 @@
       "id": "hurricane",
       "nameKo": "폭풍",
       "batch": "B10",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "비 외의 쾌청과 공중 회피에 대한 예외가 빠졌다.",
       "effects": [
-        "{\"target\":\"any\",\"category\":\"Special\",\"basePower\":110,\"accuracy\":70,\"secondaries\":[{\"chance\":30,\"volatileStatus\":\"confusion\"}]}"
+        "대상의 유효 날씨에 따라 비에서는 accuracy=true, 쾌청에서는 accuracy=50이다. fly·bounce 상태는 폭풍의 명중을 허용한다."
       ],
       "evidence": [
         {
@@ -11918,22 +12194,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs hurricane onModifyMove, condition:confusion",
           "observed": "동일 적용 구현 SHA-256 74b4a3503b99c035e453aec541675c011b866b94b5ae433f6e1f7d1cfb0e9d67"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs hurricane.onModifyMove 및 fly·bounce.condition",
+          "observed": "대상의 유효 날씨에 따라 비에서는 accuracy=true, 쾌청에서는 accuracy=50이다. fly·bounce 상태는 폭풍의 명중을 허용한다."
         }
       ],
-      "description": "30% 확률로 대상을 혼란에 빠뜨립니다. 비가 오면 명중 판정 없이 적중합니다.",
+      "description": "30% 확률로 대상을 혼란에 빠뜨립니다. 대상에게 비가 적용되면 명중 판정 없이 맞고, 강한 햇살이 적용되면 명중률은 50%가 됩니다. 공중날기나 뛰어오르기로 떠 있는 대상에게도 맞을 수 있습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "30% 확률로 대상을 혼란에 빠뜨립니다. 비가 오면 명중 판정 없이 적중합니다.",
-        "evidenceHash": "2f851b54b2f64488d4858a72ba10d051489174d0fd78d9efa46135155c5638c4",
+        "text": "30% 확률로 대상을 혼란에 빠뜨립니다. 대상에게 비가 적용되면 명중 판정 없이 맞고, 강한 햇살이 적용되면 명중률은 50%가 됩니다. 공중날기나 뛰어오르기로 떠 있는 대상에게도 맞을 수 있습니다.",
+        "evidenceHash": "7debf9f2dd5c9cad6d7a46ab1659a54e8bddc0425048701615cb4026666ff503",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -12462,9 +12747,9 @@
       "nameKo": "아이스스피너",
       "batch": "B11",
       "action": "revise",
-      "changeReason": "필드 효과가 날씨·벽 등을 포함하는 것으로 읽힐 수 있었다.",
+      "changeReason": "필드 효과가 날씨·벽 등을 포함하는 것으로 읽힐 수 있었다. 대타에 명중했을 때 사용자 생존 조건이 빠졌다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":80,\"accuracy\":100}"
+        "본체에 맞은 뒤 필드를 제거하며, 대타에 맞은 뒤의 분기에는 source.hp 조건이 있다."
       ],
       "evidence": [
         {
@@ -12493,22 +12778,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs icespinner onAfterHit, onAfterSubDamage",
           "observed": "동일 적용 구현 SHA-256 b459baa6da4e20287e8ab5810f9b099892f3d3d3ecab064b5be8e94ad68419b1"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs icespinner.onAfterHit, onAfterSubDamage",
+          "observed": "본체에 맞은 뒤 필드를 제거하며, 대타에 맞은 뒤의 분기에는 source.hp 조건이 있다."
         }
       ],
-      "description": "공격이 명중하면 일렉트릭필드·그래스필드·미스트필드·사이코필드를 없앱니다.",
+      "description": "공격이 명중하면 일렉트릭필드·그래스필드·미스트필드·사이코필드를 없앱니다. 대타에 맞으면 사용자가 살아 있을 때 필드를 없앱니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "공격이 명중하면 일렉트릭필드·그래스필드·미스트필드·사이코필드를 없앱니다.",
-        "evidenceHash": "f25927731e25e9c9b39f058a4d190e7e92a51f0426c71f5ce11e4c9753782663",
+        "text": "공격이 명중하면 일렉트릭필드·그래스필드·미스트필드·사이코필드를 없앱니다. 대타에 맞으면 사용자가 살아 있을 때 필드를 없앱니다.",
+        "evidenceHash": "a10282d971a59ebb25fa03ce16492036adfe582d34be821dafe6259ee7825119",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -13345,9 +13639,9 @@
       "nameKo": "탁쳐서떨구기",
       "batch": "B11",
       "action": "revise",
-      "changeReason": "1.5배를 적용하는 대상은 최종 피해가 아닌 기술 위력이다.",
+      "changeReason": "1.5배를 적용하는 대상은 최종 피해가 아닌 기술 위력이다. 위력 보정과 도구를 실제로 제거하는 조건이 다르며 대타·점착 분기에서 결과가 갈린다.",
       "effects": [
-        "대상 아이템의 제거 가능 여부 검사 후 위력 ×1.5, onAfterHit에서 제거 시도"
+        "아이템 자체의 TakeItem 검사와 실제 물건 제거를 분리한다. 방어 측 대타의 AfterSubDamage 분기에서는 제거가 없고, 특성의 TakeItem 거부도 실제 제거에 적용된다."
       ],
       "evidence": [
         {
@@ -13376,22 +13670,40 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs knockoff onAfterHit, onBasePower",
           "observed": "대상 아이템의 제거 가능 여부 검사 후 위력 ×1.5, onAfterHit에서 제거 시도; 동일 적용 구현 SHA-256 ac68890c981d75dc99b28c52c94a540053fccca4c959db5941682e1105ec8098"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs knockoff.onBasePower, onAfterHit, substitute.condition.onTryPrimaryHit; abilities.mjs stickyhold; @pkmn/sim@0.11.2 build/esm/sim/pokemon.mjs takeItem",
+          "observed": "아이템 자체의 TakeItem 검사와 실제 물건 제거를 분리한다. 방어 측 대타의 AfterSubDamage 분기에서는 제거가 없고, 특성의 TakeItem 거부도 실제 제거에 적용된다."
+        },
+        {
+          "kind": "replay",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "seed 1,2,3,4. 블래키(탁쳐서떨구기) 대 먹다남은음식 트리토돈. 일반 특성, 점착, 대타로 대조.",
+          "observed": "일반과 점착의 피해가 같은 조건에서 일반은 물건을 잃고 점착은 유지했다. 대타로 받았을 때에도 본체가 물건을 유지했다."
         }
       ],
-      "description": "대상이 제거할 수 있는 지닌물건을 들고 있으면 위력이 1.5배가 되고, 공격 후 그 물건을 떨어뜨리게 합니다.",
+      "description": "대상이 떨어뜨릴 수 있는 지닌물건을 들고 있으면 위력이 1.5배가 되고, 공격 후 물건을 떨어뜨리게 합니다. 대타에 막히거나 점착 특성이 물건을 지키면 위력은 오를 수 있어도 물건은 떨어뜨리지 못합니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "대상이 제거할 수 있는 지닌물건을 들고 있으면 위력이 1.5배가 되고, 공격 후 그 물건을 떨어뜨리게 합니다.",
-        "evidenceHash": "ea4cb751b4c10e3990b1ce42de8bb421fd07dc316e69a45a4a0516fe789ec31f",
+        "text": "대상이 떨어뜨릴 수 있는 지닌물건을 들고 있으면 위력이 1.5배가 되고, 공격 후 물건을 떨어뜨리게 합니다. 대타에 막히거나 점착 특성이 물건을 지키면 위력은 오를 수 있어도 물건은 떨어뜨리지 못합니다.",
+        "evidenceHash": "38ffcbd8fde600d976945a428eec746441a53b5c30b91b2f5316d1a5b6b0c957",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -13978,9 +14290,9 @@
       "nameKo": "빛의장막",
       "batch": "B12",
       "action": "revise",
-      "changeReason": "빛의점토 효과 및 단식과 복식의 피해 감소 차이가 빠졌다.",
+      "changeReason": "빛의점토 효과 및 단식과 복식의 피해 감소 차이가 빠졌다. 급소와 별개로 공격의 틈새포착이 벽을 무시하는 조건이 빠졌다.",
       "effects": [
-        "{\"target\":\"allySide\",\"category\":\"Status\",\"basePower\":0,\"accuracy\":true,\"ignoreImmunity\":true,\"sideCondition\":\"lightscreen\"}"
+        "특수 기술이고 급소 및 infiltrates가 아니면 단식 0.5, 복식 2732/4096의 피해 계수를 적용한다."
       ],
       "evidence": [
         {
@@ -14018,22 +14330,31 @@
           ],
           "ref": "Dex.forFormat(format).items.get(item).isNonstandard",
           "observed": "[[\"lightclay\",null]]"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs lightscreen.condition.onAnyModifyDamage; abilities.mjs infiltrator",
+          "observed": "특수 기술이고 급소 및 infiltrates가 아니면 단식 0.5, 복식 2732/4096의 피해 계수를 적용한다."
         }
       ],
-      "description": "5턴 동안 아군이 받는 특수 공격 피해를 단식에서 절반, 복식에서 약 3분의 2로 줄입니다. 급소에는 적용되지 않으며 빛의점토를 지니면 8턴 지속됩니다.",
+      "description": "5턴 동안 아군이 받는 특수 공격 피해를 단식에서 절반, 복식에서 약 3분의 2로 줄입니다. 급소나 틈새포착을 통한 공격에는 적용되지 않으며, 빛의점토를 지니면 8턴 지속됩니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "5턴 동안 아군이 받는 특수 공격 피해를 단식에서 절반, 복식에서 약 3분의 2로 줄입니다. 급소에는 적용되지 않으며 빛의점토를 지니면 8턴 지속됩니다.",
-        "evidenceHash": "e6cf2f0c2fb7cacb795be5cac57f43af10dad99483620590280593959e8fba42",
+        "text": "5턴 동안 아군이 받는 특수 공격 피해를 단식에서 절반, 복식에서 약 3분의 2로 줄입니다. 급소나 틈새포착을 통한 공격에는 적용되지 않으며, 빛의점토를 지니면 8턴 지속됩니다.",
+        "evidenceHash": "b7e05257da3914fb3a24ce87ae7dfa1cb2e5c38aea6ce71392f3f98debe55efd",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -15068,7 +15389,8 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "이번 턴 마지막으로 맞은 물리·특수 타격 피해 ×1.5. 연속 기술의 마지막 타격만 집계"
+        "이번 턴 마지막으로 맞은 물리·특수 타격 피해 ×1.5. 연속 기술의 마지막 타격만 집계",
+        "이번 턴에 피해를 준 마지막 상대의 기록으로 대상을 지정하고 기록의 피해량에 1.5를 곱한다."
       ],
       "evidence": [
         {
@@ -15078,7 +15400,7 @@
             "gen9championsvgc2026regmd"
           ],
           "ref": "Dex.forFormat(format).moves.get(\"metalburst\") @pkmn/mods@0.11.2 build/champions/index.mjs",
-          "observed": "{\"target\":\"scripted\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100,\"damageCallback\":\"damageCallback(pokemon) { const lastDamagedBy = pokemon.getLastDamagedBy(true); if (lastDamagedBy !== undefined) { return (lastDamagedBy.damage * 1.5) || 1; } return 0; }\"}"
+          "observed": "{\"target\":\"scripted\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":100,\"damageCallback\":\"<콜백>\"}"
         },
         {
           "kind": "short_desc",
@@ -15097,6 +15419,15 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs metalburst damageCallback, onModifyTarget, onTry",
           "observed": "이번 턴 마지막으로 맞은 물리·특수 타격 피해 ×1.5. 연속 기술의 마지막 타격만 집계; 동일 적용 구현 SHA-256 515c09aff8f9ef0ccad969b1d191088681a298e8dfacf335d874b4a384bd3f1a"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs metalburst.onTry, onModifyTarget, damageCallback; @pkmn/sim@0.11.2 build/esm/sim/pokemon.mjs getLastDamagedBy",
+          "observed": "이번 턴에 피해를 준 마지막 상대의 기록으로 대상을 지정하고 기록의 피해량에 1.5를 곱한다."
         }
       ],
       "description": "이번 턴에 마지막으로 자신을 물리·특수 공격한 상대에게 받은 피해의 1.5배를 돌려줍니다. 연속 공격은 마지막 타격만 계산하며, 공격받지 않았으면 실패합니다.",
@@ -15107,12 +15438,12 @@
       "status": "verified",
       "review": {
         "text": "이번 턴에 마지막으로 자신을 물리·특수 공격한 상대에게 받은 피해의 1.5배를 돌려줍니다. 연속 공격은 마지막 타격만 계산하며, 공격받지 않았으면 실패합니다.",
-        "evidenceHash": "6a1dad6d0ea5155e3044ac059a87bddce705747fd7c0b54812ff4f046549c30a",
+        "evidenceHash": "69385f7ee04d12772d6c272b7d91507e1cfda8ee0c2ced24edf90f2796d28fcc",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -15233,9 +15564,19 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "1턴 특수공격 +1 및 충전, 2턴 공격. 파워풀허브는 두 M-D 정의에서 Past"
+        "1턴 특수공격 +1 및 충전, 2턴 공격. 파워풀허브는 두 M-D 정의에서 Past",
+        "첫 턴 특수공격 +1 후 충전, 두 번째 턴에 공격한다. 파워풀허브는 두 형식에서 Past라서 현행 카탈로그에서 적용할 수 없다."
       ],
       "evidence": [
+        {
+          "kind": "fields",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "Dex.forFormat(format).moves.get(\"meteorbeam\")",
+          "observed": "{\"target\":\"normal\",\"category\":\"Special\",\"basePower\":120,\"accuracy\":90,\"onTryMove\":\"<콜백>\"}"
+        },
         {
           "kind": "callback",
           "formats": [
@@ -15260,8 +15601,8 @@
             "gen9championsbssregmd",
             "gen9championsvgc2026regmd"
           ],
-          "ref": "Dex.forFormat(...).items.get(\"powerherb\").isNonstandard",
-          "observed": "Past"
+          "ref": "Dex.forFormat(format).items.get(item).isNonstandard",
+          "observed": "[[\"powerherb\",\"Past\"]]"
         },
         {
           "kind": "replay",
@@ -15270,6 +15611,15 @@
           ],
           "ref": "seed 1,2,3,4; 기본 fixture 선봉 리자몽(메테오빔, 도구 없음) 대 거북왕(철벽, 도구 없음); team 123 양쪽; move 1 양쪽, 2턴",
           "observed": "1턴 -prepare 및 -boost spa 1. 2턴 Meteor Beam [from] lockedmove"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs meteorbeam.onTryMove; M-D powerherb 아이템 정의",
+          "observed": "첫 턴 특수공격 +1 후 충전, 두 번째 턴에 공격한다. 파워풀허브는 두 형식에서 Past라서 현행 카탈로그에서 적용할 수 없다."
         }
       ],
       "description": "첫 턴에 사용자의 특수공격을 1랭크 올리고 힘을 모읍니다. 다음 턴에 공격합니다.",
@@ -15280,12 +15630,12 @@
       "status": "verified",
       "review": {
         "text": "첫 턴에 사용자의 특수공격을 1랭크 올리고 힘을 모읍니다. 다음 턴에 공격합니다.",
-        "evidenceHash": "6ed503d7a123daf5f77930df94845f81d63651c78ae88db966176c290f64d2a3",
+        "evidenceHash": "37704bc651eea92b4f9ff71c9534d999381fa680631123810eb5bdba3f24ae6c",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-pilot-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -15397,7 +15747,7 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "{\"target\":\"self\",\"category\":\"Status\",\"basePower\":0,\"accuracy\":true,\"boosts\":{\"evasion\":2},\"ignoreImmunity\":true,\"volatileStatus\":\"minimize\"}"
+        "작아지기는 회피율을 2랭크 올린다. M-D 카탈로그에서 minimize 플래그가 있는 기술은 bodyslam, dragonrush, heatcrash, heavyslam, flyingpress, supercellslam 6개다. 해당 상태에서 명중 판정을 건너뛰고 피해 배율 2가 적용된다."
       ],
       "evidence": [
         {
@@ -15426,22 +15776,40 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs minimize condition, condition:minimize",
           "observed": "동일 적용 구현 SHA-256 b9d554cd07475a8cab2e1bb04f87cb8ade9adb1523ad3751ce6ced26e8298207"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs minimize.condition.onAccuracy, onSourceModifyDamage 및 카탈로그 기술 전체의 flags.minimize",
+          "observed": "작아지기는 회피율을 2랭크 올린다. M-D 카탈로그에서 minimize 플래그가 있는 기술은 bodyslam, dragonrush, heatcrash, heavyslam, flyingpress, supercellslam 6개다. 해당 상태에서 명중 판정을 건너뛰고 피해 배율 2가 적용된다."
+        },
+        {
+          "kind": "replay",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "두 형식의 카탈로그 520개에서 flags.minimize를 역조회하고 minimize 상태의 명중·피해 콜백을 호출. 몸통박치기는 대조군.",
+          "observed": "대상 기술 6개의 명중 콜백이 true, 피해 계수가 2였다. 몸통박치기의 명중 판정값은 그대로였다."
         }
       ],
-      "description": "사용자의 회피율을 2랭크 올립니다. 일부 기술에는 명중 판정 없이 2배의 피해를 받습니다.",
+      "description": "사용자의 회피율을 2랭크 올립니다. 작아진 동안 누르기·드래곤다이브·히트스탬프·헤비봄버·플라잉프레스·썬더다이브는 명중 판정 없이 맞으며 피해가 2배가 됩니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "사용자의 회피율을 2랭크 올립니다. 일부 기술에는 명중 판정 없이 2배의 피해를 받습니다.",
-        "evidenceHash": "7e7ebe76a10c09f0b82439fe48061246d3209933c760abad1ce5ede21479ae7e",
+        "text": "사용자의 회피율을 2랭크 올립니다. 작아진 동안 누르기·드래곤다이브·히트스탬프·헤비봄버·플라잉프레스·썬더다이브는 명중 판정 없이 맞으며 피해가 2배가 됩니다.",
+        "evidenceHash": "557c09559a4dcf69aff6ce3147df061dbb1bfb52f3f42dce8f93a9f5f258d5ad",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -15455,7 +15823,8 @@
       "action": "keep",
       "changeReason": null,
       "effects": [
-        "{\"target\":\"scripted\",\"category\":\"Special\",\"basePower\":0,\"accuracy\":100,\"priority\":-5,\"damageCallback\":\"damageCallback(pokemon) { if (!pokemon.volatiles['mirrorcoat']) return 0; return pokemon.volatiles['mirrorcoat'].damage || 1; }\"}"
+        "{\"target\":\"scripted\",\"category\":\"Special\",\"basePower\":0,\"accuracy\":100,\"priority\":-5,\"damageCallback\":\"damageCallback(pokemon) { if (!pokemon.volatiles['mirrorcoat']) return 0; return pokemon.volatiles['mirrorcoat'].damage || 1; }\"}",
+        "이번 턴의 적격 특수 공격 기록에서 피해의 2배를 설정하며 기록이 없으면 실패한다. 구조화된 필드에는 함수 타입을 기록했다."
       ],
       "evidence": [
         {
@@ -15465,7 +15834,7 @@
             "gen9championsvgc2026regmd"
           ],
           "ref": "Dex.forFormat(format).moves.get(\"mirrorcoat\") @pkmn/mods@0.11.2 build/champions/index.mjs",
-          "observed": "{\"target\":\"scripted\",\"category\":\"Special\",\"basePower\":0,\"accuracy\":100,\"priority\":-5,\"damageCallback\":\"damageCallback(pokemon) { if (!pokemon.volatiles['mirrorcoat']) return 0; return pokemon.volatiles['mirrorcoat'].damage || 1; }\"}"
+          "observed": "{\"target\":\"scripted\",\"category\":\"Special\",\"basePower\":0,\"accuracy\":100,\"priority\":-5,\"damageCallback\":\"<콜백>\"}"
         },
         {
           "kind": "short_desc",
@@ -15484,6 +15853,15 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs mirrorcoat beforeTurnCallback, damageCallback, onTry, condition",
           "observed": "동일 적용 구현 SHA-256 0c1648a4cf6d84626547291ebba9b9ce6db585e1731c2025389e4d507671080b"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs mirrorcoat.damageCallback, condition.onDamagingHit",
+          "observed": "이번 턴의 적격 특수 공격 기록에서 피해의 2배를 설정하며 기록이 없으면 실패한다. 구조화된 필드에는 함수 타입을 기록했다."
         }
       ],
       "description": "같은 턴에 받은 특수 공격 피해의 2배를 되돌려줍니다.",
@@ -15494,12 +15872,12 @@
       "status": "verified",
       "review": {
         "text": "같은 턴에 받은 특수 공격 피해의 2배를 되돌려줍니다.",
-        "evidenceHash": "a627e9cc6aae0f4ee13487f5a03e5bec87f092b45257825defc4d4c9ef7d9e31",
+        "evidenceHash": "6b654b3a95cabf46f464966298111942d4ec3dc38cd88915eb4054c7d2379f7d",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -15870,7 +16248,7 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "{\"target\":\"allAdjacentFoes\",\"category\":\"Physical\",\"basePower\":30,\"accuracy\":100,\"secondaries\":[{\"chance\":100,\"status\":\"psn\"}]}"
+        "대상 독은 일반 부가 효과다. 대타 타격 시 해당 부가 효과를 처리하지 않으며, 사용자가 살아 있으면 제거 콜백을 실행한다. hasSheerForce면 제거 및 독 부가 효과가 억제된다."
       ],
       "evidence": [
         {
@@ -15899,22 +16277,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs mortalspin onAfterHit, onAfterSubDamage",
           "observed": "동일 적용 구현 SHA-256 843d1269b01c57714237cbbc174d8176416696b4907ee0d7593dad2886b47070"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs mortalspin.secondaries, onAfterHit, onAfterSubDamage; substitute.condition.onTryPrimaryHit; abilities.mjs sheerforce",
+          "observed": "대상 독은 일반 부가 효과다. 대타 타격 시 해당 부가 효과를 처리하지 않으며, 사용자가 살아 있으면 제거 콜백을 실행한다. hasSheerForce면 제거 및 독 부가 효과가 억제된다."
         }
       ],
-      "description": "인접한 상대들을 독에 걸리게 하고, 사용자가 생존하면 자신을 묶는 효과와 씨뿌리기를 풀고 아군 진영의 설치기를 제거합니다.",
+      "description": "명중한 인접 상대를 독에 걸리게 합니다. 대타에 막히면 본체는 독에 걸리지 않습니다. 본체에 맞거나 대타에 맞힌 뒤 사용자가 살아 있으면 자신의 묶임·씨뿌리기와 아군 진영의 설치기를 제거합니다. 우격다짐의 적용을 받으면 추가 효과가 발동하지 않습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "인접한 상대들을 독에 걸리게 하고, 사용자가 생존하면 자신을 묶는 효과와 씨뿌리기를 풀고 아군 진영의 설치기를 제거합니다.",
-        "evidenceHash": "f3c71c79565d8012c772d2e3c736b4ff7a8c11d5b5d1942b077937d90c34ba05",
+        "text": "명중한 인접 상대를 독에 걸리게 합니다. 대타에 막히면 본체는 독에 걸리지 않습니다. 본체에 맞거나 대타에 맞힌 뒤 사용자가 살아 있으면 자신의 묶임·씨뿌리기와 아군 진영의 설치기를 제거합니다. 우격다짐의 적용을 받으면 추가 효과가 발동하지 않습니다.",
+        "evidenceHash": "2abec9f872f081213faf97ebe0537bf0b272b7b71d33757f58c1096db89fd6fb",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -16913,7 +17300,7 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Status\",\"basePower\":0,\"accuracy\":100,\"selfSwitch\":true,\"ignoreImmunity\":true}"
+        "boost가 실패해도 대상이 mirrorarmor면 selfSwitch를 지우지 않는다. 교체 후보가 없으면 교체할 수 없다."
       ],
       "evidence": [
         {
@@ -16942,22 +17329,40 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs partingshot onHit",
           "observed": "동일 적용 구현 SHA-256 c4c34c34c5ddb4c685e3d363211777feae293b2a9f7762f13e34228dbd5a0988"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs partingshot.onHit; abilities.mjs mirrorarmor; @pkmn/sim@0.11.2 build/esm/sim/battle-actions.mjs selfSwitch",
+          "observed": "boost가 실패해도 대상이 mirrorarmor면 selfSwitch를 지우지 않는다. 교체 후보가 없으면 교체할 수 없다."
+        },
+        {
+          "kind": "replay",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "seed 1,2,3,4. 어흥염(막말내뱉기) 대 아머까오(미러아머 또는 프레셔). 프레셔 대상의 공격·특수공격은 -6.",
+          "observed": "미러아머에서는 사용자의 두 능력이 -1이고 switchFlag가 설정됐다. 프레셔의 -6 상태에서는 랭크가 그대로이고 switchFlag가 설정되지 않았다."
         }
       ],
-      "description": "대상의 공격과 특수공격을 1랭크씩 낮춘 뒤 대기 중인 아군과 교체합니다. 랭크가 모두 그대로이거나 교체할 아군이 없으면 교체하지 않습니다.",
+      "description": "대상의 공격과 특수공격을 1랭크씩 낮춘 뒤 대기 중인 아군과 교체합니다. 둘 다 내려가지 않으면 교체하지 않지만, 미러아머로 랭크 하락이 반사된 경우에는 교체할 수 있습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "대상의 공격과 특수공격을 1랭크씩 낮춘 뒤 대기 중인 아군과 교체합니다. 랭크가 모두 그대로이거나 교체할 아군이 없으면 교체하지 않습니다.",
-        "evidenceHash": "fbb219878e6ad8a5ba3a38f8ec85aae6e13bdf146f56edf94696e34363c2a418",
+        "text": "대상의 공격과 특수공격을 1랭크씩 낮춘 뒤 대기 중인 아군과 교체합니다. 둘 다 내려가지 않으면 교체하지 않지만, 미러아머로 랭크 하락이 반사된 경우에는 교체할 수 있습니다.",
+        "evidenceHash": "aad852f33d9b3906616cc8b0f4d1aafed396c4bb02832795f5ca477a723cd72a",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -16969,9 +17374,9 @@
       "nameKo": "보복",
       "batch": "B14",
       "action": "revise",
-      "changeReason": "교체로 들어온 대상을 조건 충족으로 해석할 수 있었다.",
+      "changeReason": "교체로 들어온 대상을 조건 충족으로 해석할 수 있었다. 대상의 다음 기술이 대기 중인지와 이번 턴 교체로 들어왔는지를 판정하며, 대상이 실제로 기술을 사용했는지는 묻지 않는다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":50,\"accuracy\":100}"
+        "newlySwitched이거나 대상의 move 행동이 큐에 남아 있으면 50, 나머지는 100이다. 행동 시도가 수면으로 중단돼도 처리된 행동은 큐에 남지 않는다."
       ],
       "evidence": [
         {
@@ -17000,22 +17405,40 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs payback basePowerCallback",
           "observed": "동일 적용 구현 SHA-256 3b2be5d48b05771cafa7dfe20ce7e8f7738832cd37287d8a8570a6a391bf0acf"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs payback.basePowerCallback; @pkmn/sim@0.11.2 build/esm/sim/battle-queue.mjs willMove",
+          "observed": "newlySwitched이거나 대상의 move 행동이 큐에 남아 있으면 50, 나머지는 100이다. 행동 시도가 수면으로 중단돼도 처리된 행동은 큐에 남지 않는다."
+        },
+        {
+          "kind": "replay",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "Battle debug, seed 1,2,3,4. 블래키(보복) 대 쥬피썬더(울음소리, 정상 또는 수면 3), 대왕끼리동(울음소리, 후행), 상대 첫 슬롯 교체. 단식 team 123, 복식 team 1234 및 양쪽 둘째 슬롯 방어.",
+          "observed": "두 형식 모두 선행 울음소리와 수면으로 행동 시도 중단에서 위력 2배 로그, 후행 울음소리와 교체 대상에서 위력 미증가 로그."
         }
       ],
-      "description": "대상이 이번 턴에 기술을 먼저 사용했다면 위력이 2배가 됩니다. 대상의 교체는 조건에 포함되지 않습니다.",
+      "description": "이번 턴에 대상이 실행할 기술 행동이 남아 있지 않으면 위력이 2배가 됩니다. 대상이 먼저 행동했거나 수면 등으로 행동할 차례를 넘긴 경우를 포함합니다. 이번 턴에 교체로 들어온 대상에게는 위력이 오르지 않습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "대상이 이번 턴에 기술을 먼저 사용했다면 위력이 2배가 됩니다. 대상의 교체는 조건에 포함되지 않습니다.",
-        "evidenceHash": "9bc23098c63b6fb37b2fff523279998efd0a1432710669d71ecf58e753676dfe",
+        "text": "이번 턴에 대상이 실행할 기술 행동이 남아 있지 않으면 위력이 2배가 됩니다. 대상이 먼저 행동했거나 수면 등으로 행동할 차례를 넘긴 경우를 포함합니다. 이번 턴에 교체로 들어온 대상에게는 위력이 오르지 않습니다.",
+        "evidenceHash": "9b768facbc428969b4bffbcfc19f6f18c71ca356652543cea136062a5f633be3",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -17555,7 +17978,7 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "적은 공격하고 아군은 최대 HP의 절반 회복. 같은 진영 대상에 onTryHit 적용"
+        "아군 대상이면 basePower=0과 infiltrates=true를 적용한다. 사용자가 healblock이면 아군 대상 사용이 실패한다. 회복량은 아군 최대 HP의 절반 내림이다."
       ],
       "evidence": [
         {
@@ -17584,22 +18007,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs pollenpuff onHit, onTryHit, onTryMove",
           "observed": "적은 공격하고 아군은 최대 HP의 절반 회복. 같은 진영 대상에 onTryHit 적용; 동일 적용 구현 SHA-256 6ddea6cbf4bd9ccfa0eeabd6b183e3f2a6e28843d824cab236d15621e4af4ab8"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs pollenpuff.onTryHit, onTryMove, onHit",
+          "observed": "아군 대상이면 basePower=0과 infiltrates=true를 적용한다. 사용자가 healblock이면 아군 대상 사용이 실패한다. 회복량은 아군 최대 HP의 절반 내림이다."
         }
       ],
-      "description": "상대를 공격하거나 아군의 최대 HP의 절반을 회복시킵니다.",
+      "description": "상대에게는 피해를 주고, 아군에게는 대타를 무시하고 최대 HP의 절반을 회복시킵니다. 사용자의 회복을 막는 효과가 있으면 아군을 회복시킬 수 없습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "상대를 공격하거나 아군의 최대 HP의 절반을 회복시킵니다.",
-        "evidenceHash": "25ae839973c75835ab81e716468eaaf4baec7ce27ba7f776559858787e3e554b",
+        "text": "상대에게는 피해를 주고, 아군에게는 대타를 무시하고 최대 HP의 절반을 회복시킵니다. 사용자의 회복을 막는 효과가 있으면 아군을 회복시킬 수 없습니다.",
+        "evidenceHash": "226c521ae722d3b8dea365980ab7f690a604da89d7d2b4c799ee15cd6f1f8c7b",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -18108,9 +18540,19 @@
       "action": "revise",
       "changeReason": "기존 문구의 전체 방어로 읽히는 표현과 연속 사용 및 턴 마지막 행동의 실패 조건을 보완",
       "effects": [
-        "해당 턴 대부분의 기술 방어, 보호를 무시하는 기술 제외. 연속 성공 시 분모가 3배씩 증가. 턴에 남은 행동이 없으면 실패."
+        "해당 턴 대부분의 기술 방어, 보호를 무시하는 기술 제외. 연속 성공 시 분모가 3배씩 증가. 턴에 남은 행동이 없으면 실패.",
+        "남은 행동이 있고 StallMove를 통과하면 이번 턴의 방어가 적용된다. 방어 계열의 연속 성공 조건과 마지막 행동 실패는 기존 문구와 일치한다."
       ],
       "evidence": [
+        {
+          "kind": "fields",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "Dex.forFormat(format).moves.get(\"protect\")",
+          "observed": "{\"target\":\"self\",\"category\":\"Status\",\"basePower\":0,\"accuracy\":true,\"priority\":4,\"stallingMove\":true,\"volatileStatus\":\"protect\",\"onPrepareHit\":\"<콜백>\"}"
+        },
         {
           "kind": "callback",
           "formats": [
@@ -18137,6 +18579,15 @@
           ],
           "ref": "@pkmn/sim@0.11.2 build/esm/data/conditions.mjs stall: onRestart,onStallMove",
           "observed": "성공 시 연속 방어 확률 분모 3배, 성공 판정 randomChance(1, counter), 실패하면 stall 제거"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs protect.onPrepareHit 및 conditions.mjs stall",
+          "observed": "남은 행동이 있고 StallMove를 통과하면 이번 턴의 방어가 적용된다. 방어 계열의 연속 성공 조건과 마지막 행동 실패는 기존 문구와 일치한다."
         }
       ],
       "description": "이번 턴에 자신에게 오는 대부분의 기술을 막습니다. 방어 계열 기술로 연속 성공할수록 성공 확률이 낮아지며, 턴에 가장 늦게 행동하면 실패합니다.",
@@ -18147,12 +18598,12 @@
       "status": "verified",
       "review": {
         "text": "이번 턴에 자신에게 오는 대부분의 기술을 막습니다. 방어 계열 기술로 연속 성공할수록 성공 확률이 낮아지며, 턴에 가장 늦게 행동하면 실패합니다.",
-        "evidenceHash": "f52d962b4beabe65caf968310aa17257c06705d401452fa9e516f68153be43d5",
+        "evidenceHash": "001c5570e15934a08c85da6a7dd12bb12247ffa033ca6e78082d1a928eb4d657",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-pilot-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -18652,7 +19103,7 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Status\",\"basePower\":0,\"accuracy\":100,\"ignoreImmunity\":true}"
+        "activePerHalf가 1이거나 대상의 move 행동이 큐에 없으면 실패한다. 남아 있는 행동에는 order 201을 지정한다."
       ],
       "evidence": [
         {
@@ -18681,22 +19132,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs quash onHit",
           "observed": "동일 적용 구현 SHA-256 23770a86957651d48c1a5ce43d0f377473f4b3ebe0597d77923d88fae46b490f"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs quash.onHit; @pkmn/sim@0.11.2 build/esm/sim/battle-queue.mjs willMove",
+          "observed": "activePerHalf가 1이거나 대상의 move 행동이 큐에 없으면 실패한다. 남아 있는 행동에는 order 201을 지정한다."
         }
       ],
-      "description": "대상이 이번 턴의 다른 포켓몬들보다 늦게 행동하게 합니다. 대상이 이미 행동했다면 실패합니다.",
+      "description": "복식에서 대상의 남은 기술을 이번 턴의 마지막에 실행하게 합니다. 대상에게 이번 턴에 실행할 기술이 남아 있지 않으면 실패합니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "대상이 이번 턴의 다른 포켓몬들보다 늦게 행동하게 합니다. 대상이 이미 행동했다면 실패합니다.",
-        "evidenceHash": "8f27477e2cc20a9128e3a725dcb865c15a4373f5e7afb3131fe1132d6afe2319",
+        "text": "복식에서 대상의 남은 기술을 이번 턴의 마지막에 실행하게 합니다. 대상에게 이번 턴에 실행할 기술이 남아 있지 않으면 실패합니다.",
+        "evidenceHash": "89df536a07601e85a6bc17f8db074c40f1765233195f2d215881737e22bad8c7",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -18756,10 +19216,10 @@
       "id": "quickguard",
       "nameKo": "패스트가드",
       "batch": "B15",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "실제로 먼저 행동하는 것과 양의 기술 우선도를 구분하고 마지막 행동 실패를 명시했다.",
       "effects": [
-        "{\"target\":\"allySide\",\"category\":\"Status\",\"basePower\":0,\"accuracy\":true,\"priority\":3,\"ignoreImmunity\":true,\"sideCondition\":\"quickguard\"}"
+        "아직 실행할 행동이 있어야 한다. move.priority가 0.1보다 높은 기술을 차단한다. 선제공격 도구가 같은 우선도 안에서 순서만 바꾸는 경우는 대상이 아니다."
       ],
       "evidence": [
         {
@@ -18788,22 +19248,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs quickguard onHitSide, onTry, condition, condition:quickguard",
           "observed": "동일 적용 구현 SHA-256 bc76ca1bf36853a715cfefdf210afd85cb72efa343dbc7dc2de5502b30c4fdcb"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs quickguard.onTry, condition.onTryHit; @pkmn/sim@0.11.2 build/esm/sim/battle.mjs checkMoveBypassesProtect",
+          "observed": "아직 실행할 행동이 있어야 한다. move.priority가 0.1보다 높은 기술을 차단한다. 선제공격 도구가 같은 우선도 안에서 순서만 바꾸는 경우는 대상이 아니다."
         }
       ],
-      "description": "이번 턴에 선공 기술로부터 아군을 보호합니다.",
+      "description": "이번 턴에 우선도가 0보다 높은 기술로부터 아군을 보호합니다. 특성으로 우선도가 0보다 높아진 기술도 막으며, 턴에 가장 늦게 행동하면 실패합니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "이번 턴에 선공 기술로부터 아군을 보호합니다.",
-        "evidenceHash": "de65aec6ac1fda5b6dd24b0caff8ba138fecadcec25fff3cf5def2db4fac3c73",
+        "text": "이번 턴에 우선도가 0보다 높은 기술로부터 아군을 보호합니다. 특성으로 우선도가 0보다 높아진 기술도 막으며, 턴에 가장 늦게 행동하면 실패합니다.",
+        "evidenceHash": "c5f19974048c5c3ef9dd5ec4b8fde9c1f3bd8663cbe29eb572b3eee7a283ccf7",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -19171,10 +19640,10 @@
       "id": "rapidspin",
       "nameKo": "고속스핀",
       "batch": "B16",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "대타에 명중했을 때도 스피드는 오르지만 제거 효과에는 사용자 생존 조건이 있으며, 우격다짐 적용 시 양쪽 효과가 억제된다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":50,\"accuracy\":100,\"secondaries\":[{\"chance\":100,\"self\":{\"boosts\":{\"spe\":1}}}]}"
+        "본체와 대타에 명중했을 때 자기 스피드가 1랭크 오른다. 대타 타격의 제거 콜백에서는 사용자 생존을 확인한다. hasSheerForce는 스피드 상승과 제거 효과를 억제한다."
       ],
       "evidence": [
         {
@@ -19203,22 +19672,40 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs rapidspin onAfterHit, onAfterSubDamage",
           "observed": "동일 적용 구현 SHA-256 7b1a90c356040e9525eb6edefe0faf91971740b44ab2cd93f9ff70c3d07694da"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs rapidspin.secondaries, onAfterHit, onAfterSubDamage; substitute.condition.onTryPrimaryHit; abilities.mjs sheerforce",
+          "observed": "본체와 대타에 명중했을 때 자기 스피드가 1랭크 오른다. 대타 타격의 제거 콜백에서는 사용자 생존을 확인한다. hasSheerForce는 스피드 상승과 제거 효과를 억제한다."
+        },
+        {
+          "kind": "replay",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "두 형식, seed 1,2,3,4. 매직가드 또는 우격다짐 픽시의 고속스핀을 본체와 대타에 각각 사용. 사용자 진영에 압정을 설치.",
+          "observed": "매직가드에서는 두 종류 타격 모두 스피드 +1과 압정 제거. 우격다짐에서는 두 효과 모두 발동하지 않았다."
         }
       ],
-      "description": "사용자에게 걸린 조이기·씨뿌리기와 아군 진영의 설치기를 제거하고, 스피드를 1랭크 올립니다.",
+      "description": "공격이 명중하면 사용자의 스피드를 1랭크 올리고, 자신을 묶는 효과와 씨뿌리기, 아군 진영의 설치기를 제거합니다. 대타에 맞았을 때는 사용자가 살아 있어야 묶임·씨뿌리기·설치기를 제거할 수 있습니다. 우격다짐의 적용을 받으면 추가 효과가 발동하지 않습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "사용자에게 걸린 조이기·씨뿌리기와 아군 진영의 설치기를 제거하고, 스피드를 1랭크 올립니다.",
-        "evidenceHash": "e5774d4058132362bd36d64c8d3b0512db872b6678237b5ee9729be8c34cd01b",
+        "text": "공격이 명중하면 사용자의 스피드를 1랭크 올리고, 자신을 묶는 효과와 씨뿌리기, 아군 진영의 설치기를 제거합니다. 대타에 맞았을 때는 사용자가 살아 있어야 묶임·씨뿌리기·설치기를 제거할 수 있습니다. 우격다짐의 적용을 받으면 추가 효과가 발동하지 않습니다.",
+        "evidenceHash": "c847ae9736b368bacffda853db60e7200b316dcf42fa3b2ac26d1028b333e254",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -19386,9 +19873,9 @@
       "nameKo": "리플렉터",
       "batch": "B16",
       "action": "revise",
-      "changeReason": "빛의점토 효과 및 단식과 복식의 피해 감소 차이가 빠졌다.",
+      "changeReason": "빛의점토 효과 및 단식과 복식의 피해 감소 차이가 빠졌다. 급소와 별개로 공격의 틈새포착이 벽을 무시하는 조건이 빠졌다.",
       "effects": [
-        "{\"target\":\"allySide\",\"category\":\"Status\",\"basePower\":0,\"accuracy\":true,\"ignoreImmunity\":true,\"sideCondition\":\"reflect\"}"
+        "물리 기술이고 급소 및 infiltrates가 아니면 단식 0.5, 복식 2732/4096의 피해 계수를 적용한다."
       ],
       "evidence": [
         {
@@ -19426,22 +19913,31 @@
           ],
           "ref": "Dex.forFormat(format).items.get(item).isNonstandard",
           "observed": "[[\"lightclay\",null]]"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs reflect.condition.onAnyModifyDamage; abilities.mjs infiltrator",
+          "observed": "물리 기술이고 급소 및 infiltrates가 아니면 단식 0.5, 복식 2732/4096의 피해 계수를 적용한다."
         }
       ],
-      "description": "5턴 동안 아군이 받는 물리 공격 피해를 단식에서 절반, 복식에서 약 3분의 2로 줄입니다. 급소에는 적용되지 않으며 빛의점토를 지니면 8턴 지속됩니다.",
+      "description": "5턴 동안 아군이 받는 물리 공격 피해를 단식에서 절반, 복식에서 약 3분의 2로 줄입니다. 급소나 틈새포착을 통한 공격에는 적용되지 않으며, 빛의점토를 지니면 8턴 지속됩니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "5턴 동안 아군이 받는 물리 공격 피해를 단식에서 절반, 복식에서 약 3분의 2로 줄입니다. 급소에는 적용되지 않으며 빛의점토를 지니면 8턴 지속됩니다.",
-        "evidenceHash": "852aefbbf83db86f77630c3a7cfc00459a0a56dcba8556fb59ae2c0256f1d22a",
+        "text": "5턴 동안 아군이 받는 물리 공격 피해를 단식에서 절반, 복식에서 약 3분의 2로 줄입니다. 급소나 틈새포착을 통한 공격에는 적용되지 않으며, 빛의점토를 지니면 8턴 지속됩니다.",
+        "evidenceHash": "1df455e0c5c400bfa61b42ca0c4bc2abdb9cd545171975716f7d8ffe4d3cfe14",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -20277,10 +20773,10 @@
       "id": "safeguard",
       "nameKo": "신비의부적",
       "batch": "B17",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "혼란·하품까지 막지만 자기 적용과 상대의 틈새포착은 예외라는 조건이 빠졌다.",
       "effects": [
-        "{\"target\":\"allySide\",\"category\":\"Status\",\"basePower\":0,\"accuracy\":true,\"ignoreImmunity\":true,\"sideCondition\":\"safeguard\"}"
+        "source===target을 막지 않고, 적의 infiltrates인 기술을 통과시킨다. 비휘발성 상태와 confusion·yawn 부여를 막는다."
       ],
       "evidence": [
         {
@@ -20309,22 +20805,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs safeguard condition, condition:safeguard",
           "observed": "동일 적용 구현 SHA-256 6393f5a2006ce7df0ded43c9765007a67ab3b31f8592145e2c814e4bb2432072"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs safeguard.condition.onSetStatus, onTryAddVolatile; abilities.mjs infiltrator",
+          "observed": "source===target을 막지 않고, 적의 infiltrates인 기술을 통과시킨다. 비휘발성 상태와 confusion·yawn 부여를 막는다."
         }
       ],
-      "description": "5턴 동안 아군 진영을 상태 이상으로부터 보호합니다.",
+      "description": "5턴 동안 아군 진영을 다른 포켓몬이 일으키는 주요 상태 이상과 혼란, 하품으로부터 보호합니다. 스스로에게 건 효과와 상대의 틈새포착은 막지 못합니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "5턴 동안 아군 진영을 상태 이상으로부터 보호합니다.",
-        "evidenceHash": "6b7dfae71c2a6b9f53521bde134b0cf852d2ddc27c2a332b39f7bc6075885a2a",
+        "text": "5턴 동안 아군 진영을 다른 포켓몬이 일으키는 주요 상태 이상과 혼란, 하품으로부터 보호합니다. 스스로에게 건 효과와 상대의 틈새포착은 막지 못합니다.",
+        "evidenceHash": "255f4d7541e7f7485548d74ec1c8a8fdc1bc4ec0eac4fc5771fd79b61eacbffd",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -21127,7 +21632,7 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "비용 ceil(maxhp/2), 대타 floor(maxhp/4) 및 교체 강제. 충분한 HP와 대기 아군 필요"
+        "대기 아군 또는 교체 가능 여부, 기존 대타, 현재 HP가 올림한 최대 HP 절반 이하인지를 비용 지불 전에 확인한다. 대타의 HP는 원래 사용자의 최대 HP의 4분의 1 내림이다."
       ],
       "evidence": [
         {
@@ -21156,22 +21661,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs shedtail onHit, onTryHit, condition:substitute, secondaries.onHit",
           "observed": "비용 ceil(maxhp/2), 대타 floor(maxhp/4) 및 교체 강제. 충분한 HP와 대기 아군 필요; 동일 적용 구현 SHA-256 5b8dd06a54da2fe181d554103e2fb11aec2b8724b80d607e99c2ed2bdc5b08c0"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs shedtail.onTryHit, onHit; substitute.condition.onStart",
+          "observed": "대기 아군 또는 교체 가능 여부, 기존 대타, 현재 HP가 올림한 최대 HP 절반 이하인지를 비용 지불 전에 확인한다. 대타의 HP는 원래 사용자의 최대 HP의 4분의 1 내림이다."
         }
       ],
-      "description": "최대 HP의 절반을 소모해 최대 HP의 4분의 1만큼의 HP를 가진 대타를 만들고, 교체로 나온 아군에게 대타를 넘깁니다. 소모 후 기절하거나 교체할 아군이 없으면 실패합니다.",
+      "description": "최대 HP의 절반을 소모해 최대 HP의 4분의 1만큼의 HP를 가진 대타를 만들고, 교체로 나온 아군에게 넘깁니다. 이미 대타가 있거나 현재 HP가 소모량 이하거나, 교체할 수 없으면 실패합니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "최대 HP의 절반을 소모해 최대 HP의 4분의 1만큼의 HP를 가진 대타를 만들고, 교체로 나온 아군에게 대타를 넘깁니다. 소모 후 기절하거나 교체할 아군이 없으면 실패합니다.",
-        "evidenceHash": "bf9ef7503da81fa474039b93cf60f905126bae9437df6d717cbb95582b5433a6",
+        "text": "최대 HP의 절반을 소모해 최대 HP의 4분의 1만큼의 HP를 가진 대타를 만들고, 교체로 나온 아군에게 넘깁니다. 이미 대타가 있거나 현재 HP가 소모량 이하거나, 교체할 수 없으면 실패합니다.",
+        "evidenceHash": "3c56ac3b6cedc244064307fa3976365a212cdadcb52bdfa9a703fa634de64302",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -22011,10 +22525,10 @@
       "id": "smackdown",
       "nameKo": "떨어뜨리기",
       "batch": "B18",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "공중에서 피하는 대상에 대한 명중 예외 및 준비 행동 취소가 빠졌다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":50,\"accuracy\":100,\"volatileStatus\":\"smackdown\"}"
+        "공중날기·뛰어오르기의 상태는 떨어뜨리기를 명중 대상으로 허용하며, 적중 후 그 상태와 twoturnmove를 지우고 예약 행동을 취소한다."
       ],
       "evidence": [
         {
@@ -22043,22 +22557,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs smackdown condition, condition:smackdown",
           "observed": "동일 적용 구현 SHA-256 1c6c61f2012c4300574731c4c15ca03e69ffd99a226e1cf2a0555a7843e54e4f"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs smackdown.condition.onStart, onRestart 및 fly·bounce.condition.onInvulnerability",
+          "observed": "공중날기·뛰어오르기의 상태는 떨어뜨리기를 명중 대상으로 허용하며, 적중 후 그 상태와 twoturnmove를 지우고 예약 행동을 취소한다."
         }
       ],
-      "description": "대상이 땅 타입 공격을 맞을 수 있게 합니다.",
+      "description": "공중에 뜬 대상을 땅에 떨어뜨려 땅타입 기술을 맞을 수 있게 합니다. 공중날기나 뛰어오르기로 떠 있는 대상에게도 명중할 수 있으며, 맞으면 다음 타격에 쓰려던 기술이 취소됩니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "대상이 땅 타입 공격을 맞을 수 있게 합니다.",
-        "evidenceHash": "b480b88ab1e0ae6fe1eb2cf639bdb995b09038359285fc6c20a1ed20ed140549",
+        "text": "공중에 뜬 대상을 땅에 떨어뜨려 땅타입 기술을 맞을 수 있게 합니다. 공중날기나 뛰어오르기로 떠 있는 대상에게도 명중할 수 있으며, 맞으면 다음 타격에 쓰려던 기술이 취소됩니다.",
+        "evidenceHash": "cded1c8d79c7f29e308fbd382237b884ea3ca8411775c0c3821b0698a950b5ba",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -23504,7 +24027,7 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":65,\"accuracy\":90,\"secondaries\":[{}]}"
+        "hasSheerForce이면 설치가 생략된다. 대타 명중 콜백은 추가로 source.hp를 확인한다."
       ],
       "evidence": [
         {
@@ -23533,22 +24056,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs stoneaxe onAfterHit, onAfterSubDamage",
           "observed": "동일 적용 구현 SHA-256 aa5717523b6285c0ea0659f3f68da6cd09d313a7ab3bb35e88a28abed63aacf4"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs stoneaxe.onAfterHit, onAfterSubDamage; abilities.mjs sheerforce",
+          "observed": "hasSheerForce이면 설치가 생략된다. 대타 명중 콜백은 추가로 source.hp를 확인한다."
         }
       ],
-      "description": "공격이 명중하면 상대 진영에 스텔스록을 설치합니다.",
+      "description": "공격이 명중하면 상대 진영에 스텔스록을 설치합니다. 대타에 맞으면 사용자가 살아 있을 때 설치합니다. 우격다짐의 적용을 받으면 설치하지 않습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "공격이 명중하면 상대 진영에 스텔스록을 설치합니다.",
-        "evidenceHash": "4c6419bae2528c81083e70d6d923510e1d8bd2bb88221a59ad3e3e6f88341e60",
+        "text": "공격이 명중하면 상대 진영에 스텔스록을 설치합니다. 대타에 맞으면 사용자가 살아 있을 때 설치합니다. 우격다짐의 적용을 받으면 설치하지 않습니다.",
+        "evidenceHash": "c0cbe21d33ed47ddd03a5d76058e1455fcbd39ce4db3d8086eb8b5824cde7920",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -23987,10 +24519,10 @@
       "id": "substitute",
       "nameKo": "대타출동",
       "batch": "B20",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "생성 실패와 피해 대신 받기·대타를 건너뛰는 주요 조건을 보완했다.",
       "effects": [
-        "{\"target\":\"self\",\"category\":\"Status\",\"basePower\":0,\"accuracy\":true,\"ignoreImmunity\":true,\"volatileStatus\":\"substitute\"}"
+        "이미 대타가 있거나 현재 HP가 비용 이하면 실패한다. bypasssub와 infiltrates는 대타의 대신 맞기 분기를 건너뛴다. 최대 HP가 1인 경우도 1 HP 미만 비용 적용을 별도로 막는다."
       ],
       "evidence": [
         {
@@ -24019,22 +24551,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs substitute onHit, onTryHit, condition, condition:substitute",
           "observed": "동일 적용 구현 SHA-256 a2150e9a983136a8a5373bac7118f47242b4d3400f2ff4d4c7df272ed9a34a83"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs substitute.onTryHit, condition.onTryPrimaryHit; abilities.mjs infiltrator",
+          "observed": "이미 대타가 있거나 현재 HP가 비용 이하면 실패한다. bypasssub와 infiltrates는 대타의 대신 맞기 분기를 건너뛴다. 최대 HP가 1인 경우도 1 HP 미만 비용 적용을 별도로 막는다."
         }
       ],
-      "description": "최대 HP의 4분의 1을 소모해 대타를 만듭니다.",
+      "description": "최대 HP의 4분의 1을 소모해 대부분의 기술을 대신 맞는 대타를 만듭니다. 이미 대타가 있거나 현재 HP가 최대 HP의 4분의 1 이하면 실패합니다. 소리 기술이나 틈새포착 등 대타를 무시하는 효과는 본체에 닿습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "최대 HP의 4분의 1을 소모해 대타를 만듭니다.",
-        "evidenceHash": "adc4e3c6bfd466cb0341e6dfab1e99268df050ca24f497c19b30074d848f21f8",
+        "text": "최대 HP의 4분의 1을 소모해 대부분의 기술을 대신 맞는 대타를 만듭니다. 이미 대타가 있거나 현재 HP가 최대 HP의 4분의 1 이하면 실패합니다. 소리 기술이나 틈새포착 등 대타를 무시하는 효과는 본체에 닿습니다.",
+        "evidenceHash": "c2bdc931c8478c0a1df422ec3393f6e4f7aa42e33d11aebfb57350e20a04f6d3",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -24045,10 +24586,10 @@
       "id": "suckerpunch",
       "nameKo": "기습",
       "batch": "B20",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "대상보다 먼저 행동한다는 단정과 실제 대기 중인 공격 기술·재충전 조건을 구분했다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":70,\"accuracy\":100,\"priority\":1}"
+        "일반 M-D 범위에서는 대상의 공격 기술이 큐에 남고 mustrecharge가 없어야 성공한다. 상속 정의가 허용하는 mefirst 예외는 M-D 카탈로그에 없다."
       ],
       "evidence": [
         {
@@ -24077,22 +24618,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs suckerpunch onTry",
           "observed": "동일 적용 구현 SHA-256 c851a237b4de8295390c59904fe811745027e7ea9a2b82820e919104a38952ad"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs suckerpunch.onTry; @pkmn/sim@0.11.2 build/esm/sim/battle-queue.mjs willMove",
+          "observed": "일반 M-D 범위에서는 대상의 공격 기술이 큐에 남고 mustrecharge가 없어야 성공한다. 상속 정의가 허용하는 mefirst 예외는 M-D 카탈로그에 없다."
         }
       ],
-      "description": "대상보다 먼저 공격합니다. 대상이 공격 기술을 고르지 않았거나 이미 행동했으면 실패합니다.",
+      "description": "대상이 이번 턴에 실행할 공격 기술이 남아 있을 때만 성공합니다. 대상이 재충전으로 쉬는 경우에도 실패합니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "대상보다 먼저 공격합니다. 대상이 공격 기술을 고르지 않았거나 이미 행동했으면 실패합니다.",
-        "evidenceHash": "d7659dbc9ca461f840e97668a820f43185b2f395942e19512a26f82535e6c3c9",
+        "text": "대상이 이번 턴에 실행할 공격 기술이 남아 있을 때만 성공합니다. 대상이 재충전으로 쉬는 경우에도 실패합니다.",
+        "evidenceHash": "ed2c08a5bd198a1393ddb22369582c6fdad0ad9ca6502152dfb8108d0eafd115",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -24173,7 +24723,8 @@
       "action": "revise",
       "changeReason": "실패 조건이 빗나감에 한정됐고 작아지기를 사용한 상대에게 적용되는 효과가 빠졌다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":100,\"accuracy\":95}"
+        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":100,\"accuracy\":95}",
+        "작아진 대상의 명중 판정을 건너뛰고 피해를 2배로 하는 기존 설명을 확인했다."
       ],
       "evidence": [
         {
@@ -24202,6 +24753,15 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs supercellslam onMoveFail",
           "observed": "동일 적용 구현 SHA-256 6310ef806803055508613ec5006e310ebb6aa4d35a638e7ea9100bb55c30c353"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs supercellslam.flags.minimize 및 minimize.condition",
+          "observed": "작아진 대상의 명중 판정을 건너뛰고 피해를 2배로 하는 기존 설명을 확인했다."
         }
       ],
       "description": "공격이 빗나가거나 대상에게 통하지 않으면 사용자는 최대 HP의 절반만큼 피해를 입습니다. 작아지기를 사용한 대상에게는 명중 판정 없이 2배의 피해를 줍니다.",
@@ -24212,12 +24772,12 @@
       "status": "verified",
       "review": {
         "text": "공격이 빗나가거나 대상에게 통하지 않으면 사용자는 최대 HP의 절반만큼 피해를 입습니다. 작아지기를 사용한 대상에게는 명중 판정 없이 2배의 피해를 줍니다.",
-        "evidenceHash": "796a74bd9532e6a96703f61aba36c113441a6f9a86d10edd25f37aef42e61322",
+        "evidenceHash": "7103ec6fffcc6b1357ffc7a92d604ce09a5112b41089884d383cedafb79c4961",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -24231,7 +24791,8 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":90,\"damageCallback\":\"damageCallback(pokemon, target) { return this.clampIntRange(target.getUndynamaxedHP() / 2, 1); }\"}"
+        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":90,\"damageCallback\":\"damageCallback(pokemon, target) { return this.clampIntRange(target.getUndynamaxedHP() / 2, 1); }\"}",
+        "대상의 현재 HP를 기준으로 절반, 최소 1 피해를 준다."
       ],
       "evidence": [
         {
@@ -24241,7 +24802,7 @@
             "gen9championsvgc2026regmd"
           ],
           "ref": "Dex.forFormat(format).moves.get(\"superfang\") @pkmn/mods@0.11.2 build/champions/index.mjs",
-          "observed": "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":90,\"damageCallback\":\"damageCallback(pokemon, target) { return this.clampIntRange(target.getUndynamaxedHP() / 2, 1); }\"}"
+          "observed": "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":0,\"accuracy\":90,\"damageCallback\":\"<콜백>\"}"
         },
         {
           "kind": "short_desc",
@@ -24260,6 +24821,15 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs superfang damageCallback",
           "observed": "동일 적용 구현 SHA-256 e3c92613d9fb7b7253b36d243c7625ff704d7c328d45977ae49fdd4af74189e2"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs superfang.damageCallback",
+          "observed": "대상의 현재 HP를 기준으로 절반, 최소 1 피해를 준다."
         }
       ],
       "description": "대상의 현재 HP의 절반만큼 피해를 주며, 최소 1의 피해를 줍니다.",
@@ -24270,12 +24840,12 @@
       "status": "verified",
       "review": {
         "text": "대상의 현재 HP의 절반만큼 피해를 주며, 최소 1의 피해를 줍니다.",
-        "evidenceHash": "1cae2660479fb57b123d97ac76e7edc4ba51a9ee94ba306d61dbb95df96ef94e",
+        "evidenceHash": "ed366f87ff41de5fa9596728596dc3a1aba523941cd485a6ea694c14f26c41cd",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -25450,10 +26020,10 @@
       "id": "thunder",
       "nameKo": "번개",
       "batch": "B21",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "비 외의 쾌청과 공중 회피에 대한 예외가 빠졌다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Special\",\"basePower\":110,\"accuracy\":70,\"secondaries\":[{\"chance\":30,\"status\":\"par\"}]}"
+        "대상의 유효 날씨에 따라 비에서는 accuracy=true, 쾌청에서는 accuracy=50이다. fly·bounce 상태는 번개의 명중을 허용한다."
       ],
       "evidence": [
         {
@@ -25482,22 +26052,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs thunder onModifyMove",
           "observed": "동일 적용 구현 SHA-256 717087166e16a5f9ad53e8bba8e3bb7981d61f915b69a2fd1c8084a40c9bd698"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs thunder.onModifyMove 및 fly·bounce.condition",
+          "observed": "대상의 유효 날씨에 따라 비에서는 accuracy=true, 쾌청에서는 accuracy=50이다. fly·bounce 상태는 번개의 명중을 허용한다."
         }
       ],
-      "description": "30% 확률로 대상을 마비시킵니다. 비가 오면 명중 판정 없이 적중합니다.",
+      "description": "30% 확률로 대상을 마비시킵니다. 대상에게 비가 적용되면 명중 판정 없이 맞고, 강한 햇살이 적용되면 명중률은 50%가 됩니다. 공중날기나 뛰어오르기로 떠 있는 대상에게도 맞을 수 있습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "30% 확률로 대상을 마비시킵니다. 비가 오면 명중 판정 없이 적중합니다.",
-        "evidenceHash": "c32f238d42e3cc945adf7f07886fd08cac84fed9cb470eb14274f9fe413700ea",
+        "text": "30% 확률로 대상을 마비시킵니다. 대상에게 비가 적용되면 명중 판정 없이 맞고, 강한 햇살이 적용되면 명중률은 50%가 됩니다. 공중날기나 뛰어오르기로 떠 있는 대상에게도 맞을 수 있습니다.",
+        "evidenceHash": "7e72e0ac08eff8339226c91a96c4298469bcd0fa3b8b45c08d53db6dc887efcf",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -26608,9 +27187,19 @@
       "action": "new",
       "changeReason": null,
       "effects": [
-        "20·40·60의 3타, 타격별 명중 판정, 빗나간 뒤 타격이 중단됨"
+        "20·40·60의 3타, 타격별 명중 판정, 빗나간 뒤 타격이 중단됨",
+        "최대 3타 각각에 명중 판정을 하고 빗나가면 중단한다. 각 타격의 위력은 20·40·60이다."
       ],
       "evidence": [
+        {
+          "kind": "fields",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "Dex.forFormat(format).moves.get(\"tripleaxel\")",
+          "observed": "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":20,\"accuracy\":90,\"multihit\":3,\"multiaccuracy\":true,\"basePowerCallback\":\"<콜백>\"}"
+        },
         {
           "kind": "callback",
           "formats": [
@@ -26653,6 +27242,15 @@
           ],
           "ref": "fixture 리자몽(트리플악셀, 도구 없음) 대 거북왕(철벽, 도구 없음); 단식 team 123, move 1 양쪽; 복식 team 1234, p1 move 1 1, move 1; p2 move 1, move 1, 나머지 방어",
           "observed": "seed 1,2,3,4에서 hitcount 3; seed 16,17,18,19에서 hitcount 2"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs tripleaxel.basePowerCallback 및 sim/battle-actions.mjs hitStepMoveHitLoop",
+          "observed": "최대 3타 각각에 명중 판정을 하고 빗나가면 중단한다. 각 타격의 위력은 20·40·60이다."
         }
       ],
       "description": "최대 3회 연속 공격합니다. 각 공격의 위력은 20, 40, 60이며, 빗나가면 남은 공격이 중단됩니다.",
@@ -26663,12 +27261,12 @@
       "status": "verified",
       "review": {
         "text": "최대 3회 연속 공격합니다. 각 공격의 위력은 20, 40, 60이며, 빗나가면 남은 공격이 중단됩니다.",
-        "evidenceHash": "9099b844bc39a98a020f147544409d9ba65c45ffa580b07fb9dfd2f9b2b55b4f",
+        "evidenceHash": "6e667392e3f3103c5477a56ee5a498678007deca5da936851f1f45861704a990",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-pilot-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의와 새 근거를 대조했다. 이전 제품 문구의 의미가 새 근거와 일치함을 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -26777,10 +27375,10 @@
       "id": "upperhand",
       "nameKo": "기선제압",
       "batch": "B22",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "선공 공격 선택만으로는 부족하고 실행 대기 중인 행동이어야 함을 명시했다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":65,\"accuracy\":100,\"priority\":3,\"secondaries\":[{\"chance\":100,\"volatileStatus\":\"flinch\"}]}"
+        "대기 중인 move 행동이 있고 move.priority가 0.1보다 크며 변화 기술이 아니어야 한다. 적중 시 100% 풀죽음 부가 효과가 있다."
       ],
       "evidence": [
         {
@@ -26809,22 +27407,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs upperhand onTry, condition:flinch",
           "observed": "동일 적용 구현 SHA-256 01c08c58f50c3dbac4a5d617ee3042db23c03aabf29416509142f0e0ed300b4b"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs upperhand.onTry; @pkmn/sim@0.11.2 build/esm/sim/battle-queue.mjs willMove",
+          "observed": "대기 중인 move 행동이 있고 move.priority가 0.1보다 크며 변화 기술이 아니어야 한다. 적중 시 100% 풀죽음 부가 효과가 있다."
         }
       ],
-      "description": "대상이 선공 공격 기술을 쓰려 할 때만 성공하며, 맞은 대상을 풀죽게 합니다.",
+      "description": "대상이 이번 턴에 실행할 선공 공격 기술이 남아 있을 때만 성공하며, 맞은 대상을 풀죽게 합니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "대상이 선공 공격 기술을 쓰려 할 때만 성공하며, 맞은 대상을 풀죽게 합니다.",
-        "evidenceHash": "1086aa3bb6ddff531c7f6d3d6525f92b029212ad4e26300a6a141d6b0302c276",
+        "text": "대상이 이번 턴에 실행할 선공 공격 기술이 남아 있을 때만 성공하며, 맞은 대상을 풀죽게 합니다.",
+        "evidenceHash": "6321c39015781b929d44cd5003ff0fcc248fd5f446da58a1626ab8f68b6d8c4b",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -27486,10 +28093,10 @@
       "id": "whirlpool",
       "nameKo": "바다회오리",
       "batch": "B23",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "다이빙에 대한 명중·피해 보정과 지속 피해의 수치 및 도구 조건이 빠졌다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Special\",\"basePower\":35,\"accuracy\":85,\"volatileStatus\":\"partiallytrapped\"}"
+        "물속 대상에 대한 공격 피해만 2배다. 구속 효과는 4~5턴 동안 일반 교체를 막고 잔여 피해는 최대 HP의 1/8 또는 조임밴드의 1/6이다."
       ],
       "evidence": [
         {
@@ -27527,22 +28134,40 @@
           ],
           "ref": "Dex.forFormat(format).items.get(item).isNonstandard",
           "observed": "[[\"bindingband\",null],[\"gripclaw\",\"Past\"]]"
+        },
+        {
+          "kind": "fields",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "Dex.forFormat(format).items.get(item).isNonstandard",
+          "observed": "[[\"bindingband\",null],[\"gripclaw\",\"Past\"]]"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs dive.condition; conditions.mjs partiallytrapped; M-D 아이템 정의",
+          "observed": "물속 대상에 대한 공격 피해만 2배다. 구속 효과는 4~5턴 동안 일반 교체를 막고 잔여 피해는 최대 HP의 1/8 또는 조임밴드의 1/6이다."
         }
       ],
-      "description": "대상을 4~5턴 동안 가두고 지속 피해를 줍니다.",
+      "description": "대상을 4~5턴 동안 묶어 일반 교체를 막고 매 턴 최대 HP의 8분의 1을 잃게 합니다. 사용자가 조임밴드를 지니면 6분의 1을 잃습니다. 다이빙으로 물속에 있는 대상에게도 맞을 수 있으며 첫 공격 피해는 2배입니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "대상을 4~5턴 동안 가두고 지속 피해를 줍니다.",
-        "evidenceHash": "163a376879cfb167059a53b9f1783a7480621fa3ba5a6bcde37f6c40b82fdcf4",
+        "text": "대상을 4~5턴 동안 묶어 일반 교체를 막고 매 턴 최대 HP의 8분의 1을 잃게 합니다. 사용자가 조임밴드를 지니면 6분의 1을 잃습니다. 다이빙으로 물속에 있는 대상에게도 맞을 수 있으며 첫 공격 피해는 2배입니다.",
+        "evidenceHash": "3b014884c5c5a2f60ac80eaf4b0b4637ed2319989cec8310d67975bc379c791f",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -27602,10 +28227,10 @@
       "id": "wideguard",
       "nameKo": "와이드가드",
       "batch": "B23",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "마지막 행동 실패가 빠졌고, 실제로 맞은 수가 아닌 기술의 대상 유형으로 판정한다.",
       "effects": [
-        "{\"target\":\"allySide\",\"category\":\"Status\",\"basePower\":0,\"accuracy\":true,\"priority\":3,\"ignoreImmunity\":true,\"sideCondition\":\"wideguard\"}"
+        "아직 실행할 행동이 있어야 한다. 타격 당시 실제 대상 수가 아니라 allAdjacent 및 allAdjacentFoes 대상 유형으로 판정한다."
       ],
       "evidence": [
         {
@@ -27634,22 +28259,31 @@
           ],
           "ref": "@pkmn/mods@0.11.2 build/champions/index.mjs / @pkmn/sim@0.11.2 build/esm/data/{moves,conditions}.mjs wideguard onHitSide, onTry, condition, condition:wideguard",
           "observed": "동일 적용 구현 SHA-256 e30021314a9b5e879e541d80b5f6a27a9bbfc2ae3a404dbcf6a8d69c8b86f8a1"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/moves.mjs wideguard.onTry, condition.onTryHit",
+          "observed": "아직 실행할 행동이 있어야 한다. 타격 당시 실제 대상 수가 아니라 allAdjacent 및 allAdjacentFoes 대상 유형으로 판정한다."
         }
       ],
-      "description": "이번 턴에 여러 포켓몬을 한꺼번에 공격하는 기술로부터 아군을 보호합니다.",
+      "description": "이번 턴에 여러 포켓몬을 한꺼번에 대상으로 삼는 기술로부터 아군을 보호합니다. 턴에 가장 늦게 행동하면 실패합니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "이번 턴에 여러 포켓몬을 한꺼번에 공격하는 기술로부터 아군을 보호합니다.",
-        "evidenceHash": "863f0f7768dc55c0a93dc2d482aab99307c1a16e7c75f77711b86b19b950d172",
+        "text": "이번 턴에 여러 포켓몬을 한꺼번에 대상으로 삼는 기술로부터 아군을 보호합니다. 턴에 가장 늦게 행동하면 실패합니다.",
+        "evidenceHash": "405083c673298b4381bf54e73373e4577e6e7d4bd6673eafb0f5e1a4e19fabb3",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
@@ -27981,10 +28615,10 @@
       "id": "wrap",
       "nameKo": "김밥말이",
       "batch": "B24",
-      "action": "keep",
-      "changeReason": null,
+      "action": "revise",
+      "changeReason": "다른 구속 기술과 같은 지속 피해의 최대 HP 기준 및 도구 조건이 빠졌다.",
       "effects": [
-        "{\"target\":\"normal\",\"category\":\"Physical\",\"basePower\":15,\"accuracy\":90,\"volatileStatus\":\"partiallytrapped\"}"
+        "durationCallback은 초기값 5·6 중 하나이며 끝나는 턴의 잔여 피해 이전에 만료되어 4~5턴 적용된다. 조임밴드가 있으면 divisor는 6, 없으면 8이다."
       ],
       "evidence": [
         {
@@ -28022,22 +28656,40 @@
           ],
           "ref": "Dex.forFormat(format).items.get(item).isNonstandard",
           "observed": "[[\"bindingband\",null],[\"gripclaw\",\"Past\"]]"
+        },
+        {
+          "kind": "fields",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "Dex.forFormat(format).items.get(item).isNonstandard",
+          "observed": "[[\"bindingband\",null],[\"gripclaw\",\"Past\"]]"
+        },
+        {
+          "kind": "callback",
+          "formats": [
+            "gen9championsbssregmd",
+            "gen9championsvgc2026regmd"
+          ],
+          "ref": "@pkmn/sim@0.11.2 build/esm/data/conditions.mjs partiallytrapped; M-D 아이템 정의",
+          "observed": "durationCallback은 초기값 5·6 중 하나이며 끝나는 턴의 잔여 피해 이전에 만료되어 4~5턴 적용된다. 조임밴드가 있으면 divisor는 6, 없으면 8이다."
         }
       ],
-      "description": "대상을 4~5턴 동안 가두고 지속 피해를 줍니다.",
+      "description": "대상을 4~5턴 동안 묶어 일반 교체를 막습니다. 대상이 매 턴 최대 HP의 8분의 1을 잃으며, 사용자가 조임밴드를 지니면 6분의 1을 잃습니다.",
       "writtenBy": {
         "actor": "codex",
-        "session": "phase1-task2-batch-write"
+        "session": "phase1-task2-20261214-correction"
       },
       "status": "verified",
       "review": {
-        "text": "대상을 4~5턴 동안 가두고 지속 피해를 줍니다.",
-        "evidenceHash": "408c78f417db8b43139484334f1e4872aab66110ccfb48ce3eedc753d320f410",
+        "text": "대상을 4~5턴 동안 묶어 일반 교체를 막습니다. 대상이 매 턴 최대 HP의 8분의 1을 잃으며, 사용자가 조임밴드를 지니면 6분의 1을 잃습니다.",
+        "evidenceHash": "3b566f65ed302cc926d25ca583c3421e50e2bb8814739f40a2718e371378c6da",
         "mode": "separate_pass",
         "reviewer": "codex",
-        "session": "phase1-task2-batch-review",
-        "date": "2026-12-13",
-        "notes": ""
+        "session": "phase1-task2-20261214-rereview",
+        "date": "2026-12-14",
+        "notes": "고정 M-D 두 적용 정의 및 관련 콜백을 대조했다. 변경된 조건과 기존 효과를 함께 확인했다."
       },
       "openErrors": [],
       "unconfirmed": [],
