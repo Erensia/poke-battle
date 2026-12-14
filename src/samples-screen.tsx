@@ -5,7 +5,7 @@ import {
 } from './builds.ts';
 import { searchForms } from './dex.ts';
 import type { EngineClient } from './engine/client.ts';
-import { ChoiceField, errorMessage, RecordList } from './library-ui.tsx';
+import { ChoiceField, errorMessage, RecordList, StorageDataNotice } from './library-ui.tsx';
 import { deleteRecord, listRecords, saveRecord } from './storage.ts';
 
 function emptySample(): Sample {
@@ -93,7 +93,8 @@ export function SamplesScreen({ engine }: { engine: EngineClient }) {
   return (
     <>
       <h1>포켓몬 샘플</h1>
-      <p>M-D에 참가할 포켓몬의 샘플을 구성합니다. 저장한 샘플은 이 브라우저에 보관됩니다.</p>
+      <p>M-D에 참가할 포켓몬의 샘플을 구성합니다.</p>
+      <StorageDataNotice />
       <RecordList records={samples} currentId={draft.id} title="샘플" busy={busy} onSelect={edit}
         onNew={() => edit(emptySample())} onReload={() => void reload()} />
       <section aria-labelledby="sample-editor">

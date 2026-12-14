@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { copySample, newRecord, partyIssues, partySize, validateName, type Catalog, type Party, type PartySlot, type Sample } from './builds.ts';
 import type { EngineClient } from './engine/client.ts';
-import { ChoiceField, errorMessage, RecordList } from './library-ui.tsx';
+import { ChoiceField, errorMessage, RecordList, StorageDataNotice } from './library-ui.tsx';
 import { deleteRecord, listRecords, saveRecord } from './storage.ts';
 
 function emptyParty(): Party {
@@ -98,6 +98,7 @@ export function PartiesScreen({ engine }: { engine: EngineClient }) {
     <>
       <h1>파티 편성</h1>
       <p>저장한 샘플을 추가하면 파티에 그 시점의 구성이 복사됩니다.</p>
+      <StorageDataNotice />
       <RecordList records={parties} currentId={draft.id} title="파티" busy={busy} onSelect={edit}
         onNew={() => edit(emptyParty())} onReload={() => void reload()} />
 

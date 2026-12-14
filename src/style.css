@@ -471,6 +471,33 @@ a {
   color: #d9ffe2;
 }
 
+.storage-data-notice {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #464c60;
+  border-radius: 0.45rem;
+  background: #20273a;
+}
+
+.storage-data-notice h2 {
+  font-size: 1rem;
+}
+
+.storage-data-notice h2,
+.storage-data-notice p {
+  margin-bottom: 0.5rem;
+}
+
+.storage-data-notice p {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.storage-data-notice p:last-child {
+  margin-bottom: 0;
+}
+
 .saved-records {
   margin-top: 1.25rem;
 }
