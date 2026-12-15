@@ -138,8 +138,14 @@ section + section {
   grid-column: 1 / -1;
 }
 
-.field-card > .field-name, .field-card > .field-types {
+.field-card > .field-identity {
   grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+}
+
+.field-identity > * {
+  display: block;
 }
 
 .field-slot, .field-types {
@@ -175,7 +181,7 @@ section + section {
   position: relative;
   display: grid;
   grid-column: 1;
-  grid-row: 2 / span 2;
+  grid-row: 2;
   place-items: center;
   width: clamp(2rem, 9vw, 3rem);
   aspect-ratio: 1;
@@ -511,6 +517,156 @@ fieldset {
 .battle-log {
   margin-top: 0;
   padding-left: 1.5rem;
+}
+
+.battle-ui {
+  --battle-card: #20273a;
+  --battle-border: #8294b2;
+  --battle-muted: #c8d4eb;
+  --battle-selected: #294235;
+  --battle-focus: #f8d477;
+  --battle-error: #ffab9c;
+  --battle-gap: 1rem;
+}
+
+.battle-turn {
+  container-type: inline-size;
+}
+
+.battle-turn-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--battle-gap);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  @container (min-width: 38rem) {
+    .battle-turn-layout {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+}
+
+.battle-ui :is(button, h3, legend, summary, li, .choice-field, .battle-slot-summary) {
+  overflow-wrap: anywhere;
+}
+
+.battle-ui :is(select, input) {
+  min-width: 0;
+}
+
+.battle-ui :is(.field-card, .roster button, .battle-actions > fieldset, .damage-panel, .battle-record) {
+  background: var(--battle-card);
+  border: 1px solid var(--battle-border);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+}
+
+.battle-ui h3 {
+  font-size: 1.25rem;
+}
+
+.battle-ui :is(.field-name, legend, button) {
+  font-size: 1rem;
+}
+
+.battle-ui :is(.field-slot, .field-types, .field-health, .field-action-status, .battle-slot-summary, .move-options small) {
+  color: var(--battle-muted);
+  font-size: 0.875rem;
+}
+
+.battle-ui .field-health[data-hp='fainted'] {
+  color: var(--battle-error);
+}
+
+.battle-ui .field-health[data-hp='unknown'] {
+  outline: 1px dashed var(--battle-border);
+  outline-offset: -1px;
+  padding-inline: 0.25rem;
+}
+
+.field-empty {
+  color: #c8d4eb;
+}
+
+.battle-ui .field-opponent .field-slot {
+  color: #e1bce9;
+}
+
+.battle-turn-summary {
+  color: var(--battle-focus);
+  font-weight: 700;
+}
+
+.battle-slot-summary {
+  margin-bottom: 0.5rem;
+}
+
+.battle-picks {
+  display: flex;
+  gap: 0.5rem 0.75rem;
+  flex-wrap: wrap;
+  padding: 0;
+  list-style: none;
+}
+
+.battle-picks li {
+  padding: 0.25rem 0.5rem;
+  background: var(--battle-selected);
+  border-radius: 0.5rem;
+}
+
+.battle-support-controls {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  margin-bottom: 0.75rem;
+}
+
+.battle-support-controls .damage-inspector {
+  width: 100%;
+  margin: 0;
+}
+
+.damage-inputs {
+  padding: 0;
+  border: 0;
+}
+
+.battle-support .damage-panel .form-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+}
+
+.battle-ui .battle-record {
+  margin-top: 0;
+}
+
+.battle-ui button.secondary {
+  border: 1px solid var(--battle-border);
+}
+
+.battle-ui [role='alert'] {
+  color: var(--battle-error);
+}
+
+.battle-ui button[aria-pressed='true'] {
+  background: var(--battle-selected);
+  color: #f2f5fb;
+  box-shadow: inset 0 0 0 2px var(--battle-border);
+}
+
+.battle-ui button:not(:disabled):hover {
+  box-shadow: inset 0 0 0 2px var(--battle-focus);
+}
+
+.battle-ui button:not(:disabled):active {
+  box-shadow: inset 0 0 0 3px currentColor;
+}
+
+.battle-ui :is(button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--battle-focus);
+  outline-offset: 2px;
 }
 
 :is(button, .field) + h3, [role='alert'] {

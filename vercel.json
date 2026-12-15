@@ -4,7 +4,10 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "git": { "deploymentEnabled": { "data/phase-2.0-pokemon-sprites": false } },
+  "git": { "deploymentEnabled": {
+    "data/phase-2.0-pokemon-sprites": false,
+    "uiux/phase-2.0-battle-ui": false
+  } },
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "Content-Security-Policy", "value": "img-src 'self'" }] }
   ],

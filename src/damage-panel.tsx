@@ -54,8 +54,8 @@ function Result({ name, result, equivalentWeather }: { name: string; result: Dam
   );
 }
 
-function Calculator({ engine, view, pair, options, move, assumptions, onAssumptions }: {
-  engine: EngineClient; view: FieldView; pair: Pair; options: AnalysisOptions; move?: DraftMove;
+function Calculator({ engine, view, pair, options, move, assumptions, onAssumptions, busy }: {
+  engine: EngineClient; view: FieldView; pair: Pair; options: AnalysisOptions; move?: DraftMove; busy: boolean;
   assumptions?: OpponentAssumptions; onAssumptions: (name: string, value: OpponentAssumptions) => void;
 }) {
   const savedAbility = assumptions?.ability ?? '';
@@ -82,19 +82,19 @@ function Calculator({ engine, view, pair, options, move, assumptions, onAssumpti
     ability: abilityId, item: itemId, nature, points, mega: previewMega,
   }), [battleId, revision, ally, opponent, outgoingMove, incoming, abilityId, itemId, nature, points, previewMega]);
   const ready = Boolean(abilityId) && (outgoingMove !== null || Boolean(incoming));
+  const current = calculation?.engine === engine && calculation.request === request ? calculation : undefined;
 
   useEffect(() => {
-    if (!ready) return;
-    let current = true;
+    if (!ready || busy || current) return;
+    let active = true;
     engine.request(request, 'damage-analysis').then(({ result }) => {
-      if (current && result.battleId === request.battleId && result.revision === request.revision) setCalculation({ engine, request, result });
+      if (active && result.battleId === request.battleId && result.revision === request.revision) setCalculation({ engine, request, result });
     }).catch(error => {
-      if (current) setCalculation({ engine, request, error: errorMessage(error) });
+      if (active) setCalculation({ engine, request, error: errorMessage(error) });
     });
-    return () => { current = false; };
-  }, [engine, ready, request]);
+    return () => { active = false; };
+  }, [engine, ready, busy, request, current]);
 
-  const current = calculation?.engine === engine && calculation.request === request ? calculation : undefined;
   const notice = current?.result && weatherNotice(current.result);
   const abilityName = options.knownAbility?.name ?? options.abilities.find(option => option.id === ability)?.name;
   const itemName = options.knownItem?.name ?? options.items.find(option => option.id === item)?.name ?? '없음';
@@ -133,10 +133,10 @@ function Calculator({ engine, view, pair, options, move, assumptions, onAssumpti
       )}
       <p>명중하고 급소에 맞지 않았을 때의 예상치입니다. 기절 확률과 피격 후 HP에는 이후 회복·반동·턴 종료 효과를 포함하지 않습니다.</p>
       {move?.target !== undefined && move.target < 0 && <p>선택한 기술은 아군을 대상으로 합니다.</p>}
-      {!ready && <p role="status">상대 특성과 분석할 기술을 선택해 주세요.</p>}
-      {ready && !current && <p role="status">현재 턴의 피해를 계산하고 있습니다.</p>}
-      {ready && current?.error && <p role="alert">{current.error}</p>}
-      {ready && current?.result && (
+      {!busy && !ready && <p role="status">상대 특성과 분석할 기술을 선택해 주세요.</p>}
+      {!busy && ready && !current && <p role="status">현재 턴의 피해를 계산하고 있습니다.</p>}
+      {!busy && ready && current?.error && <p role="alert">{current.error}</p>}
+      {!busy && ready && current?.result && (
         <div className="damage-results" aria-live="polite">
           {notice && <p>{notice}</p>}
           <Result name="주는 피해" result={current.result.outgoing} equivalentWeather={current.result.weather.status === 'indeterminate'} />
@@ -148,7 +148,7 @@ function Calculator({ engine, view, pair, options, move, assumptions, onAssumpti
   );
 }
 
-function AnalysisContent({ engine, view, pair, move, assumptions, onAssumptions }: Pick<Props, 'engine' | 'view' | 'assumptions' | 'onAssumptions'> & { pair: Pair; move?: DraftMove }) {
+function AnalysisContent({ engine, view, pair, move, assumptions, onAssumptions, busy }: Pick<Props, 'engine' | 'view' | 'assumptions' | 'onAssumptions' | 'busy'> & { pair: Pair; move?: DraftMove }) {
   const [response, setResponse] = useState<{ engine: EngineClient; options?: AnalysisOptions; error?: string }>();
   useEffect(() => {
     let current = true;
@@ -164,7 +164,7 @@ function AnalysisContent({ engine, view, pair, move, assumptions, onAssumptions 
   if (!data) return <p role="status">분석 조건을 불러오고 있습니다.</p>;
   if (data.error) return <p role="alert">{data.error}</p>;
   if (!data.options) return null;
-  return <Calculator engine={engine} view={view} pair={pair} options={data.options} move={move}
+  return <Calculator engine={engine} view={view} pair={pair} options={data.options} move={move} busy={busy}
     assumptions={assumptions[data.options.opponent]} onAssumptions={onAssumptions} />;
 }
 
@@ -189,11 +189,12 @@ export function DamagePanel({ engine, view, drafts, open, busy, onToggle, assump
   return (
     <div className="damage-inspector">
       <button ref={trigger} type="button" className="secondary" aria-expanded={open} aria-controls="damage-preview-panel"
-        onClick={() => onToggle(!open)}>{open ? '데미지 분석 닫기' : '데미지 분석 열기'}</button>
+        disabled={busy && !open} onClick={() => onToggle(!open)}>{open ? '데미지 분석 닫기' : '데미지 분석 열기'}</button>
       <section hidden={!open} className="damage-panel" id="damage-preview-panel" aria-label="데미지 분석">
         <h3>데미지 분석</h3>
-        {open && (busy ? <p role="status">턴을 처리하고 있습니다.</p> : pair ? (
-          <>
+        {open && (pair ? (
+          <fieldset className="damage-inputs" disabled={busy}>
+            {busy && <p>턴을 처리하고 있습니다.</p>}
             {view.format === 'doubles' && (
               <div className="form-grid">
                 <ChoiceField title="분석할 아군" value={String(pair.ally)} empty="아군 선택"
@@ -204,8 +205,8 @@ export function DamagePanel({ engine, view, drafts, open, busy, onToggle, assump
                 ) : <p>선택한 공격 대상 · {opponent?.name}</p>}
               </div>
             )}
-            <AnalysisContent key={key} engine={engine} view={view} pair={pair} move={move} assumptions={assumptions} onAssumptions={onAssumptions} />
-          </>
+            <AnalysisContent key={key} engine={engine} view={view} pair={pair} move={move} busy={busy} assumptions={assumptions} onAssumptions={onAssumptions} />
+          </fieldset>
         ) : <p>필드에 양쪽 포켓몬이 있어야 분석할 수 있습니다.</p>)}
         <button className="secondary" type="button" onClick={() => { onToggle(false); trigger.current?.focus(); }}>분석 닫기</button>
       </section>
