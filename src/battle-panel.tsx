@@ -9,7 +9,7 @@ import { ChoiceField } from './library-ui.tsx';
 import { matchOutcomeLabels } from './streak.ts';
 
 type Props = { engine: EngineClient; view: BattleView; busy: boolean; send: (command: BattleCommand) => void;
-  resultActions?: ReactNode; evolution?: MegaEvolution; onSkipEvolution: () => void };
+  selectionAction?: ReactNode; resultActions?: ReactNode; evolution?: MegaEvolution; onSkipEvolution: () => void };
 type TurnProps = {
   view: FieldView; busy: boolean; submit: (actions: SlotAction[]) => void; forfeit: () => void;
   evolution?: MegaEvolution; onSkipEvolution: () => void;
@@ -237,7 +237,7 @@ function BattleTurn({ view, busy, submit, forfeit, evolution, onSkipEvolution, a
   );
 }
 
-export function BattlePanel({ engine, view, busy, send, resultActions, evolution, onSkipEvolution }: Props) {
+export function BattlePanel({ engine, view, busy, send, selectionAction, resultActions, evolution, onSkipEvolution }: Props) {
   const [picks, setPicks] = useState<number[]>([]);
   const [analysisOpen, setAnalysisOpen] = useState(false);
   const [assumptions, setAssumptions] = useState<Record<string, OpponentAssumptions>>({});
@@ -278,9 +278,12 @@ export function BattlePanel({ engine, view, busy, send, resultActions, evolution
             );
           })}
         </div>
-        <button type="button" disabled={busy || picks.length !== rules.picks} onClick={() => send({ type: 'start', revision, picks })}>
-          배틀 시작 ({picks.length}/{rules.picks})
-        </button>
+        <div className="actions">
+          <button type="button" disabled={busy || picks.length !== rules.picks} onClick={() => send({ type: 'start', revision, picks })}>
+            배틀 시작 ({picks.length}/{rules.picks})
+          </button>
+          {selectionAction}
+        </div>
       </>
     );
   }

@@ -406,10 +406,15 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
           <>
             <BattlePanel key={modeRound ? `${modeRound.runId}:${modeRound.round}:${tournamentRound?.attempt ?? 1}` : 'practice'}
               engine={engine} view={battle} busy={pending !== null} send={send} resultActions={modeResult || undefined}
+              selectionAction={battle.phase === 'selection' && (
+                <button className="secondary" type="button" disabled={pending !== null} onClick={closeBattle}>
+                  {modeRound ? '배틀 준비로' : '파티·형식 변경'}
+                </button>
+              )}
               evolution={evolution} onSkipEvolution={() => skipEvolution.current?.()} />
-            {(battle.phase === 'selection' || (!modeRound && battle.phase === 'finished')) && (
+            {!modeRound && battle.phase === 'finished' && (
               <button className="secondary" type="button" disabled={pending !== null} onClick={closeBattle}>
-                {modeRound ? '배틀 준비로' : '파티·형식 변경'}
+                파티·형식 변경
               </button>
             )}
             {latestBracket && <TournamentBracket progress={latestBracket} expanded={battle.phase === 'selection' || battle.phase === 'finished'} />}
