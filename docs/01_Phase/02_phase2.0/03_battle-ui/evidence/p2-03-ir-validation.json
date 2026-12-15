@@ -1,0 +1,5720 @@
+{
+  "originalCandidate": "02207424063772537f983ee4b27033d24fb02f6c",
+  "reviewCandidate": "3bfc728e1fd00e74bf839d0573c06b8f49f57aba",
+  "originalEvidenceCommit": "e31e7c05a7a40514254b6d9fdda3f5042d08f5e3",
+  "originalRunStartedAt": "2026-12-15T07:25:40.285Z",
+  "executedAt": "2026-12-15T08:01:40.657Z",
+  "reproducedBeforeFix": {
+    "viewport": {
+      "width": 360,
+      "height": 740
+    },
+    "format": "singles",
+    "startOutline": {
+      "visible": true,
+      "outline": "rgb(248, 212, 119)",
+      "widthCssPx": 2,
+      "offsetCssPx": 2,
+      "x": 21.59375,
+      "y": 585.25,
+      "width": 139.828125,
+      "height": 44,
+      "foreground": "rgb(18, 33, 23)",
+      "fill": "rgb(185, 233, 195)",
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "samples": [
+        {
+          "edge": "top",
+          "fraction": 0.25,
+          "ring": [
+            248,
+            212,
+            119
+          ],
+          "gap": [
+            21,
+            25,
+            37
+          ],
+          "contrast": 12.253192859561569
+        },
+        {
+          "edge": "bottom",
+          "fraction": 0.25,
+          "ring": [
+            248,
+            212,
+            119
+          ],
+          "gap": [
+            21,
+            25,
+            37
+          ],
+          "contrast": 12.253192859561569
+        },
+        {
+          "edge": "left",
+          "fraction": 0.25,
+          "ring": [
+            248,
+            212,
+            119
+          ],
+          "gap": [
+            21,
+            25,
+            37
+          ],
+          "contrast": 12.253192859561569
+        },
+        {
+          "edge": "right",
+          "fraction": 0.25,
+          "ring": [
+            43,
+            52,
+            74
+          ],
+          "gap": [
+            43,
+            52,
+            74
+          ],
+          "contrast": 1
+        },
+        {
+          "edge": "top",
+          "fraction": 0.5,
+          "ring": [
+            248,
+            212,
+            119
+          ],
+          "gap": [
+            21,
+            25,
+            37
+          ],
+          "contrast": 12.253192859561569
+        },
+        {
+          "edge": "bottom",
+          "fraction": 0.5,
+          "ring": [
+            248,
+            212,
+            119
+          ],
+          "gap": [
+            21,
+            25,
+            37
+          ],
+          "contrast": 12.253192859561569
+        },
+        {
+          "edge": "left",
+          "fraction": 0.5,
+          "ring": [
+            248,
+            212,
+            119
+          ],
+          "gap": [
+            21,
+            25,
+            37
+          ],
+          "contrast": 12.253192859561569
+        },
+        {
+          "edge": "right",
+          "fraction": 0.5,
+          "ring": [
+            43,
+            52,
+            74
+          ],
+          "gap": [
+            43,
+            52,
+            74
+          ],
+          "contrast": 1
+        },
+        {
+          "edge": "top",
+          "fraction": 0.75,
+          "ring": [
+            248,
+            212,
+            119
+          ],
+          "gap": [
+            21,
+            25,
+            37
+          ],
+          "contrast": 12.253192859561569
+        },
+        {
+          "edge": "bottom",
+          "fraction": 0.75,
+          "ring": [
+            248,
+            212,
+            119
+          ],
+          "gap": [
+            21,
+            25,
+            37
+          ],
+          "contrast": 12.253192859561569
+        },
+        {
+          "edge": "left",
+          "fraction": 0.75,
+          "ring": [
+            248,
+            212,
+            119
+          ],
+          "gap": [
+            21,
+            25,
+            37
+          ],
+          "contrast": 12.253192859561569
+        },
+        {
+          "edge": "right",
+          "fraction": 0.75,
+          "ring": [
+            43,
+            52,
+            74
+          ],
+          "gap": [
+            43,
+            52,
+            74
+          ],
+          "contrast": 1
+        }
+      ],
+      "minAdjacentContrast": 1
+    }
+  },
+  "chrome": "158.0.8127.109",
+  "workerSha256": "CA611B631B148FD69E0AE000AD1E098CC0F979E447DA7DC46FB66C33996DCFCE",
+  "screenshots": [
+    {
+      "file": "screens/baseline-doubles-1280.png",
+      "recorded": "b66874efc58677abeb080abf748019ea93a0985cb25ed171b3f8acd77a5dcdea",
+      "committed": "b66874efc58677abeb080abf748019ea93a0985cb25ed171b3f8acd77a5dcdea",
+      "working": "b66874efc58677abeb080abf748019ea93a0985cb25ed171b3f8acd77a5dcdea",
+      "bytes": 111334
+    },
+    {
+      "file": "screens/baseline-doubles-360.png",
+      "recorded": "ef03991a0e7216c1d3876f7ea4ff21ccc5d6fa26d5bf061afaa23a935e1549e1",
+      "committed": "ef03991a0e7216c1d3876f7ea4ff21ccc5d6fa26d5bf061afaa23a935e1549e1",
+      "working": "ef03991a0e7216c1d3876f7ea4ff21ccc5d6fa26d5bf061afaa23a935e1549e1",
+      "bytes": 88341
+    },
+    {
+      "file": "screens/baseline-singles-1280.png",
+      "recorded": "648b651e13dcf63cb8a95a8492fd74444c0d09f1de5872e6f3646c4c96176aa6",
+      "committed": "648b651e13dcf63cb8a95a8492fd74444c0d09f1de5872e6f3646c4c96176aa6",
+      "working": "648b651e13dcf63cb8a95a8492fd74444c0d09f1de5872e6f3646c4c96176aa6",
+      "bytes": 106886
+    },
+    {
+      "file": "screens/baseline-singles-360.png",
+      "recorded": "debf388340f64e43e1aa1acd282bbe570f62ceec4aeeb0905182cd196919a70a",
+      "committed": "debf388340f64e43e1aa1acd282bbe570f62ceec4aeeb0905182cd196919a70a",
+      "working": "debf388340f64e43e1aa1acd282bbe570f62ceec4aeeb0905182cd196919a70a",
+      "bytes": 52668
+    },
+    {
+      "file": "screens/candidate-doubles-1280.png",
+      "recorded": "b6f10bee544b5907127c9dfe39a7bb0de9c9b5a8788ae23e43f5c2b0c319e96b",
+      "committed": "b6f10bee544b5907127c9dfe39a7bb0de9c9b5a8788ae23e43f5c2b0c319e96b",
+      "working": "b6f10bee544b5907127c9dfe39a7bb0de9c9b5a8788ae23e43f5c2b0c319e96b",
+      "bytes": 117251
+    },
+    {
+      "file": "screens/candidate-doubles-360.png",
+      "recorded": "a73bbe201b2823987bbc940c6ed75d9dbd157752ffb0cfe9237a37fa27436180",
+      "committed": "a73bbe201b2823987bbc940c6ed75d9dbd157752ffb0cfe9237a37fa27436180",
+      "working": "a73bbe201b2823987bbc940c6ed75d9dbd157752ffb0cfe9237a37fa27436180",
+      "bytes": 98980
+    },
+    {
+      "file": "screens/candidate-singles-1280.png",
+      "recorded": "32e56d65c7ec504f3145241f741bff6c1a24186e097204a44d2853df0456bcd8",
+      "committed": "32e56d65c7ec504f3145241f741bff6c1a24186e097204a44d2853df0456bcd8",
+      "working": "32e56d65c7ec504f3145241f741bff6c1a24186e097204a44d2853df0456bcd8",
+      "bytes": 116221
+    },
+    {
+      "file": "screens/candidate-singles-360.png",
+      "recorded": "dc0ca49f4ccf93a42fa3136cb1ed94ac39658e4ebea0c49362759187c02f9ae8",
+      "committed": "dc0ca49f4ccf93a42fa3136cb1ed94ac39658e4ebea0c49362759187c02f9ae8",
+      "working": "dc0ca49f4ccf93a42fa3136cb1ed94ac39658e4ebea0c49362759187c02f9ae8",
+      "bytes": 60391
+    },
+    {
+      "file": "screens/chrome-zoom-1.png",
+      "recorded": "f3f44e46f83d14f617cb859914427f119b5278b4f103067e0cbc830fab48da3e",
+      "committed": "f3f44e46f83d14f617cb859914427f119b5278b4f103067e0cbc830fab48da3e",
+      "working": "f3f44e46f83d14f617cb859914427f119b5278b4f103067e0cbc830fab48da3e",
+      "bytes": 167121
+    },
+    {
+      "file": "screens/hp-and-focus.png",
+      "recorded": "5c2cd97cf289f7297391f6dd72b28bdd8963a99335c7d5c493b1fe8c5f787cbb",
+      "committed": "5c2cd97cf289f7297391f6dd72b28bdd8963a99335c7d5c493b1fe8c5f787cbb",
+      "working": "5c2cd97cf289f7297391f6dd72b28bdd8963a99335c7d5c493b1fe8c5f787cbb",
+      "bytes": 85151
+    }
+  ],
+  "supplementalChecks": [
+    {
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "format": "singles",
+      "setup": {
+        "count": 8,
+        "minimumCssPx": 44,
+        "minimumActualPx": 45.984375,
+        "disabledCount": 1,
+        "buttons": [
+          {
+            "text": "리자몽 화염방사 · 에어슬래시",
+            "minHeight": 44,
+            "height": 90.96875,
+            "disabled": false
+          },
+          {
+            "text": "라이츄 10만볼트 · 볼트체인지",
+            "minHeight": 44,
+            "height": 90.96875,
+            "disabled": false
+          },
+          {
+            "text": "피카츄 10만볼트 · 전광석화",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "망나뇽 드래곤클로 · 신속",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "핫삼 불릿펀치 · 시저크로스",
+            "minHeight": 44,
+            "height": 90.96875,
+            "disabled": false
+          },
+          {
+            "text": "팬텀 섀도볼 · 오물폭탄",
+            "minHeight": 44,
+            "height": 90.96875,
+            "disabled": false
+          },
+          {
+            "text": "배틀 시작 (0/3)",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": true
+          },
+          {
+            "text": "배틀 준비로",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          }
+        ]
+      },
+      "action": {
+        "count": 10,
+        "minimumCssPx": 44,
+        "minimumActualPx": 44,
+        "disabledCount": 0,
+        "buttons": [
+          {
+            "text": "화염방사 불꽃 · 특수 · 기본 명중률 100% · PP 16",
+            "minHeight": 44,
+            "height": 109.421875,
+            "disabled": false
+          },
+          {
+            "text": "에어슬래시 비행 · 특수 · 기본 명중률 95% · PP 16",
+            "minHeight": 44,
+            "height": 109.421875,
+            "disabled": false
+          },
+          {
+            "text": "기술 확정",
+            "minHeight": 44,
+            "height": 44,
+            "disabled": false
+          },
+          {
+            "text": "망나뇽 · HP 166/166",
+            "minHeight": 44,
+            "height": 44,
+            "disabled": false
+          },
+          {
+            "text": "팬텀 · HP 135/135",
+            "minHeight": 44,
+            "height": 44,
+            "disabled": false
+          },
+          {
+            "text": "기권",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "배틀 기록 보기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "데미지 분석 닫기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "분석 닫기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "행동으로 돌아가기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          }
+        ]
+      },
+      "actionNeeded": "행동 선택 필요",
+      "disabledStyle": {
+        "opacity": "0.65",
+        "cursor": "default"
+      },
+      "startOutline": {
+        "visible": true,
+        "outline": "rgb(248, 212, 119)",
+        "widthCssPx": 2,
+        "offsetCssPx": 2,
+        "x": 21.59375,
+        "y": 584.25,
+        "width": 139.828125,
+        "height": 45.984375,
+        "foreground": "rgb(18, 33, 23)",
+        "fill": "rgb(185, 233, 195)",
+        "viewport": {
+          "width": 360,
+          "height": 740
+        },
+        "samples": [
+          {
+            "edge": "top",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "top",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "top",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          }
+        ],
+        "minAdjacentContrast": 12.253192859561569
+      },
+      "confirmOutline": {
+        "visible": true,
+        "outline": "rgb(248, 212, 119)",
+        "widthCssPx": 2,
+        "offsetCssPx": 2,
+        "x": 30.59375,
+        "y": 347.78125,
+        "width": 100.40625,
+        "height": 44,
+        "foreground": "rgb(18, 33, 23)",
+        "fill": "rgb(185, 233, 195)",
+        "viewport": {
+          "width": 360,
+          "height": 740
+        },
+        "samples": [
+          {
+            "edge": "top",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "left",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "right",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "top",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "left",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "right",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "top",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "left",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "right",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          }
+        ],
+        "minAdjacentContrast": 10.387806317567215
+      },
+      "visual": {
+        ".battle-ui h3": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "20px",
+          "lineHeight": "31px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "normal",
+          "padding": "0px"
+        },
+        ".field-name": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "normal",
+          "padding": "0px"
+        },
+        ".field-types": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "21.7px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(200, 212, 235)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "normal",
+          "padding": "0px"
+        },
+        ".field-card": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "21.7px",
+          "background": "rgb(32, 39, 58)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "1px",
+          "radius": "8px",
+          "gap": "3.52px 8px",
+          "padding": "8px"
+        },
+        ".battle-turn-layout": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "16px",
+          "padding": "0px"
+        },
+        ".damage-panel": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgb(32, 39, 58)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "1px",
+          "radius": "8px",
+          "gap": "normal",
+          "padding": "8px"
+        },
+        ".battle-support-controls": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "8px",
+          "padding": "0px"
+        }
+      },
+      "live": {
+        "idle": [
+          {
+            "role": null,
+            "live": "polite",
+            "className": "",
+            "text": "1턴"
+          },
+          {
+            "role": "status",
+            "live": null,
+            "className": "",
+            "text": "분석 조건을 불러오고 있습니다."
+          },
+          {
+            "role": null,
+            "live": "polite",
+            "className": "battle-log",
+            "text": "리자몽 출전괴력몬 출전"
+          }
+        ],
+        "processing": [
+          {
+            "role": null,
+            "live": "polite",
+            "className": "",
+            "text": "1턴"
+          },
+          {
+            "role": null,
+            "live": "polite",
+            "className": "battle-log",
+            "text": "리자몽 출전괴력몬 출전"
+          },
+          {
+            "role": "status",
+            "live": null,
+            "className": "",
+            "text": "연습 상대가 행동을 고르고 있습니다."
+          }
+        ],
+        "rejected": [
+          {
+            "role": null,
+            "live": "polite",
+            "className": "",
+            "text": "1턴"
+          },
+          {
+            "role": "status",
+            "live": null,
+            "className": "",
+            "text": "상대 특성과 분석할 기술을 선택해 주세요."
+          },
+          {
+            "role": null,
+            "live": "polite",
+            "className": "battle-log",
+            "text": "리자몽 출전괴력몬 출전"
+          },
+          {
+            "role": "alert",
+            "live": null,
+            "className": "feedback",
+            "text": "IR-02 controlled submit rejection"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "format": "doubles",
+      "setup": {
+        "count": 8,
+        "minimumCssPx": 44,
+        "minimumActualPx": 45.984375,
+        "disabledCount": 1,
+        "buttons": [
+          {
+            "text": "리자몽 화염방사 · 에어슬래시",
+            "minHeight": 44,
+            "height": 90.96875,
+            "disabled": false
+          },
+          {
+            "text": "라이츄 10만볼트 · 볼트체인지",
+            "minHeight": 44,
+            "height": 90.96875,
+            "disabled": false
+          },
+          {
+            "text": "피카츄 10만볼트 · 전광석화",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "망나뇽 드래곤클로 · 신속",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "핫삼 불릿펀치 · 시저크로스",
+            "minHeight": 44,
+            "height": 90.96875,
+            "disabled": false
+          },
+          {
+            "text": "팬텀 섀도볼 · 오물폭탄",
+            "minHeight": 44,
+            "height": 90.96875,
+            "disabled": false
+          },
+          {
+            "text": "배틀 시작 (0/4)",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": true
+          },
+          {
+            "text": "배틀 준비로",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          }
+        ]
+      },
+      "action": {
+        "count": 14,
+        "minimumCssPx": 44,
+        "minimumActualPx": 44,
+        "disabledCount": 1,
+        "buttons": [
+          {
+            "text": "화염방사 불꽃 · 특수 · 기본 명중률 100% · PP 16",
+            "minHeight": 44,
+            "height": 109.421875,
+            "disabled": false
+          },
+          {
+            "text": "에어슬래시 비행 · 특수 · 기본 명중률 95% · PP 16",
+            "minHeight": 44,
+            "height": 109.421875,
+            "disabled": false
+          },
+          {
+            "text": "망나뇽(으)로 교체",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "팬텀(으)로 교체",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": true
+          },
+          {
+            "text": "10만볼트 전기 · 특수 · 기본 명중률 100% · PP 16",
+            "minHeight": 44,
+            "height": 109.421875,
+            "disabled": false
+          },
+          {
+            "text": "볼트체인지 전기 · 특수 · 기본 명중률 100% · PP 20",
+            "minHeight": 44,
+            "height": 109.421875,
+            "disabled": false
+          },
+          {
+            "text": "망나뇽(으)로 교체",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "팬텀(으)로 교체",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "턴 확정",
+            "minHeight": 44,
+            "height": 44,
+            "disabled": false
+          },
+          {
+            "text": "기권",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "배틀 기록 보기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "데미지 분석 닫기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "분석 닫기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "행동으로 돌아가기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          }
+        ]
+      },
+      "actionNeeded": "아군 A · 행동 선택 필요 / 아군 B · 행동 선택 필요",
+      "targetNeeded": "아군 A · 대상 선택 필요 / 아군 B · 행동 선택 필요",
+      "disabledStyle": {
+        "opacity": "0.65",
+        "cursor": "default"
+      },
+      "startOutline": {
+        "visible": true,
+        "outline": "rgb(248, 212, 119)",
+        "widthCssPx": 2,
+        "offsetCssPx": 2,
+        "x": 21.59375,
+        "y": 625.046875,
+        "width": 140.484375,
+        "height": 45.984375,
+        "foreground": "rgb(18, 33, 23)",
+        "fill": "rgb(185, 233, 195)",
+        "viewport": {
+          "width": 360,
+          "height": 740
+        },
+        "samples": [
+          {
+            "edge": "top",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "top",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "top",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          }
+        ],
+        "minAdjacentContrast": 12.253192859561569
+      },
+      "confirmOutline": {
+        "visible": true,
+        "outline": "rgb(248, 212, 119)",
+        "widthCssPx": 2,
+        "offsetCssPx": 2,
+        "x": 21.59375,
+        "y": 415.421875,
+        "width": 84.40625,
+        "height": 44,
+        "foreground": "rgb(18, 33, 23)",
+        "fill": "rgb(185, 233, 195)",
+        "viewport": {
+          "width": 360,
+          "height": 740
+        },
+        "samples": [
+          {
+            "edge": "top",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "top",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "top",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          }
+        ],
+        "minAdjacentContrast": 12.253192859561569
+      },
+      "visual": {
+        ".battle-ui h3": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "20px",
+          "lineHeight": "31px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "normal",
+          "padding": "0px"
+        },
+        ".field-name": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "normal",
+          "padding": "0px"
+        },
+        ".field-types": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "21.7px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(200, 212, 235)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "normal",
+          "padding": "0px"
+        },
+        ".field-card": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "21.7px",
+          "background": "rgb(32, 39, 58)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "1px",
+          "radius": "8px",
+          "gap": "3.52px 8px",
+          "padding": "8px"
+        },
+        ".battle-turn-layout": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "16px",
+          "padding": "0px"
+        },
+        ".damage-panel": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgb(32, 39, 58)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "1px",
+          "radius": "8px",
+          "gap": "normal",
+          "padding": "8px"
+        },
+        ".battle-support-controls": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "8px",
+          "padding": "0px"
+        }
+      },
+      "live": {
+        "idle": [
+          {
+            "role": null,
+            "live": "polite",
+            "className": "",
+            "text": "1턴"
+          },
+          {
+            "role": "status",
+            "live": null,
+            "className": "",
+            "text": "분석 조건을 불러오고 있습니다."
+          },
+          {
+            "role": null,
+            "live": "polite",
+            "className": "battle-log",
+            "text": "리자몽 출전라이츄 출전괴력몬 출전잠만보 출전"
+          }
+        ],
+        "processing": [
+          {
+            "role": null,
+            "live": "polite",
+            "className": "",
+            "text": "1턴"
+          },
+          {
+            "role": null,
+            "live": "polite",
+            "className": "battle-log",
+            "text": "리자몽 출전라이츄 출전괴력몬 출전잠만보 출전"
+          },
+          {
+            "role": "status",
+            "live": null,
+            "className": "",
+            "text": "연습 상대가 행동을 고르고 있습니다."
+          }
+        ],
+        "rejected": [
+          {
+            "role": null,
+            "live": "polite",
+            "className": "",
+            "text": "1턴"
+          },
+          {
+            "role": "status",
+            "live": null,
+            "className": "",
+            "text": "상대 특성과 분석할 기술을 선택해 주세요."
+          },
+          {
+            "role": null,
+            "live": "polite",
+            "className": "battle-log",
+            "text": "리자몽 출전라이츄 출전괴력몬 출전잠만보 출전"
+          },
+          {
+            "role": "alert",
+            "live": null,
+            "className": "feedback",
+            "text": "IR-02 controlled submit rejection"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "format": "singles",
+      "setup": {
+        "count": 8,
+        "minimumCssPx": 44,
+        "minimumActualPx": 45.984375,
+        "disabledCount": 1,
+        "buttons": [
+          {
+            "text": "리자몽 화염방사 · 에어슬래시",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "라이츄 10만볼트 · 볼트체인지",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "피카츄 10만볼트 · 전광석화",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "망나뇽 드래곤클로 · 신속",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "핫삼 불릿펀치 · 시저크로스",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "팬텀 섀도볼 · 오물폭탄",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "배틀 시작 (0/3)",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": true
+          },
+          {
+            "text": "배틀 준비로",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          }
+        ]
+      },
+      "action": {
+        "count": 10,
+        "minimumCssPx": 44,
+        "minimumActualPx": 44,
+        "disabledCount": 0,
+        "buttons": [
+          {
+            "text": "화염방사 불꽃 · 특수 · 기본 명중률 100% · PP 16",
+            "minHeight": 44,
+            "height": 87.734375,
+            "disabled": false
+          },
+          {
+            "text": "에어슬래시 비행 · 특수 · 기본 명중률 95% · PP 16",
+            "minHeight": 44,
+            "height": 87.734375,
+            "disabled": false
+          },
+          {
+            "text": "기술 확정",
+            "minHeight": 44,
+            "height": 44,
+            "disabled": false
+          },
+          {
+            "text": "망나뇽 · HP 166/166",
+            "minHeight": 44,
+            "height": 44,
+            "disabled": false
+          },
+          {
+            "text": "팬텀 · HP 135/135",
+            "minHeight": 44,
+            "height": 44,
+            "disabled": false
+          },
+          {
+            "text": "기권",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "배틀 기록 보기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "데미지 분석 닫기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "분석 닫기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "행동으로 돌아가기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          }
+        ]
+      },
+      "actionNeeded": "행동 선택 필요",
+      "disabledStyle": {
+        "opacity": "0.65",
+        "cursor": "default"
+      },
+      "startOutline": {
+        "visible": true,
+        "outline": "rgb(248, 212, 119)",
+        "widthCssPx": 2,
+        "offsetCssPx": 2,
+        "x": 304,
+        "y": 490.8125,
+        "width": 139.828125,
+        "height": 45.984375,
+        "foreground": "rgb(18, 33, 23)",
+        "fill": "rgb(185, 233, 195)",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "samples": [
+          {
+            "edge": "top",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "top",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "top",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          }
+        ],
+        "minAdjacentContrast": 12.253192859561569
+      },
+      "confirmOutline": {
+        "visible": true,
+        "outline": "rgb(248, 212, 119)",
+        "widthCssPx": 2,
+        "offsetCssPx": 2,
+        "x": 313,
+        "y": 679.578125,
+        "width": 100.40625,
+        "height": 44,
+        "foreground": "rgb(18, 33, 23)",
+        "fill": "rgb(185, 233, 195)",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "samples": [
+          {
+            "edge": "top",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "left",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "right",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "top",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "left",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "right",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "top",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "left",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          },
+          {
+            "edge": "right",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              32,
+              39,
+              58
+            ],
+            "contrast": 10.387806317567215
+          }
+        ],
+        "minAdjacentContrast": 10.387806317567215
+      },
+      "visual": {
+        ".battle-ui h3": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "20px",
+          "lineHeight": "31px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "normal",
+          "padding": "0px"
+        },
+        ".field-name": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "normal",
+          "padding": "0px"
+        },
+        ".field-types": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "21.7px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(200, 212, 235)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "normal",
+          "padding": "0px"
+        },
+        ".field-card": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "21.7px",
+          "background": "rgb(32, 39, 58)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "1px",
+          "radius": "8px",
+          "gap": "3.52px 8px",
+          "padding": "8px"
+        },
+        ".battle-turn-layout": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "16px",
+          "padding": "0px"
+        },
+        ".damage-panel": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgb(32, 39, 58)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "1px",
+          "radius": "8px",
+          "gap": "normal",
+          "padding": "8px"
+        },
+        ".battle-support-controls": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "8px",
+          "padding": "0px"
+        }
+      },
+      "live": {
+        "idle": [
+          {
+            "role": null,
+            "live": "polite",
+            "className": "",
+            "text": "1턴"
+          },
+          {
+            "role": "status",
+            "live": null,
+            "className": "",
+            "text": "분석 조건을 불러오고 있습니다."
+          },
+          {
+            "role": null,
+            "live": "polite",
+            "className": "battle-log",
+            "text": "리자몽 출전괴력몬 출전"
+          }
+        ],
+        "processing": [
+          {
+            "role": null,
+            "live": "polite",
+            "className": "",
+            "text": "1턴"
+          },
+          {
+            "role": null,
+            "live": "polite",
+            "className": "battle-log",
+            "text": "리자몽 출전괴력몬 출전"
+          },
+          {
+            "role": "status",
+            "live": null,
+            "className": "",
+            "text": "연습 상대가 행동을 고르고 있습니다."
+          }
+        ],
+        "rejected": [
+          {
+            "role": null,
+            "live": "polite",
+            "className": "",
+            "text": "1턴"
+          },
+          {
+            "role": "status",
+            "live": null,
+            "className": "",
+            "text": "상대 특성과 분석할 기술을 선택해 주세요."
+          },
+          {
+            "role": null,
+            "live": "polite",
+            "className": "battle-log",
+            "text": "리자몽 출전괴력몬 출전"
+          },
+          {
+            "role": "alert",
+            "live": null,
+            "className": "feedback",
+            "text": "IR-02 controlled submit rejection"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "format": "doubles",
+      "setup": {
+        "count": 8,
+        "minimumCssPx": 44,
+        "minimumActualPx": 45.984375,
+        "disabledCount": 1,
+        "buttons": [
+          {
+            "text": "리자몽 화염방사 · 에어슬래시",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "라이츄 10만볼트 · 볼트체인지",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "피카츄 10만볼트 · 전광석화",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "망나뇽 드래곤클로 · 신속",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "핫삼 불릿펀치 · 시저크로스",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "팬텀 섀도볼 · 오물폭탄",
+            "minHeight": 44,
+            "height": 69.28125,
+            "disabled": false
+          },
+          {
+            "text": "배틀 시작 (0/4)",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": true
+          },
+          {
+            "text": "배틀 준비로",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          }
+        ]
+      },
+      "action": {
+        "count": 14,
+        "minimumCssPx": 44,
+        "minimumActualPx": 44,
+        "disabledCount": 1,
+        "buttons": [
+          {
+            "text": "화염방사 불꽃 · 특수 · 기본 명중률 100% · PP 16",
+            "minHeight": 44,
+            "height": 87.734375,
+            "disabled": false
+          },
+          {
+            "text": "에어슬래시 비행 · 특수 · 기본 명중률 95% · PP 16",
+            "minHeight": 44,
+            "height": 87.734375,
+            "disabled": false
+          },
+          {
+            "text": "망나뇽(으)로 교체",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "팬텀(으)로 교체",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": true
+          },
+          {
+            "text": "10만볼트 전기 · 특수 · 기본 명중률 100% · PP 16",
+            "minHeight": 44,
+            "height": 87.734375,
+            "disabled": false
+          },
+          {
+            "text": "볼트체인지 전기 · 특수 · 기본 명중률 100% · PP 20",
+            "minHeight": 44,
+            "height": 87.734375,
+            "disabled": false
+          },
+          {
+            "text": "망나뇽(으)로 교체",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "팬텀(으)로 교체",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "턴 확정",
+            "minHeight": 44,
+            "height": 44,
+            "disabled": false
+          },
+          {
+            "text": "기권",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "배틀 기록 보기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "데미지 분석 닫기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "분석 닫기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          },
+          {
+            "text": "행동으로 돌아가기",
+            "minHeight": 44,
+            "height": 45.984375,
+            "disabled": false
+          }
+        ]
+      },
+      "actionNeeded": "아군 A · 행동 선택 필요 / 아군 B · 행동 선택 필요",
+      "targetNeeded": "아군 A · 대상 선택 필요 / 아군 B · 행동 선택 필요",
+      "disabledStyle": {
+        "opacity": "0.65",
+        "cursor": "default"
+      },
+      "startOutline": {
+        "visible": true,
+        "outline": "rgb(248, 212, 119)",
+        "widthCssPx": 2,
+        "offsetCssPx": 2,
+        "x": 304,
+        "y": 490.8125,
+        "width": 140.484375,
+        "height": 45.984375,
+        "foreground": "rgb(18, 33, 23)",
+        "fill": "rgb(185, 233, 195)",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "samples": [
+          {
+            "edge": "top",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "top",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "top",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          }
+        ],
+        "minAdjacentContrast": 12.253192859561569
+      },
+      "confirmOutline": {
+        "visible": true,
+        "outline": "rgb(248, 212, 119)",
+        "widthCssPx": 2,
+        "offsetCssPx": 2,
+        "x": 304,
+        "y": 491.5625,
+        "width": 84.40625,
+        "height": 44,
+        "foreground": "rgb(18, 33, 23)",
+        "fill": "rgb(185, 233, 195)",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "samples": [
+          {
+            "edge": "top",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.25,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "top",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.5,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "top",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "bottom",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "left",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          },
+          {
+            "edge": "right",
+            "fraction": 0.75,
+            "ring": [
+              248,
+              212,
+              119
+            ],
+            "gap": [
+              21,
+              25,
+              37
+            ],
+            "contrast": 12.253192859561569
+          }
+        ],
+        "minAdjacentContrast": 12.253192859561569
+      },
+      "visual": {
+        ".battle-ui h3": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "20px",
+          "lineHeight": "31px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "normal",
+          "padding": "0px"
+        },
+        ".field-name": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "normal",
+          "padding": "0px"
+        },
+        ".field-types": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "21.7px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(200, 212, 235)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "normal",
+          "padding": "0px"
+        },
+        ".field-card": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "21.7px",
+          "background": "rgb(32, 39, 58)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "1px",
+          "radius": "8px",
+          "gap": "3.52px 8px",
+          "padding": "8px"
+        },
+        ".battle-turn-layout": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "16px",
+          "padding": "0px"
+        },
+        ".damage-panel": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgb(32, 39, 58)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "1px",
+          "radius": "8px",
+          "gap": "normal",
+          "padding": "8px"
+        },
+        ".battle-support-controls": {
+          "font": "system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "24.8px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(242, 245, 251)",
+          "borderWidth": "0px",
+          "radius": "0px",
+          "gap": "8px",
+          "padding": "0px"
+        }
+      },
+      "live": {
+        "idle": [
+          {
+            "role": null,
+            "live": "polite",
+            "className": "",
+            "text": "1턴"
+          },
+          {
+            "role": "status",
+            "live": null,
+            "className": "",
+            "text": "분석 조건을 불러오고 있습니다."
+          },
+          {
+            "role": null,
+            "live": "polite",
+            "className": "battle-log",
+            "text": "리자몽 출전라이츄 출전괴력몬 출전잠만보 출전"
+          }
+        ],
+        "processing": [
+          {
+            "role": null,
+            "live": "polite",
+            "className": "",
+            "text": "1턴"
+          },
+          {
+            "role": null,
+            "live": "polite",
+            "className": "battle-log",
+            "text": "리자몽 출전라이츄 출전괴력몬 출전잠만보 출전"
+          },
+          {
+            "role": "status",
+            "live": null,
+            "className": "",
+            "text": "연습 상대가 행동을 고르고 있습니다."
+          }
+        ],
+        "rejected": [
+          {
+            "role": null,
+            "live": "polite",
+            "className": "",
+            "text": "1턴"
+          },
+          {
+            "role": "status",
+            "live": null,
+            "className": "",
+            "text": "상대 특성과 분석할 기술을 선택해 주세요."
+          },
+          {
+            "role": null,
+            "live": "polite",
+            "className": "battle-log",
+            "text": "리자몽 출전라이츄 출전괴력몬 출전잠만보 출전"
+          },
+          {
+            "role": "alert",
+            "live": null,
+            "className": "feedback",
+            "text": "IR-02 controlled submit rejection"
+          }
+        ]
+      }
+    }
+  ],
+  "regression": {
+    "startTime": "2026-12-15T08:01:42.549Z",
+    "duration": 303208.015,
+    "expected": 139,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "workers": 1,
+    "channel": "chrome",
+    "sameTestNames": 139,
+    "newTests": 0,
+    "deletedTests": 0,
+    "retries": 0,
+    "p201LayoutObservations": 36,
+    "results": [
+      {
+        "file": "ai-policy.spec.ts",
+        "line": 26,
+        "name": "확정된 싱글 행동에 따라 AI가 공격 또는 교체를 선택하고 실제 난수를 조회하지 않는다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 193
+          }
+        ]
+      },
+      {
+        "file": "ai-policy.spec.ts",
+        "line": 48,
+        "name": "더블 AI가 한 조합만 확정하고 동시 기절을 서로 다른 대기 포켓몬으로 교체한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 757
+          }
+        ]
+      },
+      {
+        "file": "ai-policy.spec.ts",
+        "line": 76,
+        "name": "고정 편성의 데미지와 더블 전체 공격 보정을 그대로 계산한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 46
+          }
+        ]
+      },
+      {
+        "file": "battle-keyboard.spec.ts",
+        "line": 83,
+        "name": "360px 싱글배틀을 키보드로 완주한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2720
+          }
+        ]
+      },
+      {
+        "file": "battle-keyboard.spec.ts",
+        "line": 83,
+        "name": "360px 더블배틀을 키보드로 완주한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 5737
+          }
+        ]
+      },
+      {
+        "file": "battle-keyboard.spec.ts",
+        "line": 83,
+        "name": "1280px 싱글배틀을 키보드로 완주한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2307
+          }
+        ]
+      },
+      {
+        "file": "battle-keyboard.spec.ts",
+        "line": 83,
+        "name": "1280px 더블배틀을 키보드로 완주한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 6190
+          }
+        ]
+      },
+      {
+        "file": "battle-keyboard.spec.ts",
+        "line": 146,
+        "name": "더블에서 키보드로 단일·다수·아군 대상 기술을 구분해 선택한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2510
+          }
+        ]
+      },
+      {
+        "file": "damage-preview.spec.ts",
+        "line": 34,
+        "name": "싱글에서 주는 피해와 받는 피해를 보고 기술 선택을 유지한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1669
+          }
+        ]
+      },
+      {
+        "file": "damage-preview.spec.ts",
+        "line": 61,
+        "name": "더블에서 실제로 고른 상대의 가정과 피해로 갱신한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1531
+          }
+        ]
+      },
+      {
+        "file": "damage-preview.spec.ts",
+        "line": 141,
+        "name": "W-04-04 and W-04-05 discard stale target, A→B→A, turn, envelope and battle responses",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2566
+          }
+        ]
+      },
+      {
+        "file": "damage-preview.spec.ts",
+        "line": 199,
+        "name": "W-06-02 closing, reopening and latest errors preserve target, switch and real mega drafts",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1820
+          }
+        ]
+      },
+      {
+        "file": "damage-preview.spec.ts",
+        "line": 255,
+        "name": "W-02-05 the form update invalidates the previous panel response and assumptions",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1631
+          }
+        ]
+      },
+      {
+        "file": "damage-preview.spec.ts",
+        "line": 302,
+        "name": "P2-01 상대 슬롯 A1 → B1 → A2의 지연 응답을 폐기한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1511
+          }
+        ]
+      },
+      {
+        "file": "deployment.spec.ts",
+        "line": 11,
+        "name": "공개용 화면 경로를 리라이트하고 프로덕션 빌드에서 하위 화면과 정적 파일을 불러온다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2132
+          }
+        ]
+      },
+      {
+        "file": "deployment.spec.ts",
+        "line": 34,
+        "name": "세션 없이 진행·결과 주소로 접속하면 준비 화면과 쿼리 조건이 복원된다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 263
+          }
+        ]
+      },
+      {
+        "file": "deployment.spec.ts",
+        "line": 44,
+        "name": "진행 중 새로고침하면 같은 랭크 경기를 재개하고 결과를 저장한 뒤 준비 주소로 돌아온다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2476
+          }
+        ]
+      },
+      {
+        "file": "deployment.spec.ts",
+        "line": 69,
+        "name": "단판 연습에서 다른 화면으로 이동하기 전에 진행 중인 경기를 알린다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1396
+          }
+        ]
+      },
+      {
+        "file": "deployment.spec.ts",
+        "line": 89,
+        "name": "IR-03 진행 중인 배틀에서 출처 안내 이탈 확인을 적용한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1377
+          }
+        ]
+      },
+      {
+        "file": "dex.spec.ts",
+        "line": 6,
+        "name": "포켓몬 이름과 도감 번호로 찾고 습득 기술을 양방향으로 확인한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 4909
+          }
+        ]
+      },
+      {
+        "file": "dex.spec.ts",
+        "line": 43,
+        "name": "기술 검색 순서, 검색 조건 복원, 가변 위력과 잘못된 주소를 확인한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 4762
+          }
+        ]
+      },
+      {
+        "file": "dex.spec.ts",
+        "line": 68,
+        "name": "M-D 공식 폼을 검색해 새 폼의 기술·특성·메가스톤을 지정한 샘플을 저장한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 4843
+          }
+        ]
+      },
+      {
+        "file": "dex.spec.ts",
+        "line": 106,
+        "name": "moonblast의 검증 문구와 카탈로그 정보를 두 경로에서 표시한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2917
+          }
+        ]
+      },
+      {
+        "file": "dex.spec.ts",
+        "line": 106,
+        "name": "protect의 검증 문구와 카탈로그 정보를 두 경로에서 표시한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2960
+          }
+        ]
+      },
+      {
+        "file": "dex.spec.ts",
+        "line": 106,
+        "name": "flamethrower의 검증 문구와 카탈로그 정보를 두 경로에서 표시한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2932
+          }
+        ]
+      },
+      {
+        "file": "dex.spec.ts",
+        "line": 106,
+        "name": "tripleaxel의 검증 문구와 카탈로그 정보를 두 경로에서 표시한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2912
+          }
+        ]
+      },
+      {
+        "file": "doubles.spec.ts",
+        "line": 3,
+        "name": "더블에서 4마리를 선출하고 두 슬롯의 행동과 대상을 함께 확정해 완주한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 3350
+          }
+        ]
+      },
+      {
+        "file": "engine-worker.spec.ts",
+        "line": 4,
+        "name": "필드 효과는 공개된 중첩 수와 지속시간만 전달한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2
+          }
+        ]
+      },
+      {
+        "file": "engine-worker.spec.ts",
+        "line": 40,
+        "name": "Worker가 M-D 싱글·더블과 편성 제한을 검증한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1216
+          }
+        ]
+      },
+      {
+        "file": "engine-worker.spec.ts",
+        "line": 58,
+        "name": "배틀 필드는 아군 하단 왼쪽과 상대 상단 오른쪽을 유지한다 (singles)",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1321
+          }
+        ]
+      },
+      {
+        "file": "engine-worker.spec.ts",
+        "line": 58,
+        "name": "배틀 필드는 아군 하단 왼쪽과 상대 상단 오른쪽을 유지한다 (doubles)",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1363
+          }
+        ]
+      },
+      {
+        "file": "engine-worker.spec.ts",
+        "line": 97,
+        "name": "M-D 싱글에서 선출하고 메가진화한 뒤 경기를 마친다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2317
+          }
+        ]
+      },
+      {
+        "file": "engine-worker.spec.ts",
+        "line": 165,
+        "name": "싱글에서 강제 교체가 끝나면 기술 선택으로 돌아간다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1556
+          }
+        ]
+      },
+      {
+        "file": "md-damage.spec.ts",
+        "line": 46,
+        "name": "Heatran의 일반·메가 양방향 데미지가 엔진의 16개 난수 범위와 일치한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 19
+          }
+        ]
+      },
+      {
+        "file": "md-damage.spec.ts",
+        "line": 46,
+        "name": "Latias의 일반·메가 양방향 데미지가 엔진의 16개 난수 범위와 일치한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 9
+          }
+        ]
+      },
+      {
+        "file": "md-damage.spec.ts",
+        "line": 46,
+        "name": "Latios의 일반·메가 양방향 데미지가 엔진의 16개 난수 범위와 일치한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 8
+          }
+        ]
+      },
+      {
+        "file": "md-damage.spec.ts",
+        "line": 64,
+        "name": "상대가 메가진화할 때 공개된 스톤을 적용하고 탁쳐서떨구기 피해를 대조한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 9
+          }
+        ]
+      },
+      {
+        "file": "md-damage.spec.ts",
+        "line": 86,
+        "name": "상대 가정은 공개된 폼의 기술·특성 목록을 사용한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 3
+          }
+        ]
+      },
+      {
+        "file": "md-roster.spec.ts",
+        "line": 22,
+        "name": "M-D 폼 단위로 참가 자격과 특성을 적용하고 같은 종의 다른 폼은 중복으로 본다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 20
+          }
+        ]
+      },
+      {
+        "file": "md-roster.spec.ts",
+        "line": 50,
+        "name": "singles에서 새 폼이 포함된 저장 파티로 선출하고 메가히드런으로 전환한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 58
+          }
+        ]
+      },
+      {
+        "file": "md-roster.spec.ts",
+        "line": 50,
+        "name": "doubles에서 새 폼이 포함된 저장 파티로 선출하고 메가히드런으로 전환한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 546
+          }
+        ]
+      },
+      {
+        "file": "mode-completion.spec.ts",
+        "line": 114,
+        "name": "연승 챌린지 싱글배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 4109
+          }
+        ]
+      },
+      {
+        "file": "mode-completion.spec.ts",
+        "line": 114,
+        "name": "연승 챌린지 더블배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 6463
+          }
+        ]
+      },
+      {
+        "file": "mode-completion.spec.ts",
+        "line": 114,
+        "name": "랭크 연습 싱글배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 3200
+          }
+        ]
+      },
+      {
+        "file": "mode-completion.spec.ts",
+        "line": 114,
+        "name": "랭크 연습 더블배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 5576
+          }
+        ]
+      },
+      {
+        "file": "mode-completion.spec.ts",
+        "line": 114,
+        "name": "토너먼트 싱글배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 8550
+          }
+        ]
+      },
+      {
+        "file": "mode-completion.spec.ts",
+        "line": 114,
+        "name": "토너먼트 더블배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 5219
+          }
+        ]
+      },
+      {
+        "file": "p2-01-layout.spec.ts",
+        "line": 221,
+        "name": "P2-01 싱글 상태와 필드 배치 360",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2875
+          }
+        ]
+      },
+      {
+        "file": "p2-01-layout.spec.ts",
+        "line": 264,
+        "name": "P2-01 더블 상태와 필드 배치 360",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 5529
+          }
+        ]
+      },
+      {
+        "file": "p2-01-layout.spec.ts",
+        "line": 221,
+        "name": "P2-01 싱글 상태와 필드 배치 1280",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2935
+          }
+        ]
+      },
+      {
+        "file": "p2-01-layout.spec.ts",
+        "line": 264,
+        "name": "P2-01 더블 상태와 필드 배치 1280",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 5638
+          }
+        ]
+      },
+      {
+        "file": "p2-03-ui.spec.ts",
+        "line": 98,
+        "name": "P2-03 기준과 후보의 네 화면 및 실제 Worker 명령을 비교한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 15847
+          }
+        ]
+      },
+      {
+        "file": "p2-03-ui.spec.ts",
+        "line": 138,
+        "name": "P2-03 같은 오리진의 기준 저장 데이터를 후보에서 이어서 처리한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2617
+          }
+        ]
+      },
+      {
+        "file": "p2-03-ui.spec.ts",
+        "line": 173,
+        "name": "P2-03 허용된 빈 대상·대상 입력 없는 기술·강제 교체의 전송 계약을 기준과 비교한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 3574
+          }
+        ]
+      },
+      {
+        "file": "p2-03-ui.spec.ts",
+        "line": 260,
+        "name": "P2-03 9개 반응형 경계에서 열린 분석과 선택·포커스를 보존한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1706
+          }
+        ]
+      },
+      {
+        "file": "p2-03-ui.spec.ts",
+        "line": 313,
+        "name": "P2-03 동일 리비전 제출 오류와 사용자 포커스를 보존하고 새 단계에서 복구한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1581
+          }
+        ]
+      },
+      {
+        "file": "p2-03-ui.spec.ts",
+        "line": 359,
+        "name": "P2-03 이전 경기와 리비전의 분석 응답은 현재 초안·포커스를 바꾸지 않는다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1514
+          }
+        ]
+      },
+      {
+        "file": "p2-03-ui.spec.ts",
+        "line": 403,
+        "name": "P2-03 포커스·선택 대비와 HP 미확인·기절·빈 슬롯의 DOM을 대조한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1624
+          }
+        ]
+      },
+      {
+        "file": "p2-03-ui.spec.ts",
+        "line": 462,
+        "name": "P2-03 실제 Chrome 페이지 줌과 긴 정보를 두 열·한 열에서 확인한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2808
+          }
+        ]
+      },
+      {
+        "file": "rank.spec.ts",
+        "line": 4,
+        "name": "랭크 매칭은 가장 가까운 상대를 고르고 기획서의 레이팅 공식을 적용한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 3
+          }
+        ]
+      },
+      {
+        "file": "rank.spec.ts",
+        "line": 27,
+        "name": "랭크 경기를 재개하고 두 탭의 결과를 한 번만 반영하며 싱글과 더블을 따로 저장한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 15173
+          }
+        ]
+      },
+      {
+        "file": "saved-party.spec.ts",
+        "line": 30,
+        "name": "샘플과 파티를 다시 불러오고 저장한 파티로 싱글을 완주한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 11762
+          }
+        ]
+      },
+      {
+        "file": "saved-party.spec.ts",
+        "line": 148,
+        "name": "호환되지 않는 기술과 포인트 배분, 참가할 수 없는 파티를 거부한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 3516
+          }
+        ]
+      },
+      {
+        "file": "saved-party.spec.ts",
+        "line": 174,
+        "name": "다른 탭의 수정과 충돌하면 기존 데이터와 작성 중인 내용을 유지한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2614
+          }
+        ]
+      },
+      {
+        "file": "sprite-build.spec.ts",
+        "line": 7,
+        "name": "IR-03 실제 Vite 게이트에서 정적 파일·번들 우회·출력 유입을 거부한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 4903
+          }
+        ]
+      },
+      {
+        "file": "sprite-build.spec.ts",
+        "line": 56,
+        "name": "IR-03 프로덕션 UI와 Worker 번들의 라이선스 고지를 대조한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 742
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 30,
+        "name": "P2-02-01 원본 376폼·752방향의 조사 키가 현재 카탈로그와 정확히 대응한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 10
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 38,
+        "name": "P2-02-02 빈 공개 목록과 유효한 대상만 공개 입력으로 생성한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 4
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 미승인 폼",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 3
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 승인 식별자 누락",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 방향 불일치",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 다른 리비전",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 잘못된 경로",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 잘못된 해시",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 존재하지 않는 내부 ID",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 시각 부적합",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 권리 미확인",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 권리 만료",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 권리 철회",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 후보 UI 실패",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 후보 UI 증적 누락",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 승인 이후 조건 변경",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 68,
+        "name": "P2-02-02 빌드 거부 · 외부 방식 승인 누락",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "file": "sprite-gate.spec.ts",
+        "line": 75,
+        "name": "P2-02-02 중복 키와 합성 테스트 산출물·비공개 입력을 거부한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 138,
+        "name": "P2-02-03 디코딩 전에는 아이콘이고 3초 제한 뒤 같은 폼의 앞면으로 진행한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 3440
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 160,
+        "name": "IR-03 2999/3000ms 디코딩 경계, 현재 세대 거부와 늦은 성공의 역순",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 4421
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 202,
+        "name": "IR-03 서로 다른 실제 일루전 경기의 공개 필드·접근성·요청을 비교한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 545
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 241,
+        "name": "P2-02-03 A→B→A와 빈 슬롯·이탈은 폐기한 디코딩 결과를 적용하지 않는다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 510
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 273,
+        "name": "P2-02-03 손상된 양방향 후보는 아이콘으로 끝나고 미승인 폼은 요청하지 않는다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 335
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 289,
+        "name": "P2-02-04 공개 폼·전환과 고정 영역 360",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 529
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 316,
+        "name": "IR-03 싱글·더블 이미지 실패와 제한 경계의 고정 영역 360",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 419
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 289,
+        "name": "P2-02-04 공개 폼·전환과 고정 영역 1280",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 482
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 316,
+        "name": "IR-03 싱글·더블 이미지 실패와 제한 경계의 고정 영역 1280",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 431
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 347,
+        "name": "P2-02-03 도감의 가시 영역과 검색 교체가 요청 범위를 정한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1705
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 372,
+        "name": "P2-02-03 샘플 폼과 파티는 저장된 복사본의 앞면을 표시한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 5216
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 406,
+        "name": "IR-03 샘플·파티·도감의 지연 중 조작과 고정 영역 360",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 6304
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 406,
+        "name": "IR-03 샘플·파티·도감의 지연 중 조작과 고정 영역 1280",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 6176
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 469,
+        "name": "IR-03 도감에서 이미지 응답 보류 중 빠른 스크롤·검색·화면 이동을 계속 처리한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 3810
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 523,
+        "name": "IR-03 실제 배틀에서 스프라이트 디코딩 중 기술 조작을 계속한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 5199
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 559,
+        "name": "P2-02-02 실제 빈 목록과 CSP 및 출처 직접 진입을 확인한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 703
+          }
+        ]
+      },
+      {
+        "file": "sprites.spec.ts",
+        "line": 598,
+        "name": "IR-03 제품 CSP에서 CSS·srcset·preload 이미지 시도를 차단하고 리소스 힌트가 없다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1049
+          }
+        ]
+      },
+      {
+        "file": "storage-data-notice.spec.ts",
+        "line": 97,
+        "name": "N-04-01·02 저장 화면의 안내, 대비, 조작 360px",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 10234
+          }
+        ]
+      },
+      {
+        "file": "storage-data-notice.spec.ts",
+        "line": 97,
+        "name": "N-04-01·02 저장 화면의 안내, 대비, 조작 1280px",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 10366
+          }
+        ]
+      },
+      {
+        "file": "storage-data-notice.spec.ts",
+        "line": 207,
+        "name": "N-04-03 저장 기록은 새로고침 뒤 유지되고 사이트 데이터 삭제 뒤 초기화된다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 8899
+          }
+        ]
+      },
+      {
+        "file": "storage-data-notice.spec.ts",
+        "line": 297,
+        "name": "m-02·S-01 샘플 조회 대기·실패 및 저장 실패에도 안내가 표시된다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 4563
+          }
+        ]
+      },
+      {
+        "file": "storage-data-notice.spec.ts",
+        "line": 297,
+        "name": "m-02·S-01 파티 조회 대기·실패 및 저장 실패에도 안내가 표시된다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 4665
+          }
+        ]
+      },
+      {
+        "file": "streak.spec.ts",
+        "line": 16,
+        "name": "상대 팀을 시드로 재현하고 연속 라운드의 중복을 피하며 양쪽 형식에서 사용할 수 있다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 10
+          }
+        ]
+      },
+      {
+        "file": "streak.spec.ts",
+        "line": 28,
+        "name": "싱글 연승 도전에서 실제 승리 후 다음 경기로 진출하고 기권하면 최고 기록을 유지한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 4951
+          }
+        ]
+      },
+      {
+        "file": "streak.spec.ts",
+        "line": 92,
+        "name": "기존 저장소를 이전하고 더블 재접속과 여러 탭의 경기 결과를 각각 한 번만 반영한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 5080
+          }
+        ]
+      },
+      {
+        "file": "streak.spec.ts",
+        "line": 162,
+        "name": "결과 저장이 중간에 실패하면 라운드를 유지하고 같은 경기 결과를 다시 저장한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 1609
+          }
+        ]
+      },
+      {
+        "file": "tournament.spec.ts",
+        "line": 8,
+        "name": "시드로 8인 대진을 재현하고 AI 팀마다 싱글·더블 참가 자격을 검증한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 12
+          }
+        ]
+      },
+      {
+        "file": "tournament.spec.ts",
+        "line": 24,
+        "name": "무승부 후 같은 상대와 재경기하고, 세 번 이기면 우승하며, 패배·기권하면 AI가 남은 대진을 마친다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 5
+          }
+        ]
+      },
+      {
+        "file": "tournament.spec.ts",
+        "line": 61,
+        "name": "singles 토너먼트 대진을 재개하고 저장 재시도와 다른 탭의 결과를 한 번만 반영한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 3675
+          }
+        ]
+      },
+      {
+        "file": "tournament.spec.ts",
+        "line": 61,
+        "name": "doubles 토너먼트 대진을 재개하고 저장 재시도와 다른 탭의 결과를 한 번만 반영한다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 3800
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 111,
+        "name": "W-01-01 normal and sunny distributions match the M-D reproduction",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 26
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 121,
+        "name": "W-01-02 ally Cloud Nine keeps the original sun but removes its damage effect",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 8
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 131,
+        "name": "W-02-01 hidden abilities cannot change options, weather, status or directional output",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 17
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 148,
+        "name": "W-02-02 selected assumptions, revealed precedence and unselected disclosure",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 7
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 163,
+        "name": "W-02-03 a selected assumption does not resolve another unknown slot",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 4
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 181,
+        "name": "P2-02-04 실제 공개 뷰는 일루전 해제와 변신 전에 정체·후보의 이미지 경로를 제공하지 않는다",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 5
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 199,
+        "name": "W-02-04 the apparent form is the only input to view, targets, options and results",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 11
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 221,
+        "name": "W-02-05 replace keeps the entry and public observations while updating form and assumptions",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 14
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 240,
+        "name": "W-03-01 sun, rain, sand and snow match both directions in singles and doubles",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 139
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 262,
+        "name": "W-03-02 Mega Charizard sets sun before suppression and Mega Altaria removes its old factor",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 29
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 282,
+        "name": "W-03-03 Weather Ball, Solar Power, Mega Sol and suppressed mega Drought",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 23
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 311,
+        "name": "W-04-01 zero, one and two factors follow switch, faint, Gastro Acid and Mummy",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 7
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 333,
+        "name": "W-04-02 Skill Swap, slot move, re-entry, replace and partial transition m-04",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 5
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 362,
+        "name": "W-04-03 newest weather or expiry wins when the last factor leaves",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 17
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 375,
+        "name": "m-05 PreviewWeather constructors enforce candidate, source and omission invariants",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 2
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 384,
+        "name": "W-04-04 weather ambiguity holds only the sensitive direction",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 4
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 398,
+        "name": "W-04-05 same revision in a different battle cannot ask for options or calculation",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 11
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 409,
+        "name": "W-04-06 Transform and Imposter copy values and keep the recipient Gastro Acid state",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 26
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 440,
+        "name": "W-04-07 copied Cloud Nine survives the source leaving and expires with the copy",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 66
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 462,
+        "name": "W-04-08 unknown copied ability is private and stays unresolved after donor disclosure",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 10
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 484,
+        "name": "W-05-01 complete 85–100 distributions, HP candidate metrics and display rounding",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 43
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 508,
+        "name": "W-05-02 comparator uses both HP keys and exact duplicates, with fixed and immune single rolls",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 6
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 521,
+        "name": "W-05-03 neutral Cloud Nine copies preserve distinct distributions and direction order",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 16
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 543,
+        "name": "W-05-04 M-D public rounding and color constraints give only legal HP candidates",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 9
+          }
+        ]
+      },
+      {
+        "file": "weather-preview.spec.ts",
+        "line": 564,
+        "name": "W-06-01 analysis preserves serialized state, PRNG, queued moves, and the next turn",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "retry": 0,
+            "durationMs": 38
+          }
+        ]
+      }
+    ],
+    "p203": [
+      {
+        "name": "worker-command-parity",
+        "test": "P2-03 기준과 후보의 네 화면 및 실제 Worker 명령을 비교한다",
+        "data": [
+          {
+            "viewport": {
+              "width": 360,
+              "height": 740
+            },
+            "format": "singles",
+            "results": [
+              {
+                "variant": "baseline",
+                "commands": [
+                  {
+                    "type": "start",
+                    "revision": 1,
+                    "picks": [
+                      0,
+                      3,
+                      5
+                    ]
+                  },
+                  {
+                    "type": "submit",
+                    "revision": 2,
+                    "actions": [
+                      {
+                        "type": "move",
+                        "position": 0,
+                        "slot": 1,
+                        "mega": true
+                      }
+                    ]
+                  }
+                ],
+                "externalImages": []
+              },
+              {
+                "variant": "candidate",
+                "commands": [
+                  {
+                    "type": "start",
+                    "revision": 1,
+                    "picks": [
+                      0,
+                      3,
+                      5
+                    ]
+                  },
+                  {
+                    "type": "submit",
+                    "revision": 2,
+                    "actions": [
+                      {
+                        "type": "move",
+                        "position": 0,
+                        "slot": 1,
+                        "mega": true
+                      }
+                    ]
+                  }
+                ],
+                "externalImages": []
+              }
+            ]
+          },
+          {
+            "viewport": {
+              "width": 360,
+              "height": 740
+            },
+            "format": "doubles",
+            "results": [
+              {
+                "variant": "baseline",
+                "commands": [
+                  {
+                    "type": "start",
+                    "revision": 1,
+                    "picks": [
+                      0,
+                      1,
+                      3,
+                      5
+                    ]
+                  },
+                  {
+                    "type": "submit",
+                    "revision": 2,
+                    "actions": [
+                      {
+                        "type": "move",
+                        "position": 0,
+                        "slot": 1,
+                        "mega": true,
+                        "target": 1
+                      },
+                      {
+                        "type": "switch",
+                        "position": 1,
+                        "slot": 4
+                      }
+                    ]
+                  }
+                ],
+                "externalImages": []
+              },
+              {
+                "variant": "candidate",
+                "commands": [
+                  {
+                    "type": "start",
+                    "revision": 1,
+                    "picks": [
+                      0,
+                      1,
+                      3,
+                      5
+                    ]
+                  },
+                  {
+                    "type": "submit",
+                    "revision": 2,
+                    "actions": [
+                      {
+                        "type": "move",
+                        "position": 0,
+                        "slot": 1,
+                        "mega": true,
+                        "target": 1
+                      },
+                      {
+                        "type": "switch",
+                        "position": 1,
+                        "slot": 4
+                      }
+                    ]
+                  }
+                ],
+                "externalImages": []
+              }
+            ]
+          },
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 800
+            },
+            "format": "singles",
+            "results": [
+              {
+                "variant": "baseline",
+                "commands": [
+                  {
+                    "type": "start",
+                    "revision": 1,
+                    "picks": [
+                      0,
+                      3,
+                      5
+                    ]
+                  },
+                  {
+                    "type": "submit",
+                    "revision": 2,
+                    "actions": [
+                      {
+                        "type": "move",
+                        "position": 0,
+                        "slot": 1,
+                        "mega": true
+                      }
+                    ]
+                  }
+                ],
+                "externalImages": []
+              },
+              {
+                "variant": "candidate",
+                "commands": [
+                  {
+                    "type": "start",
+                    "revision": 1,
+                    "picks": [
+                      0,
+                      3,
+                      5
+                    ]
+                  },
+                  {
+                    "type": "submit",
+                    "revision": 2,
+                    "actions": [
+                      {
+                        "type": "move",
+                        "position": 0,
+                        "slot": 1,
+                        "mega": true
+                      }
+                    ]
+                  }
+                ],
+                "externalImages": []
+              }
+            ]
+          },
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 800
+            },
+            "format": "doubles",
+            "results": [
+              {
+                "variant": "baseline",
+                "commands": [
+                  {
+                    "type": "start",
+                    "revision": 1,
+                    "picks": [
+                      0,
+                      1,
+                      3,
+                      5
+                    ]
+                  },
+                  {
+                    "type": "submit",
+                    "revision": 2,
+                    "actions": [
+                      {
+                        "type": "move",
+                        "position": 0,
+                        "slot": 1,
+                        "mega": true,
+                        "target": 1
+                      },
+                      {
+                        "type": "switch",
+                        "position": 1,
+                        "slot": 4
+                      }
+                    ]
+                  }
+                ],
+                "externalImages": []
+              },
+              {
+                "variant": "candidate",
+                "commands": [
+                  {
+                    "type": "start",
+                    "revision": 1,
+                    "picks": [
+                      0,
+                      1,
+                      3,
+                      5
+                    ]
+                  },
+                  {
+                    "type": "submit",
+                    "revision": 2,
+                    "actions": [
+                      {
+                        "type": "move",
+                        "position": 0,
+                        "slot": 1,
+                        "mega": true,
+                        "target": 1
+                      },
+                      {
+                        "type": "switch",
+                        "position": 1,
+                        "slot": 4
+                      }
+                    ]
+                  }
+                ],
+                "externalImages": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "same-origin-save-compatibility",
+        "test": "P2-03 같은 오리진의 기준 저장 데이터를 후보에서 이어서 처리한다",
+        "data": {
+          "origin": "http://127.0.0.1:4173",
+          "initial": {
+            "version": 2,
+            "stores": [
+              "appliedMatches",
+              "modeProgress",
+              "parties",
+              "samples"
+            ],
+            "progress": [
+              "gen9championsbssregmd:streak:singles"
+            ],
+            "matches": []
+          },
+          "final": {
+            "version": 2,
+            "stores": [
+              "appliedMatches",
+              "modeProgress",
+              "parties",
+              "samples"
+            ],
+            "progress": [
+              "gen9championsbssregmd:streak:singles"
+            ],
+            "matches": [
+              "93828fa0-058a-4816-b587-200071c6f93d"
+            ]
+          }
+        }
+      },
+      {
+        "name": "controlled-worker-boundary-parity",
+        "test": "P2-03 허용된 빈 대상·대상 입력 없는 기술·강제 교체의 전송 계약을 기준과 비교한다",
+        "data": [
+          {
+            "variant": "baseline",
+            "held": [
+              {
+                "type": "submit",
+                "revision": 2,
+                "actions": [
+                  {
+                    "type": "move",
+                    "position": 0,
+                    "slot": 1,
+                    "mega": false,
+                    "target": 1
+                  },
+                  {
+                    "type": "switch",
+                    "position": 1,
+                    "slot": 4
+                  }
+                ]
+              },
+              {
+                "type": "submit",
+                "revision": 3,
+                "actions": [
+                  {
+                    "type": "move",
+                    "position": 0,
+                    "slot": 1,
+                    "mega": false,
+                    "target": 1
+                  },
+                  {
+                    "type": "move",
+                    "position": 1,
+                    "slot": 1,
+                    "mega": false
+                  }
+                ]
+              },
+              {
+                "type": "submit",
+                "revision": 4,
+                "actions": [
+                  {
+                    "type": "switch",
+                    "position": 0,
+                    "slot": 3
+                  },
+                  {
+                    "type": "pass",
+                    "position": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "variant": "candidate",
+            "held": [
+              {
+                "type": "submit",
+                "revision": 2,
+                "actions": [
+                  {
+                    "type": "move",
+                    "position": 0,
+                    "slot": 1,
+                    "mega": false,
+                    "target": 1
+                  },
+                  {
+                    "type": "switch",
+                    "position": 1,
+                    "slot": 4
+                  }
+                ]
+              },
+              {
+                "type": "submit",
+                "revision": 3,
+                "actions": [
+                  {
+                    "type": "move",
+                    "position": 0,
+                    "slot": 1,
+                    "mega": false,
+                    "target": 1
+                  },
+                  {
+                    "type": "move",
+                    "position": 1,
+                    "slot": 1,
+                    "mega": false
+                  }
+                ]
+              },
+              {
+                "type": "submit",
+                "revision": 4,
+                "actions": [
+                  {
+                    "type": "switch",
+                    "position": 0,
+                    "slot": 3
+                  },
+                  {
+                    "type": "pass",
+                    "position": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "responsive-boundaries",
+        "test": "P2-03 9개 반응형 경계에서 열린 분석과 선택·포커스를 보존한다",
+        "data": [
+          {
+            "root": "16px",
+            "viewport": 959,
+            "available": 607,
+            "columns": "607px",
+            "actions": {
+              "x": 143.5,
+              "y": -60.890625,
+              "width": 607,
+              "height": 558.59375,
+              "top": -60.890625,
+              "right": 750.5,
+              "bottom": 497.703125,
+              "left": 143.5
+            },
+            "support": {
+              "x": 143.5,
+              "y": 513.703125,
+              "width": 607,
+              "height": 605.09375,
+              "top": 513.703125,
+              "right": 750.5,
+              "bottom": 1118.796875,
+              "left": 143.5
+            },
+            "overflow": 0,
+            "active": "분석 닫기"
+          },
+          {
+            "root": "16px",
+            "viewport": 959,
+            "available": 608,
+            "columns": "608px",
+            "actions": {
+              "x": 143.5,
+              "y": -60.890625,
+              "width": 608,
+              "height": 558.59375,
+              "top": -60.890625,
+              "right": 751.5,
+              "bottom": 497.703125,
+              "left": 143.5
+            },
+            "support": {
+              "x": 143.5,
+              "y": 513.703125,
+              "width": 608,
+              "height": 929.828125,
+              "top": 513.703125,
+              "right": 751.5,
+              "bottom": 1443.53125,
+              "left": 143.5
+            },
+            "overflow": 0,
+            "active": "분석 닫기"
+          },
+          {
+            "root": "16px",
+            "viewport": 959,
+            "available": 609,
+            "columns": "609px",
+            "actions": {
+              "x": 143.5,
+              "y": -60.890625,
+              "width": 609,
+              "height": 558.59375,
+              "top": -60.890625,
+              "right": 752.5,
+              "bottom": 497.703125,
+              "left": 143.5
+            },
+            "support": {
+              "x": 143.5,
+              "y": 513.703125,
+              "width": 609,
+              "height": 929.828125,
+              "top": 513.703125,
+              "right": 752.5,
+              "bottom": 1443.53125,
+              "left": 143.5
+            },
+            "overflow": 0,
+            "active": "분석 닫기"
+          },
+          {
+            "root": "16px",
+            "viewport": 960,
+            "available": 607,
+            "columns": "607px",
+            "actions": {
+              "x": 144,
+              "y": -60.828125,
+              "width": 607,
+              "height": 558.59375,
+              "top": -60.828125,
+              "right": 751,
+              "bottom": 497.765625,
+              "left": 144
+            },
+            "support": {
+              "x": 144,
+              "y": 513.765625,
+              "width": 607,
+              "height": 929.828125,
+              "top": 513.765625,
+              "right": 751,
+              "bottom": 1443.59375,
+              "left": 144
+            },
+            "overflow": 0,
+            "active": "분석 닫기"
+          },
+          {
+            "root": "16px",
+            "viewport": 960,
+            "available": 608,
+            "columns": "355.188px 236.812px",
+            "actions": {
+              "x": 144,
+              "y": -60.828125,
+              "width": 355.1875,
+              "height": 601.96875,
+              "top": -60.828125,
+              "right": 499.1875,
+              "bottom": 541.140625,
+              "left": 144
+            },
+            "support": {
+              "x": 515.1875,
+              "y": -60.828125,
+              "width": 236.8125,
+              "height": 1103.40625,
+              "top": -60.828125,
+              "right": 752,
+              "bottom": 1042.578125,
+              "left": 515.1875
+            },
+            "overflow": 0,
+            "active": "분석 닫기"
+          },
+          {
+            "root": "16px",
+            "viewport": 960,
+            "available": 609,
+            "columns": "355.797px 237.188px",
+            "actions": {
+              "x": 144,
+              "y": -60.828125,
+              "width": 355.796875,
+              "height": 601.96875,
+              "top": -60.828125,
+              "right": 499.796875,
+              "bottom": 541.140625,
+              "left": 144
+            },
+            "support": {
+              "x": 515.796875,
+              "y": -60.828125,
+              "width": 237.1875,
+              "height": 1103.40625,
+              "top": -60.828125,
+              "right": 752.984375,
+              "bottom": 1042.578125,
+              "left": 515.796875
+            },
+            "overflow": 0,
+            "active": "분석 닫기"
+          },
+          {
+            "root": "16px",
+            "viewport": 961,
+            "available": 607,
+            "columns": "607px",
+            "actions": {
+              "x": 144.5,
+              "y": -60.765625,
+              "width": 607,
+              "height": 558.59375,
+              "top": -60.765625,
+              "right": 751.5,
+              "bottom": 497.828125,
+              "left": 144.5
+            },
+            "support": {
+              "x": 144.5,
+              "y": 513.828125,
+              "width": 607,
+              "height": 929.828125,
+              "top": 513.828125,
+              "right": 751.5,
+              "bottom": 1443.65625,
+              "left": 144.5
+            },
+            "overflow": 0,
+            "active": "분석 닫기"
+          },
+          {
+            "root": "16px",
+            "viewport": 961,
+            "available": 608,
+            "columns": "355.188px 236.812px",
+            "actions": {
+              "x": 144.5,
+              "y": -60.765625,
+              "width": 355.1875,
+              "height": 601.96875,
+              "top": -60.765625,
+              "right": 499.6875,
+              "bottom": 541.203125,
+              "left": 144.5
+            },
+            "support": {
+              "x": 515.6875,
+              "y": -60.765625,
+              "width": 236.8125,
+              "height": 1103.40625,
+              "top": -60.765625,
+              "right": 752.5,
+              "bottom": 1042.640625,
+              "left": 515.6875
+            },
+            "overflow": 0,
+            "active": "분석 닫기"
+          },
+          {
+            "root": "16px",
+            "viewport": 961,
+            "available": 609,
+            "columns": "355.797px 237.188px",
+            "actions": {
+              "x": 144.5,
+              "y": -60.765625,
+              "width": 355.796875,
+              "height": 601.96875,
+              "top": -60.765625,
+              "right": 500.296875,
+              "bottom": 541.203125,
+              "left": 144.5
+            },
+            "support": {
+              "x": 516.296875,
+              "y": -60.765625,
+              "width": 237.1875,
+              "height": 1103.40625,
+              "top": -60.765625,
+              "right": 753.484375,
+              "bottom": 1042.640625,
+              "left": 516.296875
+            },
+            "overflow": 0,
+            "active": "분석 닫기"
+          }
+        ]
+      },
+      {
+        "name": "revision-rejection-focus",
+        "test": "P2-03 동일 리비전 제출 오류와 사용자 포커스를 보존하고 새 단계에서 복구한다",
+        "data": {
+          "before": [
+            {
+              "type": "submit",
+              "revision": 2,
+              "actions": [
+                {
+                  "type": "move",
+                  "position": 0,
+                  "slot": 1,
+                  "mega": false,
+                  "target": 1
+                },
+                {
+                  "type": "switch",
+                  "position": 1,
+                  "slot": 4
+                }
+              ]
+            }
+          ],
+          "stage": {
+            "previous": 2,
+            "next": 3
+          },
+          "focused": "망나뇽(으)로 교체"
+        }
+      },
+      {
+        "name": "stale-analysis-identities",
+        "test": "P2-03 이전 경기와 리비전의 분석 응답은 현재 초안·포커스를 바꾸지 않는다",
+        "data": {
+          "old": {
+            "battleId": "d6bbe498-4b2e-47c2-8e17-8e6706223c12",
+            "revision": 2
+          },
+          "current": {
+            "battleId": "p203-other-match",
+            "revision": 3
+          }
+        }
+      },
+      {
+        "name": "computed-control-states",
+        "test": "P2-03 포커스·선택 대비와 HP 미확인·기절·빈 슬롯의 DOM을 대조한다",
+        "data": {
+          "focus": {
+            "color": "rgb(242, 245, 251)",
+            "surface": "rgb(32, 39, 58)",
+            "background": "rgb(43, 52, 74)",
+            "shadow": "none",
+            "outline": "rgb(248, 212, 119)",
+            "outlineWidth": "2px",
+            "offset": "2px"
+          },
+          "hover": {
+            "color": "rgb(242, 245, 251)",
+            "surface": "rgb(32, 39, 58)",
+            "background": "rgb(43, 52, 74)",
+            "shadow": "rgb(248, 212, 119) 0px 0px 0px 2px inset",
+            "outline": "rgb(248, 212, 119)",
+            "outlineWidth": "2px",
+            "offset": "2px"
+          },
+          "active": {
+            "color": "rgb(242, 245, 251)",
+            "surface": "rgb(32, 39, 58)",
+            "background": "rgb(43, 52, 74)",
+            "shadow": "rgb(242, 245, 251) 0px 0px 0px 3px inset",
+            "outline": "rgb(248, 212, 119)",
+            "outlineWidth": "2px",
+            "offset": "2px"
+          },
+          "selected": {
+            "color": "rgb(242, 245, 251)",
+            "surface": "rgb(32, 39, 58)",
+            "background": "rgb(41, 66, 53)",
+            "shadow": "rgb(248, 212, 119) 0px 0px 0px 2px inset",
+            "outline": "rgb(248, 212, 119)",
+            "outlineWidth": "2px",
+            "offset": "2px"
+          },
+          "outlineContrast": 10.387806317567215,
+          "selectedContrast": 9.989425250029209,
+          "accessibilityTree": "- group \"배틀 필드\":\n  - group \"상대 A\":\n    - text: 상대 A\n    - strong: 괴력몬\n    - text: 격투 HP 미확인\n  - group \"상대 B\":\n    - text: 상대 B\n    - strong: 잠만보\n    - text: 노말\n    - progressbar \"상대 B HP\"\n    - text: HP 0% 기절\n  - group \"아군 A\":\n    - text: 아군 A\n    - strong: 리자몽\n    - text: 불꽃 · 비행\n    - progressbar \"아군 A HP\"\n    - text: HP 153/153\n    - group: 아군 능력치\n    - text: 행동 선택 필요\n  - group \"아군 B\":\n    - text: 아군 B\n    - strong: 빈 자리"
+        }
+      },
+      {
+        "name": "chrome-browser-zoom",
+        "test": "P2-03 실제 Chrome 페이지 줌과 긴 정보를 두 열·한 열에서 확인한다",
+        "data": [
+          {
+            "viewport": 1280,
+            "dpr": 1,
+            "pinch": 1,
+            "available": 672,
+            "columns": "393.594px 262.391px",
+            "overflow": 0,
+            "textFits": true
+          },
+          {
+            "viewport": 1024,
+            "dpr": 1.25,
+            "pinch": 1,
+            "available": 672,
+            "columns": "393.6px 262.4px",
+            "overflow": 0,
+            "textFits": true
+          },
+          {
+            "viewport": 853,
+            "dpr": 1.5,
+            "pinch": 1,
+            "available": 672,
+            "columns": "672px",
+            "overflow": 0,
+            "textFits": true
+          },
+          {
+            "viewport": 1280,
+            "dpr": 1,
+            "pinch": 1,
+            "available": 672,
+            "columns": "393.594px 262.391px",
+            "overflow": 0,
+            "textFits": true
+          }
+        ]
+      }
+    ]
+  }
+}
