@@ -79,4 +79,5 @@
 - 2026-12-15 사용자의 종료·병합 결정으로 스프라이트 표시 기반 작업을 **CLOSED**로 처리했다. `git fetch origin` 뒤 작업 브랜치의 최종 승인 기록 `3bf479c`를 로컬 `dev`에 fast-forward했다. 병합 전 `dev`와 `origin/dev`는 `0cd2745`였다.
 - 최종 후보 `7ea4724`에서 검증한 제품 코드·데이터·테스트를 병합에 그대로 사용했다. Chrome 1워커 131/131 PASS, 기존 지적 7/7 CLOSED, 추적표 PASS 24행과 공개 단계 PENDING 4행의 증적을 보존했다. [구현보고서 v0.3](02_pokemon-sprites/구현보고서_PokéAPI스프라이트표시기반_20261215_v0.3.md) · [재검증 증적](02_pokemon-sprites/evidence/p2-02-ir-validation.json)
 - 실제 소재 공개 후속 과제로 376폼·752방향의 전수 시각 판정과 공유 적합성, 이용 권한, 공개 범위, 실제 브라우저 표시와 외부 제공자·Vercel 응답, 문의 채널·게시 주소, T-24 대체 표시 수용 및 적용 목표, 외부 참조 방식과 최종 공개 승인을 남겼다. 현재 공개 목록과 실제 적용은 각각 0건이며 이용 권한 확인은 0/376이다. S-03 권리 철회 이후의 기존 배포본 관리도 실제 소재 공개 단계에서 다룬다. [기술 조사 CSV](02_pokemon-sprites/evidence/sprite-coverage.csv)
-- 병합과 종료 기록은 로컬 `dev`에 있다. 원격 반영과 Vercel 배포는 각 승인 범위에 따른다.
+- 원격 마무리 요청에 따라 `origin/dev`를 `f87bef4`로 fast-forward했다. 로컬 작업 브랜치 끝 `3bf479c`와 원격 작업 브랜치 끝 `9a8f82c`가 모두 `dev`와 `origin/dev`에 포함됐음을 확인한 뒤 GitHub의 `data/phase-2.0-pokemon-sprites` 브랜치를 삭제했다. 요청 범위에 따라 로컬 작업 브랜치와 이미 작성한 P2-03 기획 브랜치는 보존했다.
+- `dev` 푸시로 Vercel 배포가 시작되지 않도록 `vercel.json`의 `git.deploymentEnabled.dev`를 `false`로 설정했다. TypeScript·Vite 빌드와 Chrome 1워커 배포 경로 테스트 5/5가 통과했다.

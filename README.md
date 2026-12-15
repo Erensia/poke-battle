@@ -62,7 +62,7 @@ npm run dev -- --host 127.0.0.1 --port 5175 --strictPort
 
 ## P2-02 스프라이트 표시 기반
 
-표시 기반의 최종 후보 `7ea4724`는 Chrome 1워커 회귀 131/131 PASS로 검증했습니다. 사용자 승인 후 로컬 `dev`에 병합해 표시 기반 작업을 종료했습니다. 배틀·샘플·파티·도감 화면은 공개 목록이 비어 있어 자체 아이콘과 이름을 표시합니다. 출처와 라이선스는 화면 하단의 **출처 및 권리 안내**(`/sources`)에서 확인할 수 있습니다. 실제 스프라이트 검증과 공개 승인은 별도 후속 과제입니다. [Phase 2.0 진행 상태](docs/01_Phase/02_phase2.0/README.md#작업-상태) · [최종 검수 보고서](docs/01_Phase/02_phase2.0/02_pokemon-sprites/구현보고서_PokéAPI스프라이트표시기반_20261215_v0.3.md)
+표시 기반의 최종 후보 `7ea4724`는 Chrome 1워커 회귀 131/131 PASS로 검증했습니다. 사용자 승인 후 로컬·원격 `dev`에 반영해 표시 기반 작업을 종료했습니다. 배틀·샘플·파티·도감 화면은 공개 목록이 비어 있어 자체 아이콘과 이름을 표시합니다. 출처와 라이선스는 화면 하단의 **출처 및 권리 안내**(`/sources`)에서 확인할 수 있습니다. 실제 스프라이트 검증과 공개 승인은 별도 후속 과제입니다. [Phase 2.0 진행 상태](docs/01_Phase/02_phase2.0/README.md#작업-상태) · [최종 검수 보고서](docs/01_Phase/02_phase2.0/02_pokemon-sprites/구현보고서_PokéAPI스프라이트표시기반_20261215_v0.3.md)
 
 ## 브라우저 테스트
 
@@ -93,7 +93,7 @@ MVP 기준 측정은 앱 `index-DPGaKbBz.js`와 Worker `engine.worker-CHzEsH33.j
 
 ### Vercel 배포 설정
 
-`vercel.json`은 Node.js 24에서 `npm ci`와 `npm run build`로 만든 `dist`를 제공하도록 설정합니다. 배틀과 도감 등 등록된 화면 주소는 `index.html`로 연결됩니다. [Vercel의 Vite 배포 안내](https://vercel.com/docs/frameworks/frontend/vite)
+`vercel.json`은 Node.js 24에서 `npm ci`와 `npm run build`로 만든 `dist`를 제공하도록 설정합니다. 배틀과 도감 등 등록된 화면 주소는 `index.html`로 연결됩니다. 통합 브랜치 `dev` 푸시에 따른 Vercel 자동 배포는 비활성화합니다. [Vercel의 Vite 배포 안내](https://vercel.com/docs/frameworks/frontend/vite)
 
 선출 화면은 `/battle/setup`, 경기 중에는 `/battle/play`, 경기 결과는 `/battle/result`를 사용합니다. 진행·결과 주소를 새 탭에서 열거나 새로고침하면 배틀 준비로 돌아갑니다. 모드·형식·파티 쿼리는 유지되며, 저장한 진행 기록이 있으면 준비 화면에서 이어갈 수 있습니다. Vercel Preview와 운영 사이트의 저장소는 각 주소에 따로 보관됩니다.
 

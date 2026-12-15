@@ -25,7 +25,7 @@
 | 작업 | 문서 승인 | 구현 | 검증 | 병합 |
 |---|---|---|---|---|
 | P2-01 | 기획서 v0.2 Approved · [상세설계서 v0.2 Approved](01_battle-field-and-labels/상세설계서_배틀배치및포켓몬표기_20261214_v0.2.md) | 작업 브랜치의 `5a3ca89`에 배치·표기 적용 | `8b54dd9` 수용 기준 4/4, 체크리스트 21/21, Chrome 1워커 92/92 PASS. [구현보고서](01_battle-field-and-labels/구현보고서_배틀배치및포켓몬표기_20261214.md) | **CLOSED** · `dev` fast-forward `62e18d7` · [최종 승인·종료](session_handoff.md#p2-01-최종-승인과-종료) |
-| P2-02 | [기획서 v0.2](02_pokemon-sprites/기획서_PokéAPI스프라이트적용_20261214_v0.2.md) · [상세설계서 v0.2 Approved](02_pokemon-sprites/상세설계서_PokéAPI스프라이트적용_20261215_v0.2.md) | **표시 기반 최종 승인** · 후보 `7ea4724`. 실제 스프라이트 적용 0건. | 표시 기반 검수 PASS, Chrome 1워커 131/131 PASS, 지적 7/7 CLOSED. 추적표 PASS 24 · PARTIAL 0 · 공개 단계 PENDING 4. [구현보고서 v0.3](02_pokemon-sprites/구현보고서_PokéAPI스프라이트표시기반_20261215_v0.3.md) | **CLOSED** · 로컬 `dev` fast-forward `3bf479c` · [종료 기록](session_handoff.md#p2-02-종료와-개발-브랜치-병합) |
+| P2-02 | [기획서 v0.2](02_pokemon-sprites/기획서_PokéAPI스프라이트적용_20261214_v0.2.md) · [상세설계서 v0.2 Approved](02_pokemon-sprites/상세설계서_PokéAPI스프라이트적용_20261215_v0.2.md) | **표시 기반 최종 승인** · 후보 `7ea4724`. 실제 스프라이트 적용 0건. | 표시 기반 검수 PASS, Chrome 1워커 131/131 PASS, 지적 7/7 CLOSED. 추적표 PASS 24 · PARTIAL 0 · 공개 단계 PENDING 4. [구현보고서 v0.3](02_pokemon-sprites/구현보고서_PokéAPI스프라이트표시기반_20261215_v0.3.md) | **CLOSED** · 로컬·원격 `dev` 통합 · 원격 작업 브랜치 삭제 · [종료 기록](session_handoff.md#p2-02-종료와-개발-브랜치-병합) |
 | P2-03 | 개별 기획 미승인 | P2-02 이후 | 미실시 | 미병합 |
 | P2-04 | 개별 기획 미승인 | P2-02 이후, P2-03 공통 기준 재사용 | 미실시 | 미병합 |
 
