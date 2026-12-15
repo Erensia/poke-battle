@@ -31,7 +31,7 @@ function FormEmblem({ form, reveal = false }: { form: BattleForm | Rival; reveal
   } as CSSProperties;
   return (
     <span className="form-emblem" data-form={form.formId} data-mega={form.mega} data-reveal={reveal} style={style}
-      role={reveal ? undefined : 'img'} aria-label={reveal ? undefined : `${form.name} 폼 아이콘`} aria-hidden={reveal || undefined}>
+      aria-hidden="true">
       <span>{form.name.slice(0, 1)}</span>
     </span>
   );

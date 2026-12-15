@@ -85,3 +85,21 @@ test('단판 연습에서 다른 화면으로 이동하기 전에 진행 중인 
   await dex.click();
   await expect(page).toHaveURL(/\/dex$/);
 });
+
+test('IR-03 진행 중인 배틀에서 출처 안내 이탈 확인을 적용한다', async ({ page }) => {
+  await page.goto('/battle/setup');
+  const battle = page.getByRole('region', { name: '싱글배틀', exact: true });
+  await battle.getByRole('button', { name: '선출 준비' }).click();
+  await selectLeads(battle, ['리자몽', '라이츄', '피카츄']);
+  const sources = page.getByRole('link', { name: '출처 및 권리 안내', exact: true });
+  const denied = page.waitForEvent('dialog').then(async dialog => {
+    expect(dialog.type()).toBe('beforeunload');
+    await dialog.dismiss();
+  });
+  await Promise.all([denied, sources.click()]);
+  await expect(page).toHaveURL(/\/battle\/play$/);
+  page.once('dialog', dialog => dialog.accept());
+  await sources.click();
+  await expect(page).toHaveURL(/\/sources$/);
+  await expect(page.getByRole('heading', { name: '출처 및 권리 안내' })).toBeVisible();
+});

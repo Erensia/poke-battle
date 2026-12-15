@@ -16,7 +16,8 @@ test('더블에서 4마리를 선출하고 두 슬롯의 행동과 대상을 함
 
   const field = doubles.getByRole('group', { name: '배틀 필드' });
   await expect(field.getByRole('progressbar')).toHaveCount(4);
-  await expect(field.getByRole('img')).toHaveCount(4);
+  await expect(field.locator('.form-emblem[aria-hidden=true]')).toHaveCount(4);
+  await expect(field.getByRole('img')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   const slotA = doubles.getByRole('group', { name: '아군 A · 리자몽' });
   const slotB = doubles.getByRole('group', { name: '아군 B · 라이츄' });

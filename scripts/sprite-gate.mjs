@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { Dex } from '@pkmn/sim';
@@ -133,6 +133,9 @@ export function auditSpriteBundle(bundle, manifest) {
     }
     const source = output.type === 'chunk' ? output.code : Buffer.from(output.source).toString('utf8');
     if (source.includes(testMarker) || /data:image\//i.test(source)) throw new Error('테스트 또는 이미지 데이터 포함: ' + name);
+    if ((output.type === 'asset' || !manifest.entries.length) && /raw\.githubusercontent\.com/i.test(source)) {
+      throw new Error('승인되지 않은 외부 이미지 경로: ' + name);
+    }
     for (const [path] of source.matchAll(/sprites\/pokemon\/(?:back\/)?[a-z0-9-]+\.png/gi)) {
       if (!allowed.has(path)) throw new Error('승인 목록 밖 번들 경로: ' + path);
     }
@@ -140,8 +143,6 @@ export function auditSpriteBundle(bundle, manifest) {
 }
 
 export async function auditSpriteOutput(directory, outputNames, manifest) {
-  const written = await readFile(join(directory, 'sprite-manifest.json'), 'utf8');
-  if (written !== JSON.stringify(manifest) + '\n') throw new Error('빌드의 공개 목록이 다릅니다.');
   const allowed = new Set([...outputNames, ...licensePaths]);
   async function check(folder, prefix = '') {
     for (const entry of await readdir(folder, { withFileTypes: true })) {
@@ -151,4 +152,8 @@ export async function auditSpriteOutput(directory, outputNames, manifest) {
     }
   }
   await check(directory);
+  const manifestFile = join(directory, 'sprite-manifest.json');
+  const expected = JSON.stringify(manifest) + '\n';
+  await writeFile(manifestFile, expected, { flag: 'wx' });
+  if (await readFile(manifestFile, 'utf8') !== expected) throw new Error('빌드의 공개 목록이 다릅니다.');
 }

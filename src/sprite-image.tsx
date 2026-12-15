@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { spriteSelector, type SpriteDirection, type SpriteManifest } from './sprites.ts';
 
-declare const __SPRITE_MANIFEST__: SpriteManifest;
-const selectSprites = spriteSelector(__SPRITE_MANIFEST__);
+declare const __SPRITE_MANIFEST__: SpriteManifest | null;
+const selectSprites = __SPRITE_MANIFEST__ ? spriteSelector(__SPRITE_MANIFEST__) : () => [];
 
 function ImageAttempt({ url, onFailure }: { url: string; onFailure: () => void }) {
   const element = useRef<HTMLImageElement>(null);

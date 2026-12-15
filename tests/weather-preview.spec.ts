@@ -9,6 +9,7 @@ import { publicWeatherFactor, resolvePreviewWeather } from '../src/engine/previe
 import { publicLines, readPublicSlots } from '../src/engine/public-slots.ts';
 import { registerChampions } from '../src/engine/register-champions.ts';
 import { spriteBase, spriteRevision, spriteSelector } from '../src/sprites.ts';
+import { createIllusionBattles } from './fixtures/illusion-battles.ts';
 
 const fixture = fixtureTeams();
 const points = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
@@ -172,8 +173,9 @@ test('W-02-03 a selected assumption does not resolve another unknown slot', () =
 });
 
 function illusionPair() {
-  const team = [mon('Zoroark', 'Illusion', ['Protect']), blastoise, mon('Gengar', 'Cursed Body'), raichu];
-  return [battleFor('doubles', basic, team, '1234', '1234'), battleFor('doubles', basic, team, '1234', '4231')] as const;
+  const battles = createIllusionBattles(basic);
+  activeBattles.push(...battles);
+  return battles;
 }
 
 test('P2-02-04 실제 공개 뷰는 일루전 해제와 변신 전에 정체·후보의 이미지 경로를 제공하지 않는다', () => {

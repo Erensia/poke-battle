@@ -96,7 +96,8 @@ for (const viewport of [{ width: 360, height: 740 }, { width: 1280, height: 800 
       for (const name of picks) await activate(page, roster.getByRole('button', { name: new RegExp(`^${name} `) }));
       await activate(page, battle.getByRole('button', { name: '배틀 시작' }));
       const field = battle.getByRole('group', { name: '배틀 필드' });
-      await expect(field.getByRole('img')).toHaveCount(doubles ? 4 : 2);
+      await expect(field.locator('.form-emblem[aria-hidden=true]')).toHaveCount(doubles ? 4 : 2);
+      await expect(field.getByRole('img')).toHaveCount(0);
       await expect(field.getByRole('progressbar')).toHaveCount(doubles ? 4 : 2);
       await expect(moves(battle).first()).toBeFocused();
 
