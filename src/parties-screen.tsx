@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { SpriteImage } from './sprite-image.tsx';
 import { copySample, newRecord, partyIssues, partySize, validateName, type Catalog, type Party, type PartySlot, type Sample } from './builds.ts';
 import type { EngineClient } from './engine/client.ts';
 import { ChoiceField, errorMessage, RecordList, StorageDataNotice } from './library-ui.tsx';
@@ -128,7 +129,10 @@ export function PartiesScreen({ engine }: { engine: EngineClient }) {
                 const changed = source && source.revision !== slot.sourceRevision;
                 return (
                   <li key={slot.id}>
-                    <strong>{slot.name} · {slot.labels.form}</strong>
+                    <div className="party-slot-name">
+                      <SpriteImage formId={slot.build.formId} name={slot.labels.form} />
+                      <strong>{slot.name} · {slot.labels.form}</strong>
+                    </div>
                     <span>{slot.labels.moves.join(' · ')}</span>
                     <span>지닌물건 {slot.labels.item}</span>
                     {!source && <span>저장된 복사본 · 원본 샘플을 찾을 수 없습니다.</span>}

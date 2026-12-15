@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { SpriteImage } from './sprite-image.tsx';
 import {
   getBuildIssues, newBuild, newRecord, pointsTotal, statLabels, statPointCap, stats, totalStatPointCap, validateName,
   type Build, type Catalog, type Sample,
@@ -106,11 +107,14 @@ export function SamplesScreen({ engine }: { engine: EngineClient }) {
               <div className="form-grid">
                 <label>샘플 이름<input value={draft.name} onChange={event => setDraft({ ...draft, name: event.target.value })} /></label>
                 <label>포켓몬 검색<input type="search" placeholder="이름 또는 도감 번호" value={formQuery} onChange={event => setFormQuery(event.target.value)} /></label>
-                <ChoiceField title="포켓몬" empty={formMatches.length ? '포켓몬 선택' : '검색 결과 없음'} value={draft.build.formId}
+                <div className="sample-form-choice">
+                  <ChoiceField title="포켓몬" empty={formMatches.length ? '포켓몬 선택' : '검색 결과 없음'} value={draft.build.formId}
                   options={formOptions} oldLabel={draft.labels.form} onChange={id => {
                     const next = catalog.forms.find(entry => entry.id === id);
                     updateBuild({ formId: id, abilityId: draft.build.abilityId || next?.abilities[0]?.id || '' });
                   }} />
+                  {draft.build.formId && <SpriteImage formId={form?.id ?? null} name={form?.name ?? draft.labels.form} />}
+                </div>
                 <ChoiceField title="특성" empty="특성 선택" value={draft.build.abilityId} options={form?.abilities ?? []} oldLabel={draft.labels.ability}
                   onChange={abilityId => updateBuild({ abilityId })} />
                 <ChoiceField title="성격" empty="성격 선택" value={draft.build.natureId} options={catalog.natures} oldLabel={draft.labels.nature}

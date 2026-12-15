@@ -8,6 +8,7 @@ import { battleFormats, type BattleFormat } from '../src/engine/formats.ts';
 import { publicWeatherFactor, resolvePreviewWeather } from '../src/engine/preview-weather.ts';
 import { publicLines, readPublicSlots } from '../src/engine/public-slots.ts';
 import { registerChampions } from '../src/engine/register-champions.ts';
+import { spriteBase, spriteRevision, spriteSelector } from '../src/sprites.ts';
 
 const fixture = fixtureTeams();
 const points = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
@@ -174,6 +175,24 @@ function illusionPair() {
   const team = [mon('Zoroark', 'Illusion', ['Protect']), blastoise, mon('Gengar', 'Cursed Body'), raichu];
   return [battleFor('doubles', basic, team, '1234', '1234'), battleFor('doubles', basic, team, '1234', '4231')] as const;
 }
+
+test('P2-02-04 실제 공개 뷰는 일루전 해제와 변신 전에 정체·후보의 이미지 경로를 제공하지 않는다', () => {
+  const select = spriteSelector({ revision: spriteRevision, entries: [
+    { formId: 'raichu', orientation: 'front', path: 'sprites/pokemon/991.png' },
+    { formId: 'zoroark', orientation: 'front', path: 'sprites/pokemon/992.png' },
+    { formId: 'charizard', orientation: 'front', path: 'sprites/pokemon/993.png' },
+  ] });
+  const [disguised, ordinary] = illusionPair();
+  const current = (battle: Battle) => select(viewOf(battle).opponent[0]?.formId ?? null, 'front');
+  expect(current(disguised)).toEqual([spriteBase + 'sprites/pokemon/991.png']);
+  expect(current(disguised)).toEqual(current(ordinary));
+  const foe = disguised.p2.active[0];
+  disguised.singleEvent('End', disguised.dex.abilities.get('illusion'), foe.abilityState, foe);
+  expect(current(disguised)).toEqual([spriteBase + 'sprites/pokemon/992.png']);
+  expect(current(ordinary)).toEqual([spriteBase + 'sprites/pokemon/991.png']);
+  ordinary.log.push('|-transform|p2a: Raichu|p1a: Charizard');
+  expect(current(ordinary)).toEqual([spriteBase + 'sprites/pokemon/993.png']);
+});
 
 test('W-02-04 the apparent form is the only input to view, targets, options and results', () => {
   const [disguised, ordinary] = illusionPair();

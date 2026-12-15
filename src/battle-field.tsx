@@ -3,6 +3,8 @@ import { statLabels, stats } from './builds.ts';
 import type { FieldView } from './engine/battle.ts';
 import { typeNames, type BattleForm, type MegaEvolution } from './engine/battle-display.ts';
 import type { FieldEffect } from './engine/field-effects.ts';
+import { SpriteImage } from './sprite-image.tsx';
+import type { SpriteDirection } from './sprites.ts';
 
 const statuses: Record<string, string> = {
   brn: '화상', par: '마비', slp: '잠듦', frz: '얼음', psn: '독', tox: '맹독',
@@ -38,7 +40,9 @@ function FormEmblem({ form, reveal = false }: { form: BattleForm | Rival; reveal
 type Ally = NonNullable<FieldView['player'][number]['fighter']>;
 type Rival = NonNullable<FieldView['opponent'][number]>;
 
-function FieldCard({ fighter, slot, evolution }: { fighter: Ally | Rival | null; slot: string; evolution?: MegaEvolution }) {
+function FieldCard({ fighter, slot, direction, evolution }: {
+  fighter: Ally | Rival | null; slot: string; direction: SpriteDirection; evolution?: MegaEvolution;
+}) {
   const ally = fighter && 'stats' in fighter ? fighter : undefined;
   const hpPercent = fighter ? ('hpPercent' in fighter ? fighter.hpPercent : Math.ceil(100 * fighter.hp / fighter.maxHp)) : 0;
   return (
@@ -47,7 +51,7 @@ function FieldCard({ fighter, slot, evolution }: { fighter: Ally | Rival | null;
       {fighter ? (
         <>
           <div className="field-portrait" data-evolving={Boolean(evolution)}>
-            <FormEmblem form={fighter} />
+            <SpriteImage formId={fighter.formId} direction={direction} name={fighter.name} fallback={<FormEmblem form={fighter} />} />
             {evolution && <FormEmblem key={evolution.form.formId} form={evolution.form} reveal />}
           </div>
           <strong className="field-name">{fighter.name}</strong>
@@ -79,6 +83,7 @@ export function BattleField({ view, evolution }: { view: FieldView; evolution?: 
         <div className={`field-side field-${side}`} key={side} data-doubles={doubles}>
           {(side === 'opponent' ? view.opponent : view.player.map(slot => slot.fighter)).map((fighter, position) => (
             <FieldCard key={position} fighter={fighter} slot={fieldSlotLabel(side, position, doubles)}
+              direction={side === 'player' ? 'back' : 'front'}
               evolution={evolution?.side === side && evolution.position === position ? evolution : undefined} />
           ))}
         </div>

@@ -181,6 +181,75 @@ section + section {
   aspect-ratio: 1;
 }
 
+.sprite-portrait {
+  display: inline-grid;
+  position: relative;
+  flex: none;
+  width: 2rem;
+  aspect-ratio: 1;
+  place-items: center;
+  align-self: center;
+}
+
+.field-portrait > .sprite-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.sprite-image, .sprite-initial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sprite-image {
+  object-fit: contain;
+  visibility: hidden;
+}
+
+.sprite-image[data-ready='true'] {
+  visibility: visible;
+}
+
+.sprite-portrait:has(> .sprite-image[data-ready='true']) > :not(.sprite-image) {
+  visibility: hidden;
+}
+
+.sprite-initial {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #28344a;
+  color: #e7edf8;
+  font-weight: 700;
+}
+
+.sample-form-choice, .party-slot-name, .dex-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.sample-form-choice > .choice-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.sample-form-choice .sprite-portrait {
+  width: 3rem;
+}
+
+.dex-form-heading .sprite-portrait {
+  width: clamp(3rem, 12vw, 5rem);
+}
+
+.app-footer {
+  margin-top: 1rem;
+}
+
 .form-emblem {
   position: absolute;
   inset: 0;
@@ -243,7 +312,7 @@ section + section {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .field-portrait[data-evolving='true'] > .form-emblem:not([data-reveal='true']) {
+  .field-portrait[data-evolving='true'] > .sprite-portrait {
     animation: form-fade 300ms ease-in both;
   }
 
@@ -563,7 +632,7 @@ select, input:not([type='checkbox']) {
   padding-left: 1.5rem;
 }
 
-.party-slots strong, .party-slots span {
+.party-slots strong, .party-slots > li > span {
   display: block;
   overflow-wrap: anywhere;
 }

@@ -9,8 +9,9 @@ async function selectLeads(battle: Locator, names: string[]) {
 }
 
 test('공개용 화면 경로를 리라이트하고 프로덕션 빌드에서 하위 화면과 정적 파일을 불러온다', async ({ page, request }) => {
-  const screens = ['/battle/setup', '/battle/play', '/battle/result', '/samples', '/parties', '/dex', '/dex/:formId', '/moves/:moveId'];
+  const screens = ['/battle/setup', '/battle/play', '/battle/result', '/samples', '/parties', '/sources', '/dex', '/dex/:formId', '/moves/:moveId'];
   expect(vercel).toMatchObject({ framework: 'vite', installCommand: 'npm ci', buildCommand: 'npm run build', outputDirectory: 'dist' });
+  expect(vercel.git.deploymentEnabled['data/phase-2.0-pokemon-sprites']).toBe(false);
   expect(vercel.rewrites).toEqual(screens.map(source => ({ source, destination: '/index.html' })));
 
   const worker = page.waitForEvent('worker');

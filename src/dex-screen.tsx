@@ -3,6 +3,7 @@ import { statLabels, stats } from './builds.ts';
 import { indexDex, searchForms, searchMoves, type DexCatalog, type DexForm, type DexMove } from './dex.ts';
 import type { EngineClient } from './engine/client.ts';
 import { errorMessage } from './library-ui.tsx';
+import { SpriteImage } from './sprite-image.tsx';
 
 type CatalogState = { catalog: DexCatalog; index: ReturnType<typeof indexDex> };
 type SearchView = 'forms' | 'moves';
@@ -26,6 +27,7 @@ function FormLinks({ forms }: { forms: DexForm[] }) {
       {forms.map(form => (
         <li key={form.id}>
           <a href={formPath(form.id)}>
+            <SpriteImage formId={form.id} name={form.names.ko} lazy />
             <span className="dex-number">{dexNumber(form.number)}</span>
             <strong>{form.names.ko}</strong>
             <span className="dex-link-detail">{form.types.join(' · ')}</span>
@@ -105,7 +107,10 @@ function FormDetail({ form, moves, version }: { form: DexForm; moves: DexMove[];
   return (
     <>
       <a className="dex-back" href="/dex">도감 목록</a>
-      <h1>{form.names.ko}</h1>
+      <div className="dex-form-heading">
+        <SpriteImage formId={form.id} name={form.names.ko} />
+        <h1>{form.names.ko}</h1>
+      </div>
       <p>{dexNumber(form.number)}</p>
       <AlternateNames names={form.names} />
       <dl className="dex-facts">
