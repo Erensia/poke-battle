@@ -88,11 +88,11 @@ export function SamplesScreen({ engine }: { engine: EngineClient }) {
         <StorageDataNotice />
         <RecordList records={samples} currentId={draft.id} title="샘플" busy={busy} onSelect={edit}
           onNew={() => edit(emptySample())} onReload={() => void reload()} />
-        <section className="library-editor" aria-labelledby="sample-editor" aria-busy={busy}>
+        <section className="library-editor" aria-labelledby="sample-editor">
           <h2 id="sample-editor" ref={editor.heading} tabIndex={-1}>샘플 편집</h2>
-          <EditorStatus name={draft.name} revision={draft.revision} dirty={editor.dirty} lastSaved={editor.lastSaved} />
+          <EditorStatus name={editor.targetName} revision={draft.revision} dirty={editor.dirty} lastSaved={editor.lastSaved} />
           {catalog && (
-            <form onSubmit={save} noValidate aria-describedby={feedback?.type === 'error' ? 'sample-feedback' : undefined}>
+            <form onSubmit={save} noValidate aria-busy={busy} aria-describedby={feedback?.type === 'error' ? 'sample-feedback' : undefined}>
               <fieldset disabled={busy}>
                 <legend>포켓몬 설정</legend>
                 <div className="form-grid">

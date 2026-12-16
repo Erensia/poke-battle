@@ -952,7 +952,7 @@ main.dex-page { max-width: 48rem; container: dex / inline-size; }
 .library-workspace > :is(.library-intro, .storage-data-notice) { grid-column: 1 / -1; }
 .library-intro { margin: 0; }
 
-.library-editor { container: library-editor / inline-size; }
+.library-workspace > .library-editor { margin-top: 0; container: library-editor / inline-size; }
 
 @container library (min-width: 48rem) {
   .library-workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
@@ -1025,6 +1025,11 @@ main.dex-page { max-width: 48rem; container: dex / inline-size; }
 }
 
 .dex-page :is(.dex-facts, .dex-stats, .dex-description, .dex-links) { overflow-wrap: anywhere; }
+.dex-page :is(.dex-facts > div, .dex-stats > div, .dex-links > li, .dex-description) {
+  border: 1px solid #8294b2;
+  border-radius: 0.5rem;
+}
+.dex-page :is(.dex-number, .dex-link-detail, .dex-source, dt) { color: #c8d4eb; }
 .dex-page .dex-links { grid-template-columns: minmax(0, 1fr); }
 .dex-page .dex-links a { gap: 0.5rem; }
 .dex-page .dex-link-detail { flex-shrink: 0; white-space: normal; max-width: 40%; }

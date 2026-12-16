@@ -112,10 +112,10 @@ export function PartiesScreen({ engine }: { engine: EngineClient }) {
         <RecordList records={parties} currentId={draft.id} title="파티" busy={busy} onSelect={edit}
           onNew={() => edit(emptyParty())} onReload={() => void reload()} />
 
-        <section className="library-editor" aria-labelledby="party-editor" aria-busy={busy}>
+        <section className="library-editor" aria-labelledby="party-editor">
           <h2 id="party-editor" ref={editor.heading} tabIndex={-1}>파티 편집</h2>
-          <EditorStatus name={draft.name} revision={draft.revision} dirty={editor.dirty} lastSaved={editor.lastSaved} />
-          <form onSubmit={save} noValidate aria-describedby={feedback?.type === 'error' ? 'party-feedback' : undefined}>
+          <EditorStatus name={editor.targetName} revision={draft.revision} dirty={editor.dirty} lastSaved={editor.lastSaved} />
+          <form onSubmit={save} noValidate aria-busy={busy} aria-describedby={feedback?.type === 'error' ? 'party-feedback' : undefined}>
             <fieldset disabled={busy}>
               <legend>기본 정보</legend>
               <label>파티 이름<input value={draft.name} onChange={event => setDraft({ ...draft, name: event.target.value })} /></label>

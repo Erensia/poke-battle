@@ -80,7 +80,7 @@ export function useLibraryEditor<T extends RecordInfo>(empty: () => T, sameInput
   }
 
   return {
-    draft, setDraft, dirty, lastSaved, operation, busy: operation !== undefined, heading,
+    draft, setDraft, targetName: baseline.name, dirty, lastSaved, operation, busy: operation !== undefined, heading,
     feedback: dirty && feedback?.type === 'saved' ? undefined : feedback,
     open, run, saved, fail, deleted,
   };
