@@ -1,0 +1,208 @@
+[
+  {
+    "label": "baseline",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scenario": "samples",
+    "height": 39.171875,
+    "mainWidth": 672,
+    "rootSize": 16,
+    "color": "rgb(217, 255, 226)",
+    "background": "rgb(41, 66, 53)",
+    "columns": null,
+    "textFits": true,
+    "overflow": false
+  },
+  {
+    "label": "baseline",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scenario": "parties",
+    "height": 39.171875,
+    "mainWidth": 672,
+    "rootSize": 16,
+    "color": "rgb(217, 255, 226)",
+    "background": "rgb(41, 66, 53)",
+    "columns": null,
+    "textFits": true,
+    "overflow": false
+  },
+  {
+    "label": "baseline",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scenario": "dex",
+    "height": 39.171875,
+    "mainWidth": 672,
+    "rootSize": 16,
+    "color": "rgb(217, 255, 226)",
+    "background": "rgb(41, 66, 53)",
+    "columns": null,
+    "textFits": true,
+    "overflow": false
+  },
+  {
+    "label": "baseline",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scenario": "form-detail",
+    "height": 39.171875,
+    "mainWidth": 672,
+    "rootSize": 16,
+    "color": "rgb(217, 255, 226)",
+    "background": "rgb(41, 66, 53)",
+    "columns": null,
+    "textFits": true,
+    "overflow": false
+  },
+  {
+    "label": "baseline",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scenario": "move-detail",
+    "height": 39.171875,
+    "mainWidth": 672,
+    "rootSize": 16,
+    "color": "rgb(217, 255, 226)",
+    "background": "rgb(41, 66, 53)",
+    "columns": null,
+    "textFits": true,
+    "overflow": false
+  },
+  {
+    "label": "baseline",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scenario": "battle-setup",
+    "height": 39.171875,
+    "mainWidth": 672,
+    "rootSize": 16,
+    "color": "rgb(217, 255, 226)",
+    "background": "rgb(41, 66, 53)",
+    "columns": null,
+    "textFits": true,
+    "overflow": false
+  },
+  {
+    "label": "candidate",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scenario": "samples",
+    "height": 44,
+    "mainWidth": 960,
+    "rootSize": 16,
+    "color": "rgb(242, 245, 251)",
+    "background": "rgb(41, 66, 53)",
+    "columns": 4,
+    "textFits": true,
+    "overflow": false
+  },
+  {
+    "label": "candidate",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scenario": "parties",
+    "height": 44,
+    "mainWidth": 960,
+    "rootSize": 16,
+    "color": "rgb(242, 245, 251)",
+    "background": "rgb(41, 66, 53)",
+    "columns": 4,
+    "textFits": true,
+    "overflow": false
+  },
+  {
+    "label": "candidate",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scenario": "dex",
+    "height": 44,
+    "mainWidth": 768,
+    "rootSize": 16,
+    "color": "rgb(242, 245, 251)",
+    "background": "rgb(41, 66, 53)",
+    "columns": 4,
+    "textFits": true,
+    "overflow": false
+  },
+  {
+    "label": "candidate",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scenario": "form-detail",
+    "height": 44,
+    "mainWidth": 768,
+    "rootSize": 16,
+    "color": "rgb(242, 245, 251)",
+    "background": "rgb(41, 66, 53)",
+    "columns": 4,
+    "textFits": true,
+    "overflow": false
+  },
+  {
+    "label": "candidate",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scenario": "move-detail",
+    "height": 44,
+    "mainWidth": 768,
+    "rootSize": 16,
+    "color": "rgb(242, 245, 251)",
+    "background": "rgb(41, 66, 53)",
+    "columns": 4,
+    "textFits": true,
+    "overflow": false
+  },
+  {
+    "label": "candidate",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scenario": "battle-setup",
+    "height": 44,
+    "mainWidth": 672,
+    "rootSize": 16,
+    "color": "rgb(242, 245, 251)",
+    "background": "rgb(41, 66, 53)",
+    "columns": 4,
+    "textFits": true,
+    "overflow": false
+  },
+  {
+    "label": "candidate",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "focus": {
+      "width": "2px",
+      "offset": "2px",
+      "color": "rgb(248, 212, 119)",
+      "surface": "rgb(21, 25, 37)"
+    },
+    "externalImages": []
+  }
+]

@@ -1,0 +1,2381 @@
+{
+  "baseline": "693957a2e77d436c103a4943cc87a6b25fb6e651",
+  "candidate": "7ea2911d18e734881b76f0d47f21ad363ca0c92a",
+  "environment": {
+    "browser": "Chrome",
+    "version": "159.0.8154.107",
+    "workers": 1,
+    "node": "v24.18.0",
+    "testOrigin": "http://127.0.0.1:4173",
+    "comparisonOrigin": "http://127.0.0.1:4183",
+    "viewports": [
+      [
+        360,
+        740
+      ],
+      [
+        1280,
+        800
+      ]
+    ],
+    "P203_BASELINE_URL": true,
+    "P204_BASELINE_DIST": true
+  },
+  "recorded": {
+    "startTime": "2026-12-16T08:10:08.147Z",
+    "duration": 392890.405,
+    "expected": 150,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "counts": {
+    "pass": 150,
+    "existing": 139,
+    "new": 11,
+    "fail": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "retries": 0,
+    "menuBoundarySamples": 24,
+    "menuZoomSamples": 4,
+    "P203ConditionalCases": 3,
+    "pngs": 32
+  },
+  "build": {
+    "typeScript": "PASS",
+    "viteProduction": "PASS",
+    "workerAsset": "engine.worker-Dmc2eFdu.js",
+    "workerSha256": "ca611b631b148fd69e0ae000ad1e098cc0f979e447da7dc46fb66c33996dcfce",
+    "spriteManifest": [],
+    "spriteManifestSha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+  },
+  "acceptance": {
+    "P2-04-01": [
+      "data/menu-viewport-360.json",
+      "data/menu-viewport-1280.json",
+      "p2-04-predecessors.json"
+    ],
+    "P2-04-02": [
+      "data/editor-contract.json",
+      "data/sample-edit.json",
+      "data/same-origin-assets-and-storage.json",
+      "p2-04-predecessors.json"
+    ],
+    "P2-04-03": [
+      "data/editor-contract.json",
+      "data/party-conflict.json",
+      "data/same-origin-assets-and-storage.json",
+      "p2-04-predecessors.json"
+    ],
+    "P2-04-04": [
+      "data/dex-navigation.json",
+      "data/menu-viewport-360.json",
+      "data/menu-viewport-1280.json"
+    ],
+    "P2-04-05": [
+      "data/mode-commands-and-settlement.json",
+      "data/tournament-rematch.json",
+      "data/same-origin-assets-and-storage.json"
+    ],
+    "P2-04-06": [
+      "data/menu-breakpoints.json",
+      "data/actual-chrome-zoom.json",
+      "data/long-label-zoom.json",
+      "data/menu-viewport-360.json",
+      "data/menu-viewport-1280.json",
+      "p2-04-predecessors.json"
+    ]
+  },
+  "publication": {
+    "remoteDev": "693957a",
+    "workBranchRemote": "absent",
+    "vercelBranchRuleInRepository": "absent",
+    "connectedProjectRule": "unverified",
+    "push": "HOLD"
+  },
+  "artifacts": [
+    {
+      "file": "screens/baseline-1280-battle-setup.png",
+      "sha256": "12b9ef4122e88c59605afa2efb6ae1c8df6fba1d33f7cffe60f64c075e31a8f9"
+    },
+    {
+      "file": "screens/baseline-1280-dex.png",
+      "sha256": "1cc9558fd285c3333faf1d229a904c2d7ada5293cd73976549b20bfcb356ec2e"
+    },
+    {
+      "file": "screens/baseline-1280-form-detail.png",
+      "sha256": "bb8d1744135b42003c3671a9b9a770f1731ec6ed78e0bb41440d9a821fbe30c9"
+    },
+    {
+      "file": "screens/baseline-1280-move-detail.png",
+      "sha256": "13d22970e92103d9b57142cf2699bad5c08f38af043e980ed9b0a8271b5d9b59"
+    },
+    {
+      "file": "screens/baseline-1280-parties.png",
+      "sha256": "2eb63f7740b16989af4fdf0c4c1c3cb45bb89a0e88a8551f977d8534b473ae6e"
+    },
+    {
+      "file": "screens/baseline-1280-samples.png",
+      "sha256": "6fa87d32366eb224af4ce9db478886d3a4ae52238c82f374f0ff88598a8e22ae"
+    },
+    {
+      "file": "screens/candidate-1280-battle-setup.png",
+      "sha256": "862459630f52f43a1d1b5f4fddb505c37c730ca99165dd5165775d427b05a32f"
+    },
+    {
+      "file": "screens/candidate-1280-dex.png",
+      "sha256": "93d2ff4291295818afa7536bedb1a08f37fd5871c1fd4a88dbd0669811ba147c"
+    },
+    {
+      "file": "screens/candidate-1280-form-detail.png",
+      "sha256": "2a16c538797ba8410202819632fb137bdfe993ed3c2dcb711a97b33eea09a54b"
+    },
+    {
+      "file": "screens/candidate-1280-move-detail.png",
+      "sha256": "01b318a7b59d45425d56732665a3489e4ea954bb64abcb4cbcb22697c1a0429d"
+    },
+    {
+      "file": "screens/candidate-1280-parties.png",
+      "sha256": "3cd095770dc986a7375703ee5d72acd71cf81d8ea3b1b13b7f58ea35072ee6fe"
+    },
+    {
+      "file": "screens/candidate-1280-samples.png",
+      "sha256": "de69e0539c246839bfd3fcd61d6ec166cd0d0fae07d9a727339fc64b8a487f73"
+    },
+    {
+      "file": "data/menu-viewport-1280.json",
+      "sha256": "94ee7e6757cf414cb6fa8b1a372e0ce55259d36f025dc807afedb1afb8bff218"
+    },
+    {
+      "file": "screens/baseline-360-battle-setup.png",
+      "sha256": "5ee012f59ba7132815c789d2fea5af545e61e91cb56b43dd7a72263bb71e16ae"
+    },
+    {
+      "file": "screens/baseline-360-dex.png",
+      "sha256": "60b4c77f0cbeb9134ae6e95da183b59aaf6af1a4c9e3e3639ad36be6038be5d9"
+    },
+    {
+      "file": "screens/baseline-360-form-detail.png",
+      "sha256": "2a13d5fcdfd536ec545c0ff6c02ede6b4dfadacd03e30ce0ffe108bedbf6f4a7"
+    },
+    {
+      "file": "screens/baseline-360-move-detail.png",
+      "sha256": "7283d812419a0382d6bdd902c01868a61e54496f55bd5289a934c2e177d1f37b"
+    },
+    {
+      "file": "screens/baseline-360-parties.png",
+      "sha256": "9429a0a2a7623f405e34e556cda4494f1af4058d3214456ba6c6b5cc657acb8f"
+    },
+    {
+      "file": "screens/baseline-360-samples.png",
+      "sha256": "aa4cdde39c1de61fe04b8d9bc729194984cd90fe5ca93e42bf6396c70b7e3db4"
+    },
+    {
+      "file": "screens/candidate-360-battle-setup.png",
+      "sha256": "2f02b2dbc58e33af887d3f74f46c7861698028ee2cd86dc6dd2a7fdfa13b11f2"
+    },
+    {
+      "file": "screens/candidate-360-dex.png",
+      "sha256": "177ef5f8a239757ec4859af8ac7fcb3d91a0c2448e84b41adc6144daa782ba54"
+    },
+    {
+      "file": "screens/candidate-360-form-detail.png",
+      "sha256": "70619992d31b4cfb549a66b633a489f56e63cbabd03416706e2bf1d6a704f5ea"
+    },
+    {
+      "file": "screens/candidate-360-move-detail.png",
+      "sha256": "5c7c26bf31713ae881e86225e127b8f6cdd9352114468fd314caae7f48714ab9"
+    },
+    {
+      "file": "screens/candidate-360-parties.png",
+      "sha256": "e19aad23148255f364a714b77991a7cbf836206e65d9669feac3eab747b24992"
+    },
+    {
+      "file": "screens/candidate-360-samples.png",
+      "sha256": "1114030ca1fea811cbb96adcdd59bf615f3a0b35074f071a0273f55b13fe0703"
+    },
+    {
+      "file": "data/menu-viewport-360.json",
+      "sha256": "7c61efe8d463ebb756ae7683d1a80b2ce2a4eda6fa60d3f282343c1bdeb6fbdc"
+    },
+    {
+      "file": "data/sample-edit.json",
+      "sha256": "ddf1355c52e49114e2d091fa70612a0aadfc16c867e00f14c9c2b92ab83b4425"
+    },
+    {
+      "file": "screens/sample-unsaved.png",
+      "sha256": "9fea488181dc2c5b18b391ad272c801e89bd9d6de1184e32a07481025826770f"
+    },
+    {
+      "file": "data/editor-contract.json",
+      "sha256": "3976bb8bdfe9d7845132b6bd1c2c1b53c835e83d2b978db26ade0ddd36f2c622"
+    },
+    {
+      "file": "data/same-origin-assets-and-storage.json",
+      "sha256": "6c4fe0d0f3c6b7459f07c22891546e9e54f28c15689e39d4b76a2b656a9efcb1"
+    },
+    {
+      "file": "data/party-conflict.json",
+      "sha256": "095d94558a686777c2951eacd996f2cc46068f96b1c508b97b517e882be1edb6"
+    },
+    {
+      "file": "screens/dex-empty.png",
+      "sha256": "54a0701cc1532e3cfeda66c6f6499ab7a6b691445ecd9163bf1421724fc12a74"
+    },
+    {
+      "file": "data/dex-navigation.json",
+      "sha256": "f67c156943e4923b082ebec26e26dbd83d874608838b060bb606dd9b4dfe3ec0"
+    },
+    {
+      "file": "screens/baseline-tournament-result.png",
+      "sha256": "2255cf891aaa995efb7a7079f5df693ecc1e3d4fe872761dc93c2cf0d2e93ede"
+    },
+    {
+      "file": "screens/candidate-tournament-result.png",
+      "sha256": "0b5499ac0044b3f7d41dfb6328fe92de067cdc032034f8fdb6910cb3a43481dd"
+    },
+    {
+      "file": "data/mode-commands-and-settlement.json",
+      "sha256": "589f28cee89e69d9a940332d9940d366b7b4144428686b6a97c4d6d0f491b7a3"
+    },
+    {
+      "file": "data/tournament-rematch.json",
+      "sha256": "128f8b6a3940cddbd88cf283c1a171a70d40e26ffd5f23851622cc6432033011"
+    },
+    {
+      "file": "data/actual-chrome-zoom.json",
+      "sha256": "17c22c20f07e70b5eef98dc0f870b769b9f5c57b811b055faa816288f24b650d"
+    },
+    {
+      "file": "screens/chrome-zoom-0.png",
+      "sha256": "7c2bb5544b56fe948498a4ecb644cc8c2e5054173d8dc6d28e918dbb063fa25d"
+    },
+    {
+      "file": "screens/chrome-zoom-1.png",
+      "sha256": "8be06bc0464daedc2b572d1a3a9e33a58e5e4724edaa51ee09aef8c064188a10"
+    },
+    {
+      "file": "screens/chrome-zoom-2.png",
+      "sha256": "9f721a77b4262f9d229e9b0505d633d0c1a7124d6229d321d825de4075f6c6ca"
+    },
+    {
+      "file": "screens/chrome-zoom-3.png",
+      "sha256": "b2b075bf6c2bac32782ad3b734dfdbb32b129c21daf0fc2f7ea9bf9b221d88fd"
+    },
+    {
+      "file": "data/menu-breakpoints.json",
+      "sha256": "7f65d2007ee8be9dea35abe07eaf504b1c9a765118adf1d1c8ed6e78702b5556"
+    },
+    {
+      "file": "data/long-label-zoom.json",
+      "sha256": "bf364dcb6f34da2b4ab4fa658db45920480d7ffd845438ac3ae47411ede5fac8"
+    },
+    {
+      "file": "p2-04-predecessors.json",
+      "sha256": "5c95571954e590ce248f34b91220fc34038634d2a817ace6e9462750fe7162ec"
+    }
+  ],
+  "regression": [
+    {
+      "file": "ai-policy.spec.ts",
+      "name": "확정된 싱글 행동에 따라 AI가 공격 또는 교체를 선택하고 실제 난수를 조회하지 않는다",
+      "line": 26,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 197
+        }
+      ]
+    },
+    {
+      "file": "ai-policy.spec.ts",
+      "name": "더블 AI가 한 조합만 확정하고 동시 기절을 서로 다른 대기 포켓몬으로 교체한다",
+      "line": 48,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 749
+        }
+      ]
+    },
+    {
+      "file": "ai-policy.spec.ts",
+      "name": "고정 편성의 데미지와 더블 전체 공격 보정을 그대로 계산한다",
+      "line": 76,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 61
+        }
+      ]
+    },
+    {
+      "file": "battle-keyboard.spec.ts",
+      "name": "360px 싱글배틀을 키보드로 완주한다",
+      "line": 83,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2652
+        }
+      ]
+    },
+    {
+      "file": "battle-keyboard.spec.ts",
+      "name": "360px 더블배틀을 키보드로 완주한다",
+      "line": 83,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 5281
+        }
+      ]
+    },
+    {
+      "file": "battle-keyboard.spec.ts",
+      "name": "1280px 싱글배틀을 키보드로 완주한다",
+      "line": 83,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2330
+        }
+      ]
+    },
+    {
+      "file": "battle-keyboard.spec.ts",
+      "name": "1280px 더블배틀을 키보드로 완주한다",
+      "line": 83,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 5577
+        }
+      ]
+    },
+    {
+      "file": "battle-keyboard.spec.ts",
+      "name": "더블에서 키보드로 단일·다수·아군 대상 기술을 구분해 선택한다",
+      "line": 146,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2502
+        }
+      ]
+    },
+    {
+      "file": "damage-preview.spec.ts",
+      "name": "싱글에서 주는 피해와 받는 피해를 보고 기술 선택을 유지한다",
+      "line": 34,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1640
+        }
+      ]
+    },
+    {
+      "file": "damage-preview.spec.ts",
+      "name": "더블에서 실제로 고른 상대의 가정과 피해로 갱신한다",
+      "line": 61,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1555
+        }
+      ]
+    },
+    {
+      "file": "damage-preview.spec.ts",
+      "name": "W-04-04 and W-04-05 discard stale target, A→B→A, turn, envelope and battle responses",
+      "line": 141,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2498
+        }
+      ]
+    },
+    {
+      "file": "damage-preview.spec.ts",
+      "name": "W-06-02 closing, reopening and latest errors preserve target, switch and real mega drafts",
+      "line": 199,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1839
+        }
+      ]
+    },
+    {
+      "file": "damage-preview.spec.ts",
+      "name": "W-02-05 the form update invalidates the previous panel response and assumptions",
+      "line": 255,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1623
+        }
+      ]
+    },
+    {
+      "file": "damage-preview.spec.ts",
+      "name": "P2-01 상대 슬롯 A1 → B1 → A2의 지연 응답을 폐기한다",
+      "line": 302,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1548
+        }
+      ]
+    },
+    {
+      "file": "deployment.spec.ts",
+      "name": "공개용 화면 경로를 리라이트하고 프로덕션 빌드에서 하위 화면과 정적 파일을 불러온다",
+      "line": 11,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2149
+        }
+      ]
+    },
+    {
+      "file": "deployment.spec.ts",
+      "name": "세션 없이 진행·결과 주소로 접속하면 준비 화면과 쿼리 조건이 복원된다",
+      "line": 34,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 297
+        }
+      ]
+    },
+    {
+      "file": "deployment.spec.ts",
+      "name": "진행 중 새로고침하면 같은 랭크 경기를 재개하고 결과를 저장한 뒤 준비 주소로 돌아온다",
+      "line": 44,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2576
+        }
+      ]
+    },
+    {
+      "file": "deployment.spec.ts",
+      "name": "단판 연습에서 다른 화면으로 이동하기 전에 진행 중인 경기를 알린다",
+      "line": 69,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1402
+        }
+      ]
+    },
+    {
+      "file": "deployment.spec.ts",
+      "name": "IR-03 진행 중인 배틀에서 출처 안내 이탈 확인을 적용한다",
+      "line": 89,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1456
+        }
+      ]
+    },
+    {
+      "file": "dex.spec.ts",
+      "name": "포켓몬 이름과 도감 번호로 찾고 습득 기술을 양방향으로 확인한다",
+      "line": 6,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 4838
+        }
+      ]
+    },
+    {
+      "file": "dex.spec.ts",
+      "name": "기술 검색 순서, 검색 조건 복원, 가변 위력과 잘못된 주소를 확인한다",
+      "line": 43,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 4854
+        }
+      ]
+    },
+    {
+      "file": "dex.spec.ts",
+      "name": "M-D 공식 폼을 검색해 새 폼의 기술·특성·메가스톤을 지정한 샘플을 저장한다",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 4777
+        }
+      ]
+    },
+    {
+      "file": "dex.spec.ts",
+      "name": "moonblast의 검증 문구와 카탈로그 정보를 두 경로에서 표시한다",
+      "line": 106,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2900
+        }
+      ]
+    },
+    {
+      "file": "dex.spec.ts",
+      "name": "protect의 검증 문구와 카탈로그 정보를 두 경로에서 표시한다",
+      "line": 106,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2919
+        }
+      ]
+    },
+    {
+      "file": "dex.spec.ts",
+      "name": "flamethrower의 검증 문구와 카탈로그 정보를 두 경로에서 표시한다",
+      "line": 106,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2911
+        }
+      ]
+    },
+    {
+      "file": "dex.spec.ts",
+      "name": "tripleaxel의 검증 문구와 카탈로그 정보를 두 경로에서 표시한다",
+      "line": 106,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2876
+        }
+      ]
+    },
+    {
+      "file": "doubles.spec.ts",
+      "name": "더블에서 4마리를 선출하고 두 슬롯의 행동과 대상을 함께 확정해 완주한다",
+      "line": 3,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 3810
+        }
+      ]
+    },
+    {
+      "file": "engine-worker.spec.ts",
+      "name": "필드 효과는 공개된 중첩 수와 지속시간만 전달한다",
+      "line": 4,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2
+        }
+      ]
+    },
+    {
+      "file": "engine-worker.spec.ts",
+      "name": "Worker가 M-D 싱글·더블과 편성 제한을 검증한다",
+      "line": 40,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1137
+        }
+      ]
+    },
+    {
+      "file": "engine-worker.spec.ts",
+      "name": "배틀 필드는 아군 하단 왼쪽과 상대 상단 오른쪽을 유지한다 (singles)",
+      "line": 58,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1303
+        }
+      ]
+    },
+    {
+      "file": "engine-worker.spec.ts",
+      "name": "배틀 필드는 아군 하단 왼쪽과 상대 상단 오른쪽을 유지한다 (doubles)",
+      "line": 58,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1373
+        }
+      ]
+    },
+    {
+      "file": "engine-worker.spec.ts",
+      "name": "M-D 싱글에서 선출하고 메가진화한 뒤 경기를 마친다",
+      "line": 97,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2136
+        }
+      ]
+    },
+    {
+      "file": "engine-worker.spec.ts",
+      "name": "싱글에서 강제 교체가 끝나면 기술 선택으로 돌아간다",
+      "line": 165,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1556
+        }
+      ]
+    },
+    {
+      "file": "md-damage.spec.ts",
+      "name": "Heatran의 일반·메가 양방향 데미지가 엔진의 16개 난수 범위와 일치한다",
+      "line": 46,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 18
+        }
+      ]
+    },
+    {
+      "file": "md-damage.spec.ts",
+      "name": "Latias의 일반·메가 양방향 데미지가 엔진의 16개 난수 범위와 일치한다",
+      "line": 46,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 9
+        }
+      ]
+    },
+    {
+      "file": "md-damage.spec.ts",
+      "name": "Latios의 일반·메가 양방향 데미지가 엔진의 16개 난수 범위와 일치한다",
+      "line": 46,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 16
+        }
+      ]
+    },
+    {
+      "file": "md-damage.spec.ts",
+      "name": "상대가 메가진화할 때 공개된 스톤을 적용하고 탁쳐서떨구기 피해를 대조한다",
+      "line": 64,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 9
+        }
+      ]
+    },
+    {
+      "file": "md-damage.spec.ts",
+      "name": "상대 가정은 공개된 폼의 기술·특성 목록을 사용한다",
+      "line": 86,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 3
+        }
+      ]
+    },
+    {
+      "file": "md-roster.spec.ts",
+      "name": "M-D 폼 단위로 참가 자격과 특성을 적용하고 같은 종의 다른 폼은 중복으로 본다",
+      "line": 22,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 18
+        }
+      ]
+    },
+    {
+      "file": "md-roster.spec.ts",
+      "name": "singles에서 새 폼이 포함된 저장 파티로 선출하고 메가히드런으로 전환한다",
+      "line": 50,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 50
+        }
+      ]
+    },
+    {
+      "file": "md-roster.spec.ts",
+      "name": "doubles에서 새 폼이 포함된 저장 파티로 선출하고 메가히드런으로 전환한다",
+      "line": 50,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 549
+        }
+      ]
+    },
+    {
+      "file": "mode-completion.spec.ts",
+      "name": "연승 챌린지 싱글배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+      "line": 114,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 4301
+        }
+      ]
+    },
+    {
+      "file": "mode-completion.spec.ts",
+      "name": "연승 챌린지 더블배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+      "line": 114,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 5745
+        }
+      ]
+    },
+    {
+      "file": "mode-completion.spec.ts",
+      "name": "랭크 연습 싱글배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+      "line": 114,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 3255
+        }
+      ]
+    },
+    {
+      "file": "mode-completion.spec.ts",
+      "name": "랭크 연습 더블배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+      "line": 114,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 5099
+        }
+      ]
+    },
+    {
+      "file": "mode-completion.spec.ts",
+      "name": "토너먼트 싱글배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+      "line": 114,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 8872
+        }
+      ]
+    },
+    {
+      "file": "mode-completion.spec.ts",
+      "name": "토너먼트 더블배틀에서 기술과 교체로 완주하고 결과를 보존한다",
+      "line": 114,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 5354
+        }
+      ]
+    },
+    {
+      "file": "p2-01-layout.spec.ts",
+      "name": "P2-01 싱글 상태와 필드 배치 360",
+      "line": 221,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2965
+        }
+      ]
+    },
+    {
+      "file": "p2-01-layout.spec.ts",
+      "name": "P2-01 더블 상태와 필드 배치 360",
+      "line": 264,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 5636
+        }
+      ]
+    },
+    {
+      "file": "p2-01-layout.spec.ts",
+      "name": "P2-01 싱글 상태와 필드 배치 1280",
+      "line": 221,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2890
+        }
+      ]
+    },
+    {
+      "file": "p2-01-layout.spec.ts",
+      "name": "P2-01 더블 상태와 필드 배치 1280",
+      "line": 264,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 5688
+        }
+      ]
+    },
+    {
+      "file": "p2-03-ui.spec.ts",
+      "name": "P2-03 기준과 후보의 네 화면 및 실제 Worker 명령을 비교한다",
+      "line": 98,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 15310
+        }
+      ]
+    },
+    {
+      "file": "p2-03-ui.spec.ts",
+      "name": "P2-03 같은 오리진의 기준 저장 데이터를 후보에서 이어서 처리한다",
+      "line": 138,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2558
+        }
+      ]
+    },
+    {
+      "file": "p2-03-ui.spec.ts",
+      "name": "P2-03 허용된 빈 대상·대상 입력 없는 기술·강제 교체의 전송 계약을 기준과 비교한다",
+      "line": 173,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 3503
+        }
+      ]
+    },
+    {
+      "file": "p2-03-ui.spec.ts",
+      "name": "P2-03 9개 반응형 경계에서 열린 분석과 선택·포커스를 보존한다",
+      "line": 260,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1773
+        }
+      ]
+    },
+    {
+      "file": "p2-03-ui.spec.ts",
+      "name": "P2-03 동일 리비전 제출 오류와 사용자 포커스를 보존하고 새 단계에서 복구한다",
+      "line": 313,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1564
+        }
+      ]
+    },
+    {
+      "file": "p2-03-ui.spec.ts",
+      "name": "P2-03 이전 경기와 리비전의 분석 응답은 현재 초안·포커스를 바꾸지 않는다",
+      "line": 359,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1492
+        }
+      ]
+    },
+    {
+      "file": "p2-03-ui.spec.ts",
+      "name": "P2-03 포커스·선택 대비와 HP 미확인·기절·빈 슬롯의 DOM을 대조한다",
+      "line": 403,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1573
+        }
+      ]
+    },
+    {
+      "file": "p2-03-ui.spec.ts",
+      "name": "P2-03 실제 Chrome 페이지 줌과 긴 정보를 두 열·한 열에서 확인한다",
+      "line": 462,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2685
+        }
+      ]
+    },
+    {
+      "file": "p2-04-menu.spec.ts",
+      "name": "P2-04-02·03 중첩 변경, 저장 입력과 독립 기준, 오래된 작업의 완료·실패·정리",
+      "line": 117,
+      "existing": false,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 8
+        }
+      ]
+    },
+    {
+      "file": "p2-04-menu.spec.ts",
+      "name": "P2-04-02 샘플 입력을 실제 저장값과 대조하고 변경·원복 및 마지막 저장을 구별한다",
+      "line": 169,
+      "existing": false,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1383
+        }
+      ]
+    },
+    {
+      "file": "p2-04-menu.spec.ts",
+      "name": "P2-04-03 파티 복사본, 원본 갱신, 슬롯 초점과 다른 탭의 최신 저장을 보존한다",
+      "line": 203,
+      "existing": false,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 7655
+        }
+      ]
+    },
+    {
+      "file": "p2-04-menu.spec.ts",
+      "name": "P2-04-04 키보드 도감 탐색과 뒤로 가기, 빈 결과의 검색 복귀",
+      "line": 241,
+      "existing": false,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 3848
+        }
+      ]
+    },
+    {
+      "file": "p2-04-menu.spec.ts",
+      "name": "P2-04-02·03·05 동일 오리진에서 실제 두 빌드의 자산과 IndexedDB v2의 업무값을 대조한다",
+      "line": 317,
+      "existing": false,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 13026
+        }
+      ]
+    },
+    {
+      "file": "p2-04-menu.spec.ts",
+      "name": "P2-04-05 기준·후보의 모드 준비·재개 명령과 저장 실패·재시도·중복 정산을 비교한다",
+      "line": 391,
+      "existing": false,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 31506
+        }
+      ]
+    },
+    {
+      "file": "p2-04-menu.spec.ts",
+      "name": "P2-04-06 실제 메뉴·편집기·모드·도감 콘텐츠 폭 전환의 직전·일치·직후",
+      "line": 498,
+      "existing": false,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 4147
+        }
+      ]
+    },
+    {
+      "file": "p2-04-menu.spec.ts",
+      "name": "P2-04-01·06 360px 화면 증적, 메뉴 위치·대비·초점·네트워크",
+      "line": 541,
+      "existing": false,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 12892
+        }
+      ]
+    },
+    {
+      "file": "p2-04-menu.spec.ts",
+      "name": "P2-04-01·06 1280px 화면 증적, 메뉴 위치·대비·초점·네트워크",
+      "line": 541,
+      "existing": false,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 13005
+        }
+      ]
+    },
+    {
+      "file": "p2-04-menu.spec.ts",
+      "name": "P2-04-06 실제 Chrome 줌 복귀에서 긴 버튼, 입력, 선택과 초점을 유지한다",
+      "line": 623,
+      "existing": false,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2285
+        }
+      ]
+    },
+    {
+      "file": "p2-04-menu.spec.ts",
+      "name": "P2-04-05 합성 무승부 뒤 토너먼트 재경기의 실제 Worker 명령을 비교한다",
+      "line": 683,
+      "existing": false,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2818
+        }
+      ]
+    },
+    {
+      "file": "rank.spec.ts",
+      "name": "랭크 매칭은 가장 가까운 상대를 고르고 기획서의 레이팅 공식을 적용한다",
+      "line": 4,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 3
+        }
+      ]
+    },
+    {
+      "file": "rank.spec.ts",
+      "name": "랭크 경기를 재개하고 두 탭의 결과를 한 번만 반영하며 싱글과 더블을 따로 저장한다",
+      "line": 27,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 16034
+        }
+      ]
+    },
+    {
+      "file": "saved-party.spec.ts",
+      "name": "샘플과 파티를 다시 불러오고 저장한 파티로 싱글을 완주한다",
+      "line": 30,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 11427
+        }
+      ]
+    },
+    {
+      "file": "saved-party.spec.ts",
+      "name": "호환되지 않는 기술과 포인트 배분, 참가할 수 없는 파티를 거부한다",
+      "line": 148,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 3344
+        }
+      ]
+    },
+    {
+      "file": "saved-party.spec.ts",
+      "name": "다른 탭의 수정과 충돌하면 기존 데이터와 작성 중인 내용을 유지한다",
+      "line": 174,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2563
+        }
+      ]
+    },
+    {
+      "file": "sprite-build.spec.ts",
+      "name": "IR-03 실제 Vite 게이트에서 정적 파일·번들 우회·출력 유입을 거부한다",
+      "line": 7,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 4996
+        }
+      ]
+    },
+    {
+      "file": "sprite-build.spec.ts",
+      "name": "IR-03 프로덕션 UI와 Worker 번들의 라이선스 고지를 대조한다",
+      "line": 56,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 809
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-01 원본 376폼·752방향의 조사 키가 현재 카탈로그와 정확히 대응한다",
+      "line": 30,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 19
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빈 공개 목록과 유효한 대상만 공개 입력으로 생성한다",
+      "line": 38,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 3
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 미승인 폼",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 3
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 승인 식별자 누락",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 방향 불일치",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 다른 리비전",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 잘못된 경로",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 잘못된 해시",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 존재하지 않는 내부 ID",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 시각 부적합",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 권리 미확인",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 권리 만료",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 권리 철회",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 후보 UI 실패",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 후보 UI 증적 누락",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 승인 이후 조건 변경",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 빌드 거부 · 외부 방식 승인 누락",
+      "line": 68,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 0
+        }
+      ]
+    },
+    {
+      "file": "sprite-gate.spec.ts",
+      "name": "P2-02-02 중복 키와 합성 테스트 산출물·비공개 입력을 거부한다",
+      "line": 75,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "P2-02-03 디코딩 전에는 아이콘이고 3초 제한 뒤 같은 폼의 앞면으로 진행한다",
+      "line": 138,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 3441
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "IR-03 2999/3000ms 디코딩 경계, 현재 세대 거부와 늦은 성공의 역순",
+      "line": 160,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 4490
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "IR-03 서로 다른 실제 일루전 경기의 공개 필드·접근성·요청을 비교한다",
+      "line": 202,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 494
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "P2-02-03 A→B→A와 빈 슬롯·이탈은 폐기한 디코딩 결과를 적용하지 않는다",
+      "line": 241,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 512
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "P2-02-03 손상된 양방향 후보는 아이콘으로 끝나고 미승인 폼은 요청하지 않는다",
+      "line": 273,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 366
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "P2-02-04 공개 폼·전환과 고정 영역 360",
+      "line": 289,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 507
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "IR-03 싱글·더블 이미지 실패와 제한 경계의 고정 영역 360",
+      "line": 316,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 418
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "P2-02-04 공개 폼·전환과 고정 영역 1280",
+      "line": 289,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 539
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "IR-03 싱글·더블 이미지 실패와 제한 경계의 고정 영역 1280",
+      "line": 316,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 433
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "P2-02-03 도감의 가시 영역과 검색 교체가 요청 범위를 정한다",
+      "line": 347,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1716
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "P2-02-03 샘플 폼과 파티는 저장된 복사본의 앞면을 표시한다",
+      "line": 372,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 5358
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "IR-03 샘플·파티·도감의 지연 중 조작과 고정 영역 360",
+      "line": 406,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 6333
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "IR-03 샘플·파티·도감의 지연 중 조작과 고정 영역 1280",
+      "line": 406,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 6356
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "IR-03 도감에서 이미지 응답 보류 중 빠른 스크롤·검색·화면 이동을 계속 처리한다",
+      "line": 469,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 3699
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "IR-03 실제 배틀에서 스프라이트 디코딩 중 기술 조작을 계속한다",
+      "line": 523,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 5161
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "P2-02-02 실제 빈 목록과 CSP 및 출처 직접 진입을 확인한다",
+      "line": 559,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 697
+        }
+      ]
+    },
+    {
+      "file": "sprites.spec.ts",
+      "name": "IR-03 제품 CSP에서 CSS·srcset·preload 이미지 시도를 차단하고 리소스 힌트가 없다",
+      "line": 598,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1061
+        }
+      ]
+    },
+    {
+      "file": "storage-data-notice.spec.ts",
+      "name": "N-04-01·02 저장 화면의 안내, 대비, 조작 360px",
+      "line": 97,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 10213
+        }
+      ]
+    },
+    {
+      "file": "storage-data-notice.spec.ts",
+      "name": "N-04-01·02 저장 화면의 안내, 대비, 조작 1280px",
+      "line": 97,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 10273
+        }
+      ]
+    },
+    {
+      "file": "storage-data-notice.spec.ts",
+      "name": "N-04-03 저장 기록은 새로고침 뒤 유지되고 사이트 데이터 삭제 뒤 초기화된다",
+      "line": 207,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 8765
+        }
+      ]
+    },
+    {
+      "file": "storage-data-notice.spec.ts",
+      "name": "m-02·S-01 샘플 조회 대기·실패 및 저장 실패에도 안내가 표시된다",
+      "line": 308,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 4538
+        }
+      ]
+    },
+    {
+      "file": "storage-data-notice.spec.ts",
+      "name": "m-02·S-01 파티 조회 대기·실패 및 저장 실패에도 안내가 표시된다",
+      "line": 308,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 4541
+        }
+      ]
+    },
+    {
+      "file": "streak.spec.ts",
+      "name": "상대 팀을 시드로 재현하고 연속 라운드의 중복을 피하며 양쪽 형식에서 사용할 수 있다",
+      "line": 16,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 8
+        }
+      ]
+    },
+    {
+      "file": "streak.spec.ts",
+      "name": "싱글 연승 도전에서 실제 승리 후 다음 경기로 진출하고 기권하면 최고 기록을 유지한다",
+      "line": 28,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 4951
+        }
+      ]
+    },
+    {
+      "file": "streak.spec.ts",
+      "name": "기존 저장소를 이전하고 더블 재접속과 여러 탭의 경기 결과를 각각 한 번만 반영한다",
+      "line": 92,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 5004
+        }
+      ]
+    },
+    {
+      "file": "streak.spec.ts",
+      "name": "결과 저장이 중간에 실패하면 라운드를 유지하고 같은 경기 결과를 다시 저장한다",
+      "line": 162,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 1515
+        }
+      ]
+    },
+    {
+      "file": "tournament.spec.ts",
+      "name": "시드로 8인 대진을 재현하고 AI 팀마다 싱글·더블 참가 자격을 검증한다",
+      "line": 8,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 12
+        }
+      ]
+    },
+    {
+      "file": "tournament.spec.ts",
+      "name": "무승부 후 같은 상대와 재경기하고, 세 번 이기면 우승하며, 패배·기권하면 AI가 남은 대진을 마친다",
+      "line": 24,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 4
+        }
+      ]
+    },
+    {
+      "file": "tournament.spec.ts",
+      "name": "singles 토너먼트 대진을 재개하고 저장 재시도와 다른 탭의 결과를 한 번만 반영한다",
+      "line": 61,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 3711
+        }
+      ]
+    },
+    {
+      "file": "tournament.spec.ts",
+      "name": "doubles 토너먼트 대진을 재개하고 저장 재시도와 다른 탭의 결과를 한 번만 반영한다",
+      "line": 61,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 3740
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-01-01 normal and sunny distributions match the M-D reproduction",
+      "line": 111,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 19
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-01-02 ally Cloud Nine keeps the original sun but removes its damage effect",
+      "line": 121,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 9
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-02-01 hidden abilities cannot change options, weather, status or directional output",
+      "line": 131,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 10
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-02-02 selected assumptions, revealed precedence and unselected disclosure",
+      "line": 148,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 7
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-02-03 a selected assumption does not resolve another unknown slot",
+      "line": 163,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 2
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "P2-02-04 실제 공개 뷰는 일루전 해제와 변신 전에 정체·후보의 이미지 경로를 제공하지 않는다",
+      "line": 181,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 5
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-02-04 the apparent form is the only input to view, targets, options and results",
+      "line": 199,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 8
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-02-05 replace keeps the entry and public observations while updating form and assumptions",
+      "line": 221,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 10
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-03-01 sun, rain, sand and snow match both directions in singles and doubles",
+      "line": 240,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 127
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-03-02 Mega Charizard sets sun before suppression and Mega Altaria removes its old factor",
+      "line": 262,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 22
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-03-03 Weather Ball, Solar Power, Mega Sol and suppressed mega Drought",
+      "line": 282,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 31
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-04-01 zero, one and two factors follow switch, faint, Gastro Acid and Mummy",
+      "line": 311,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 9
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-04-02 Skill Swap, slot move, re-entry, replace and partial transition m-04",
+      "line": 333,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 6
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-04-03 newest weather or expiry wins when the last factor leaves",
+      "line": 362,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 13
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "m-05 PreviewWeather constructors enforce candidate, source and omission invariants",
+      "line": 375,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 3
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-04-04 weather ambiguity holds only the sensitive direction",
+      "line": 384,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 4
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-04-05 same revision in a different battle cannot ask for options or calculation",
+      "line": 398,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 9
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-04-06 Transform and Imposter copy values and keep the recipient Gastro Acid state",
+      "line": 409,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 26
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-04-07 copied Cloud Nine survives the source leaving and expires with the copy",
+      "line": 440,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 29
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-04-08 unknown copied ability is private and stays unresolved after donor disclosure",
+      "line": 462,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 9
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-05-01 complete 85–100 distributions, HP candidate metrics and display rounding",
+      "line": 484,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 32
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-05-02 comparator uses both HP keys and exact duplicates, with fixed and immune single rolls",
+      "line": 508,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 5
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-05-03 neutral Cloud Nine copies preserve distinct distributions and direction order",
+      "line": 521,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 10
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-05-04 M-D public rounding and color constraints give only legal HP candidates",
+      "line": 543,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 12
+        }
+      ]
+    },
+    {
+      "file": "weather-preview.spec.ts",
+      "name": "W-06-01 analysis preserves serialized state, PRNG, queued moves, and the next turn",
+      "line": 564,
+      "existing": true,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "durationMs": 22
+        }
+      ]
+    }
+  ]
+}

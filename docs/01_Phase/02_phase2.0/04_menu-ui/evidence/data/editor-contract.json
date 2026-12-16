@@ -1,0 +1,10 @@
+{
+  "nestedCopies": true,
+  "undo": true,
+  "requestNormalization": [
+    "flamethrower",
+    "airslash"
+  ],
+  "staleEffects": [],
+  "currentOperationFinished": true
+}

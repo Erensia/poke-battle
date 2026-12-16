@@ -1,0 +1,91 @@
+{
+  "before": {
+    "id": "2322552b-4ccb-4eae-95b0-0a1127e35de6",
+    "name": "P2-04 비교용 파티",
+    "revision": 1,
+    "createdAt": "2026-12-16T08:12:51.935Z",
+    "updatedAt": "2026-12-16T08:12:51.935Z",
+    "schemaVersion": 1,
+    "dataVersion": "champions-md-pkmn-0.11.2",
+    "slots": [
+      {
+        "id": "3027be11-329d-4abf-89eb-c9eb2393edc0",
+        "name": "P2-04 비교용 샘플",
+        "sourceSampleId": "98ffd43a-a700-42b5-b8c7-b1483004bf87",
+        "sourceRevision": 1,
+        "sourceDataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "charizard",
+          "abilityId": "blaze",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "flamethrower"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "리자몽",
+          "ability": "맹화",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "화염방사"
+          ]
+        }
+      }
+    ]
+  },
+  "after": {
+    "id": "2322552b-4ccb-4eae-95b0-0a1127e35de6",
+    "name": "P2-04 비교용 파티 최신",
+    "revision": 2,
+    "createdAt": "2026-12-16T08:12:51.935Z",
+    "updatedAt": "2026-12-16T08:12:54.132Z",
+    "schemaVersion": 1,
+    "dataVersion": "champions-md-pkmn-0.11.2",
+    "slots": [
+      {
+        "id": "3027be11-329d-4abf-89eb-c9eb2393edc0",
+        "name": "P2-04 비교용 샘플",
+        "sourceSampleId": "98ffd43a-a700-42b5-b8c7-b1483004bf87",
+        "sourceRevision": 1,
+        "sourceDataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "charizard",
+          "abilityId": "blaze",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "flamethrower"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "리자몽",
+          "ability": "맹화",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "화염방사"
+          ]
+        }
+      }
+    ]
+  },
+  "draft": "P2-04 비교용 파티 내 초안"
+}

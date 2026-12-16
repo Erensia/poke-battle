@@ -1,0 +1,391 @@
+{
+  "syntheticResult": "draw",
+  "actualPrepare": [
+    {
+      "baseURL": "http://127.0.0.1:4183",
+      "before": {
+        "version": 2,
+        "stores": [
+          "appliedMatches",
+          "modeProgress",
+          "parties",
+          "samples"
+        ],
+        "samples": [],
+        "parties": [],
+        "progress": [
+          {
+            "id": "gen9championsbssregmd:tournament:singles",
+            "format": "singles",
+            "revision": 1,
+            "runId": "be256242-7b45-43c8-88d1-c31fb0a87ffe",
+            "runSeed": 42,
+            "round": 1,
+            "attempt": 1,
+            "partySnapshot": null,
+            "dataVersion": "champions-md-pkmn-0.11.2",
+            "engineVersion": "pkmn-0.11.2-tournament-1",
+            "active": true,
+            "entrants": [
+              {
+                "id": "priority",
+                "name": "선제공격 팀",
+                "strength": 925
+              },
+              {
+                "id": "defense",
+                "name": "수비 팀",
+                "strength": 1000
+              },
+              {
+                "id": "pressure",
+                "name": "화력 팀",
+                "strength": 1050
+              },
+              {
+                "id": "balance",
+                "name": "균형 팀",
+                "strength": 1100
+              },
+              {
+                "id": "pivot",
+                "name": "교체 팀",
+                "strength": 1150
+              },
+              {
+                "id": "offense",
+                "name": "속공 팀",
+                "strength": 850
+              },
+              {
+                "id": "coverage",
+                "name": "견제 팀",
+                "strength": 875
+              },
+              {
+                "id": "player",
+                "name": "나",
+                "strength": null
+              }
+            ],
+            "winners": [
+              "defense",
+              "balance",
+              "pivot",
+              null,
+              null,
+              null,
+              null
+            ],
+            "lastOutcome": null
+          }
+        ],
+        "matches": []
+      },
+      "after": {
+        "version": 2,
+        "stores": [
+          "appliedMatches",
+          "modeProgress",
+          "parties",
+          "samples"
+        ],
+        "samples": [],
+        "parties": [],
+        "progress": [
+          {
+            "id": "gen9championsbssregmd:tournament:singles",
+            "format": "singles",
+            "revision": 2,
+            "runId": "be256242-7b45-43c8-88d1-c31fb0a87ffe",
+            "runSeed": 42,
+            "round": 1,
+            "attempt": 2,
+            "partySnapshot": null,
+            "dataVersion": "champions-md-pkmn-0.11.2",
+            "engineVersion": "pkmn-0.11.2-tournament-1",
+            "active": true,
+            "entrants": [
+              {
+                "id": "priority",
+                "name": "선제공격 팀",
+                "strength": 925
+              },
+              {
+                "id": "defense",
+                "name": "수비 팀",
+                "strength": 1000
+              },
+              {
+                "id": "pressure",
+                "name": "화력 팀",
+                "strength": 1050
+              },
+              {
+                "id": "balance",
+                "name": "균형 팀",
+                "strength": 1100
+              },
+              {
+                "id": "pivot",
+                "name": "교체 팀",
+                "strength": 1150
+              },
+              {
+                "id": "offense",
+                "name": "속공 팀",
+                "strength": 850
+              },
+              {
+                "id": "coverage",
+                "name": "견제 팀",
+                "strength": 875
+              },
+              {
+                "id": "player",
+                "name": "나",
+                "strength": null
+              }
+            ],
+            "winners": [
+              "defense",
+              "balance",
+              "pivot",
+              null,
+              null,
+              null,
+              null
+            ],
+            "lastOutcome": "draw"
+          }
+        ],
+        "matches": [
+          {
+            "id": "ea74f9af-ddb8-4be9-a9f5-a6de97d72993",
+            "runId": "be256242-7b45-43c8-88d1-c31fb0a87ffe",
+            "round": 1,
+            "attempt": 1,
+            "outcome": "draw"
+          }
+        ]
+      },
+      "prepare": [
+        {
+          "type": "prepare",
+          "party": null,
+          "format": "singles",
+          "match": {
+            "mode": "tournament",
+            "opponentId": "coverage",
+            "round": 1,
+            "runSeed": 42
+          }
+        },
+        {
+          "type": "prepare",
+          "party": null,
+          "format": "singles",
+          "match": {
+            "mode": "tournament",
+            "opponentId": "coverage",
+            "round": 1,
+            "runSeed": 2654435731
+          }
+        }
+      ]
+    },
+    {
+      "baseURL": "http://127.0.0.1:4173",
+      "before": {
+        "version": 2,
+        "stores": [
+          "appliedMatches",
+          "modeProgress",
+          "parties",
+          "samples"
+        ],
+        "samples": [],
+        "parties": [],
+        "progress": [
+          {
+            "id": "gen9championsbssregmd:tournament:singles",
+            "format": "singles",
+            "revision": 1,
+            "runId": "88444d16-c120-49dc-86db-c9fbbd4f45c4",
+            "runSeed": 42,
+            "round": 1,
+            "attempt": 1,
+            "partySnapshot": null,
+            "dataVersion": "champions-md-pkmn-0.11.2",
+            "engineVersion": "pkmn-0.11.2-tournament-1",
+            "active": true,
+            "entrants": [
+              {
+                "id": "priority",
+                "name": "선제공격 팀",
+                "strength": 925
+              },
+              {
+                "id": "defense",
+                "name": "수비 팀",
+                "strength": 1000
+              },
+              {
+                "id": "pressure",
+                "name": "화력 팀",
+                "strength": 1050
+              },
+              {
+                "id": "balance",
+                "name": "균형 팀",
+                "strength": 1100
+              },
+              {
+                "id": "pivot",
+                "name": "교체 팀",
+                "strength": 1150
+              },
+              {
+                "id": "offense",
+                "name": "속공 팀",
+                "strength": 850
+              },
+              {
+                "id": "coverage",
+                "name": "견제 팀",
+                "strength": 875
+              },
+              {
+                "id": "player",
+                "name": "나",
+                "strength": null
+              }
+            ],
+            "winners": [
+              "defense",
+              "balance",
+              "pivot",
+              null,
+              null,
+              null,
+              null
+            ],
+            "lastOutcome": null
+          }
+        ],
+        "matches": []
+      },
+      "after": {
+        "version": 2,
+        "stores": [
+          "appliedMatches",
+          "modeProgress",
+          "parties",
+          "samples"
+        ],
+        "samples": [],
+        "parties": [],
+        "progress": [
+          {
+            "id": "gen9championsbssregmd:tournament:singles",
+            "format": "singles",
+            "revision": 2,
+            "runId": "88444d16-c120-49dc-86db-c9fbbd4f45c4",
+            "runSeed": 42,
+            "round": 1,
+            "attempt": 2,
+            "partySnapshot": null,
+            "dataVersion": "champions-md-pkmn-0.11.2",
+            "engineVersion": "pkmn-0.11.2-tournament-1",
+            "active": true,
+            "entrants": [
+              {
+                "id": "priority",
+                "name": "선제공격 팀",
+                "strength": 925
+              },
+              {
+                "id": "defense",
+                "name": "수비 팀",
+                "strength": 1000
+              },
+              {
+                "id": "pressure",
+                "name": "화력 팀",
+                "strength": 1050
+              },
+              {
+                "id": "balance",
+                "name": "균형 팀",
+                "strength": 1100
+              },
+              {
+                "id": "pivot",
+                "name": "교체 팀",
+                "strength": 1150
+              },
+              {
+                "id": "offense",
+                "name": "속공 팀",
+                "strength": 850
+              },
+              {
+                "id": "coverage",
+                "name": "견제 팀",
+                "strength": 875
+              },
+              {
+                "id": "player",
+                "name": "나",
+                "strength": null
+              }
+            ],
+            "winners": [
+              "defense",
+              "balance",
+              "pivot",
+              null,
+              null,
+              null,
+              null
+            ],
+            "lastOutcome": "draw"
+          }
+        ],
+        "matches": [
+          {
+            "id": "c5bf9e2c-5683-47c4-a22d-73de2f756da1",
+            "runId": "88444d16-c120-49dc-86db-c9fbbd4f45c4",
+            "round": 1,
+            "attempt": 1,
+            "outcome": "draw"
+          }
+        ]
+      },
+      "prepare": [
+        {
+          "type": "prepare",
+          "party": null,
+          "format": "singles",
+          "match": {
+            "mode": "tournament",
+            "opponentId": "coverage",
+            "round": 1,
+            "runSeed": 42
+          }
+        },
+        {
+          "type": "prepare",
+          "party": null,
+          "format": "singles",
+          "match": {
+            "mode": "tournament",
+            "opponentId": "coverage",
+            "round": 1,
+            "runSeed": 2654435731
+          }
+        }
+      ]
+    }
+  ]
+}

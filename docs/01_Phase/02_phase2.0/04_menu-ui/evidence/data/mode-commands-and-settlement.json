@@ -1,0 +1,1558 @@
+[
+  {
+    "name": "baseline",
+    "mode": "practice",
+    "path": "/battle/setup?mode=practice",
+    "fresh": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "singles",
+        "match": null
+      }
+    ],
+    "commands": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "singles",
+        "match": null
+      },
+      {
+        "type": "start",
+        "revision": 1,
+        "picks": [
+          0,
+          3,
+          5
+        ]
+      },
+      {
+        "type": "forfeit",
+        "revision": 2
+      }
+    ],
+    "before": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [],
+      "matches": []
+    },
+    "after": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [],
+      "matches": []
+    },
+    "visible": [
+      "다시 선출",
+      "파티·형식 변경",
+      "검증 실행"
+    ]
+  },
+  {
+    "name": "baseline",
+    "mode": "streak",
+    "path": "/battle/setup?mode=streak",
+    "fresh": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "singles",
+        "match": {
+          "mode": "streak",
+          "runSeed": 42,
+          "round": 1
+        }
+      }
+    ],
+    "commands": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "singles",
+        "match": {
+          "mode": "streak",
+          "runSeed": 42,
+          "round": 1
+        }
+      },
+      {
+        "type": "start",
+        "revision": 1,
+        "picks": [
+          0,
+          3,
+          5
+        ]
+      },
+      {
+        "type": "forfeit",
+        "revision": 2
+      }
+    ],
+    "before": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [
+        {
+          "id": "gen9championsbssregmd:streak:singles",
+          "format": "singles",
+          "revision": 1,
+          "runId": "ed845670-70d5-4ea9-a121-ab4c84659f58",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-streak-1",
+          "active": true,
+          "streak": 0,
+          "bestStreak": 0,
+          "lastOutcome": null
+        }
+      ],
+      "matches": []
+    },
+    "after": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [
+        {
+          "id": "gen9championsbssregmd:streak:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "ed845670-70d5-4ea9-a121-ab4c84659f58",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-streak-1",
+          "active": false,
+          "streak": 0,
+          "bestStreak": 0,
+          "lastOutcome": "forfeit"
+        }
+      ],
+      "matches": [
+        {
+          "id": "4d33a9a7-5498-4f54-854d-10add0f4ff4b",
+          "runId": "ed845670-70d5-4ea9-a121-ab4c84659f58",
+          "round": 1,
+          "outcome": "forfeit",
+          "streak": 0,
+          "bestStreak": 0
+        }
+      ]
+    },
+    "visible": [
+      "배틀 준비로",
+      "검증 실행"
+    ]
+  },
+  {
+    "name": "baseline",
+    "mode": "rank",
+    "path": "/battle/setup?mode=rank",
+    "fresh": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "singles",
+        "match": {
+          "mode": "rank",
+          "opponentId": "defense",
+          "runSeed": 42,
+          "round": 1
+        }
+      }
+    ],
+    "commands": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "singles",
+        "match": {
+          "mode": "rank",
+          "opponentId": "defense",
+          "runSeed": 42,
+          "round": 1
+        }
+      },
+      {
+        "type": "start",
+        "revision": 1,
+        "picks": [
+          0,
+          3,
+          5
+        ]
+      },
+      {
+        "type": "forfeit",
+        "revision": 2
+      }
+    ],
+    "before": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [
+        {
+          "id": "gen9championsbssregmd:rank:singles",
+          "format": "singles",
+          "revision": 1,
+          "runId": "9d63e79e-772e-48f0-8104-009902494802",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-rank-1",
+          "active": true,
+          "rating": 1000,
+          "opponentId": "defense",
+          "cpuRating": 1000
+        },
+        {
+          "id": "gen9championsbssregmd:streak:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "ed845670-70d5-4ea9-a121-ab4c84659f58",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-streak-1",
+          "active": false,
+          "streak": 0,
+          "bestStreak": 0,
+          "lastOutcome": "forfeit"
+        }
+      ],
+      "matches": [
+        {
+          "id": "4d33a9a7-5498-4f54-854d-10add0f4ff4b",
+          "runId": "ed845670-70d5-4ea9-a121-ab4c84659f58",
+          "round": 1,
+          "outcome": "forfeit",
+          "streak": 0,
+          "bestStreak": 0
+        }
+      ]
+    },
+    "after": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [
+        {
+          "id": "gen9championsbssregmd:rank:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "9d63e79e-772e-48f0-8104-009902494802",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-rank-1",
+          "active": false,
+          "rating": 984,
+          "opponentId": "defense",
+          "cpuRating": 1000
+        },
+        {
+          "id": "gen9championsbssregmd:streak:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "ed845670-70d5-4ea9-a121-ab4c84659f58",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-streak-1",
+          "active": false,
+          "streak": 0,
+          "bestStreak": 0,
+          "lastOutcome": "forfeit"
+        }
+      ],
+      "matches": [
+        {
+          "id": "4d33a9a7-5498-4f54-854d-10add0f4ff4b",
+          "runId": "ed845670-70d5-4ea9-a121-ab4c84659f58",
+          "round": 1,
+          "outcome": "forfeit",
+          "streak": 0,
+          "bestStreak": 0
+        },
+        {
+          "id": "a874e427-8a16-4a0a-8721-bcfa695e46b3",
+          "runId": "9d63e79e-772e-48f0-8104-009902494802",
+          "round": 1,
+          "outcome": "forfeit",
+          "oldRating": 1000,
+          "cpuRating": 1000,
+          "newRating": 984
+        }
+      ]
+    },
+    "visible": [
+      "배틀 준비로",
+      "검증 실행"
+    ]
+  },
+  {
+    "name": "baseline",
+    "mode": "tournament",
+    "path": "/battle/setup?mode=tournament&format=doubles",
+    "fresh": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "doubles",
+        "match": {
+          "mode": "tournament",
+          "opponentId": "coverage",
+          "round": 1,
+          "runSeed": 42
+        }
+      }
+    ],
+    "commands": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "doubles",
+        "match": {
+          "mode": "tournament",
+          "opponentId": "coverage",
+          "round": 1,
+          "runSeed": 42
+        }
+      },
+      {
+        "type": "start",
+        "revision": 1,
+        "picks": [
+          0,
+          1,
+          3,
+          5
+        ]
+      },
+      {
+        "type": "forfeit",
+        "revision": 2
+      }
+    ],
+    "before": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [
+        {
+          "id": "gen9championsbssregmd:rank:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "9d63e79e-772e-48f0-8104-009902494802",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-rank-1",
+          "active": false,
+          "rating": 984,
+          "opponentId": "defense",
+          "cpuRating": 1000
+        },
+        {
+          "id": "gen9championsbssregmd:streak:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "ed845670-70d5-4ea9-a121-ab4c84659f58",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-streak-1",
+          "active": false,
+          "streak": 0,
+          "bestStreak": 0,
+          "lastOutcome": "forfeit"
+        },
+        {
+          "id": "gen9championsvgc2026regmd:tournament:doubles",
+          "format": "doubles",
+          "revision": 1,
+          "runId": "3dd8e348-2605-4f2a-a358-039af7fa21d2",
+          "runSeed": 42,
+          "round": 1,
+          "attempt": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-tournament-1",
+          "active": true,
+          "entrants": [
+            {
+              "id": "priority",
+              "name": "선제공격 팀",
+              "strength": 925
+            },
+            {
+              "id": "defense",
+              "name": "수비 팀",
+              "strength": 1000
+            },
+            {
+              "id": "pressure",
+              "name": "화력 팀",
+              "strength": 1050
+            },
+            {
+              "id": "balance",
+              "name": "균형 팀",
+              "strength": 1100
+            },
+            {
+              "id": "pivot",
+              "name": "교체 팀",
+              "strength": 1150
+            },
+            {
+              "id": "offense",
+              "name": "속공 팀",
+              "strength": 850
+            },
+            {
+              "id": "coverage",
+              "name": "견제 팀",
+              "strength": 875
+            },
+            {
+              "id": "player",
+              "name": "나",
+              "strength": null
+            }
+          ],
+          "winners": [
+            "defense",
+            "balance",
+            "pivot",
+            null,
+            null,
+            null,
+            null
+          ],
+          "lastOutcome": null
+        }
+      ],
+      "matches": [
+        {
+          "id": "4d33a9a7-5498-4f54-854d-10add0f4ff4b",
+          "runId": "ed845670-70d5-4ea9-a121-ab4c84659f58",
+          "round": 1,
+          "outcome": "forfeit",
+          "streak": 0,
+          "bestStreak": 0
+        },
+        {
+          "id": "a874e427-8a16-4a0a-8721-bcfa695e46b3",
+          "runId": "9d63e79e-772e-48f0-8104-009902494802",
+          "round": 1,
+          "outcome": "forfeit",
+          "oldRating": 1000,
+          "cpuRating": 1000,
+          "newRating": 984
+        }
+      ]
+    },
+    "failure": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [
+        {
+          "id": "gen9championsbssregmd:rank:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "9d63e79e-772e-48f0-8104-009902494802",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-rank-1",
+          "active": false,
+          "rating": 984,
+          "opponentId": "defense",
+          "cpuRating": 1000
+        },
+        {
+          "id": "gen9championsbssregmd:streak:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "ed845670-70d5-4ea9-a121-ab4c84659f58",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-streak-1",
+          "active": false,
+          "streak": 0,
+          "bestStreak": 0,
+          "lastOutcome": "forfeit"
+        },
+        {
+          "id": "gen9championsvgc2026regmd:tournament:doubles",
+          "format": "doubles",
+          "revision": 1,
+          "runId": "3dd8e348-2605-4f2a-a358-039af7fa21d2",
+          "runSeed": 42,
+          "round": 1,
+          "attempt": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-tournament-1",
+          "active": true,
+          "entrants": [
+            {
+              "id": "priority",
+              "name": "선제공격 팀",
+              "strength": 925
+            },
+            {
+              "id": "defense",
+              "name": "수비 팀",
+              "strength": 1000
+            },
+            {
+              "id": "pressure",
+              "name": "화력 팀",
+              "strength": 1050
+            },
+            {
+              "id": "balance",
+              "name": "균형 팀",
+              "strength": 1100
+            },
+            {
+              "id": "pivot",
+              "name": "교체 팀",
+              "strength": 1150
+            },
+            {
+              "id": "offense",
+              "name": "속공 팀",
+              "strength": 850
+            },
+            {
+              "id": "coverage",
+              "name": "견제 팀",
+              "strength": 875
+            },
+            {
+              "id": "player",
+              "name": "나",
+              "strength": null
+            }
+          ],
+          "winners": [
+            "defense",
+            "balance",
+            "pivot",
+            null,
+            null,
+            null,
+            null
+          ],
+          "lastOutcome": null
+        }
+      ],
+      "matches": [
+        {
+          "id": "4d33a9a7-5498-4f54-854d-10add0f4ff4b",
+          "runId": "ed845670-70d5-4ea9-a121-ab4c84659f58",
+          "round": 1,
+          "outcome": "forfeit",
+          "streak": 0,
+          "bestStreak": 0
+        },
+        {
+          "id": "a874e427-8a16-4a0a-8721-bcfa695e46b3",
+          "runId": "9d63e79e-772e-48f0-8104-009902494802",
+          "round": 1,
+          "outcome": "forfeit",
+          "oldRating": 1000,
+          "cpuRating": 1000,
+          "newRating": 984
+        }
+      ]
+    },
+    "after": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [
+        {
+          "id": "gen9championsbssregmd:rank:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "9d63e79e-772e-48f0-8104-009902494802",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-rank-1",
+          "active": false,
+          "rating": 984,
+          "opponentId": "defense",
+          "cpuRating": 1000
+        },
+        {
+          "id": "gen9championsbssregmd:streak:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "ed845670-70d5-4ea9-a121-ab4c84659f58",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-streak-1",
+          "active": false,
+          "streak": 0,
+          "bestStreak": 0,
+          "lastOutcome": "forfeit"
+        },
+        {
+          "id": "gen9championsvgc2026regmd:tournament:doubles",
+          "format": "doubles",
+          "revision": 2,
+          "runId": "3dd8e348-2605-4f2a-a358-039af7fa21d2",
+          "runSeed": 42,
+          "round": 1,
+          "attempt": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-tournament-1",
+          "active": false,
+          "entrants": [
+            {
+              "id": "priority",
+              "name": "선제공격 팀",
+              "strength": 925
+            },
+            {
+              "id": "defense",
+              "name": "수비 팀",
+              "strength": 1000
+            },
+            {
+              "id": "pressure",
+              "name": "화력 팀",
+              "strength": 1050
+            },
+            {
+              "id": "balance",
+              "name": "균형 팀",
+              "strength": 1100
+            },
+            {
+              "id": "pivot",
+              "name": "교체 팀",
+              "strength": 1150
+            },
+            {
+              "id": "offense",
+              "name": "속공 팀",
+              "strength": 850
+            },
+            {
+              "id": "coverage",
+              "name": "견제 팀",
+              "strength": 875
+            },
+            {
+              "id": "player",
+              "name": "나",
+              "strength": null
+            }
+          ],
+          "winners": [
+            "defense",
+            "balance",
+            "pivot",
+            "coverage",
+            "defense",
+            "pivot",
+            "defense"
+          ],
+          "lastOutcome": "forfeit"
+        }
+      ],
+      "matches": [
+        {
+          "id": "4d33a9a7-5498-4f54-854d-10add0f4ff4b",
+          "runId": "ed845670-70d5-4ea9-a121-ab4c84659f58",
+          "round": 1,
+          "outcome": "forfeit",
+          "streak": 0,
+          "bestStreak": 0
+        },
+        {
+          "id": "8339a15c-9b22-4f99-a8dc-65ba7c413ac1",
+          "runId": "3dd8e348-2605-4f2a-a358-039af7fa21d2",
+          "round": 1,
+          "attempt": 1,
+          "outcome": "forfeit"
+        },
+        {
+          "id": "a874e427-8a16-4a0a-8721-bcfa695e46b3",
+          "runId": "9d63e79e-772e-48f0-8104-009902494802",
+          "round": 1,
+          "outcome": "forfeit",
+          "oldRating": 1000,
+          "cpuRating": 1000,
+          "newRating": 984
+        }
+      ]
+    },
+    "visible": [
+      "배틀 준비로",
+      "검증 실행"
+    ]
+  },
+  {
+    "name": "candidate",
+    "mode": "practice",
+    "path": "/battle/setup?mode=practice",
+    "fresh": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "singles",
+        "match": null
+      }
+    ],
+    "commands": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "singles",
+        "match": null
+      },
+      {
+        "type": "start",
+        "revision": 1,
+        "picks": [
+          0,
+          3,
+          5
+        ]
+      },
+      {
+        "type": "forfeit",
+        "revision": 2
+      }
+    ],
+    "before": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [],
+      "matches": []
+    },
+    "after": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [],
+      "matches": []
+    },
+    "visible": [
+      "다시 선출",
+      "파티·형식 변경",
+      "검증 실행"
+    ]
+  },
+  {
+    "name": "candidate",
+    "mode": "streak",
+    "path": "/battle/setup?mode=streak",
+    "fresh": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "singles",
+        "match": {
+          "mode": "streak",
+          "runSeed": 42,
+          "round": 1
+        }
+      }
+    ],
+    "commands": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "singles",
+        "match": {
+          "mode": "streak",
+          "runSeed": 42,
+          "round": 1
+        }
+      },
+      {
+        "type": "start",
+        "revision": 1,
+        "picks": [
+          0,
+          3,
+          5
+        ]
+      },
+      {
+        "type": "forfeit",
+        "revision": 2
+      }
+    ],
+    "before": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [
+        {
+          "id": "gen9championsbssregmd:streak:singles",
+          "format": "singles",
+          "revision": 1,
+          "runId": "8df98303-c663-4fc0-a466-dddd39061002",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-streak-1",
+          "active": true,
+          "streak": 0,
+          "bestStreak": 0,
+          "lastOutcome": null
+        }
+      ],
+      "matches": []
+    },
+    "after": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [
+        {
+          "id": "gen9championsbssregmd:streak:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "8df98303-c663-4fc0-a466-dddd39061002",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-streak-1",
+          "active": false,
+          "streak": 0,
+          "bestStreak": 0,
+          "lastOutcome": "forfeit"
+        }
+      ],
+      "matches": [
+        {
+          "id": "db2772ef-0c25-4703-8ec5-ecacacf4dabb",
+          "runId": "8df98303-c663-4fc0-a466-dddd39061002",
+          "round": 1,
+          "outcome": "forfeit",
+          "streak": 0,
+          "bestStreak": 0
+        }
+      ]
+    },
+    "visible": [
+      "배틀 준비로",
+      "검증 실행"
+    ]
+  },
+  {
+    "name": "candidate",
+    "mode": "rank",
+    "path": "/battle/setup?mode=rank",
+    "fresh": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "singles",
+        "match": {
+          "mode": "rank",
+          "opponentId": "defense",
+          "runSeed": 42,
+          "round": 1
+        }
+      }
+    ],
+    "commands": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "singles",
+        "match": {
+          "mode": "rank",
+          "opponentId": "defense",
+          "runSeed": 42,
+          "round": 1
+        }
+      },
+      {
+        "type": "start",
+        "revision": 1,
+        "picks": [
+          0,
+          3,
+          5
+        ]
+      },
+      {
+        "type": "forfeit",
+        "revision": 2
+      }
+    ],
+    "before": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [
+        {
+          "id": "gen9championsbssregmd:rank:singles",
+          "format": "singles",
+          "revision": 1,
+          "runId": "58568c4a-4a90-4d3a-8c5b-865b78d86a1b",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-rank-1",
+          "active": true,
+          "rating": 1000,
+          "opponentId": "defense",
+          "cpuRating": 1000
+        },
+        {
+          "id": "gen9championsbssregmd:streak:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "8df98303-c663-4fc0-a466-dddd39061002",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-streak-1",
+          "active": false,
+          "streak": 0,
+          "bestStreak": 0,
+          "lastOutcome": "forfeit"
+        }
+      ],
+      "matches": [
+        {
+          "id": "db2772ef-0c25-4703-8ec5-ecacacf4dabb",
+          "runId": "8df98303-c663-4fc0-a466-dddd39061002",
+          "round": 1,
+          "outcome": "forfeit",
+          "streak": 0,
+          "bestStreak": 0
+        }
+      ]
+    },
+    "after": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [
+        {
+          "id": "gen9championsbssregmd:rank:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "58568c4a-4a90-4d3a-8c5b-865b78d86a1b",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-rank-1",
+          "active": false,
+          "rating": 984,
+          "opponentId": "defense",
+          "cpuRating": 1000
+        },
+        {
+          "id": "gen9championsbssregmd:streak:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "8df98303-c663-4fc0-a466-dddd39061002",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-streak-1",
+          "active": false,
+          "streak": 0,
+          "bestStreak": 0,
+          "lastOutcome": "forfeit"
+        }
+      ],
+      "matches": [
+        {
+          "id": "db2772ef-0c25-4703-8ec5-ecacacf4dabb",
+          "runId": "8df98303-c663-4fc0-a466-dddd39061002",
+          "round": 1,
+          "outcome": "forfeit",
+          "streak": 0,
+          "bestStreak": 0
+        },
+        {
+          "id": "f24b7fa6-04ec-4cf2-8607-e3f086507c5a",
+          "runId": "58568c4a-4a90-4d3a-8c5b-865b78d86a1b",
+          "round": 1,
+          "outcome": "forfeit",
+          "oldRating": 1000,
+          "cpuRating": 1000,
+          "newRating": 984
+        }
+      ]
+    },
+    "visible": [
+      "배틀 준비로",
+      "검증 실행"
+    ]
+  },
+  {
+    "name": "candidate",
+    "mode": "tournament",
+    "path": "/battle/setup?mode=tournament&format=doubles",
+    "fresh": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "doubles",
+        "match": {
+          "mode": "tournament",
+          "opponentId": "coverage",
+          "round": 1,
+          "runSeed": 42
+        }
+      }
+    ],
+    "commands": [
+      {
+        "type": "prepare",
+        "party": null,
+        "format": "doubles",
+        "match": {
+          "mode": "tournament",
+          "opponentId": "coverage",
+          "round": 1,
+          "runSeed": 42
+        }
+      },
+      {
+        "type": "start",
+        "revision": 1,
+        "picks": [
+          0,
+          1,
+          3,
+          5
+        ]
+      },
+      {
+        "type": "forfeit",
+        "revision": 2
+      }
+    ],
+    "before": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [
+        {
+          "id": "gen9championsbssregmd:rank:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "58568c4a-4a90-4d3a-8c5b-865b78d86a1b",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-rank-1",
+          "active": false,
+          "rating": 984,
+          "opponentId": "defense",
+          "cpuRating": 1000
+        },
+        {
+          "id": "gen9championsbssregmd:streak:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "8df98303-c663-4fc0-a466-dddd39061002",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-streak-1",
+          "active": false,
+          "streak": 0,
+          "bestStreak": 0,
+          "lastOutcome": "forfeit"
+        },
+        {
+          "id": "gen9championsvgc2026regmd:tournament:doubles",
+          "format": "doubles",
+          "revision": 1,
+          "runId": "13084b06-f0cf-4002-bfde-655a8af81694",
+          "runSeed": 42,
+          "round": 1,
+          "attempt": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-tournament-1",
+          "active": true,
+          "entrants": [
+            {
+              "id": "priority",
+              "name": "선제공격 팀",
+              "strength": 925
+            },
+            {
+              "id": "defense",
+              "name": "수비 팀",
+              "strength": 1000
+            },
+            {
+              "id": "pressure",
+              "name": "화력 팀",
+              "strength": 1050
+            },
+            {
+              "id": "balance",
+              "name": "균형 팀",
+              "strength": 1100
+            },
+            {
+              "id": "pivot",
+              "name": "교체 팀",
+              "strength": 1150
+            },
+            {
+              "id": "offense",
+              "name": "속공 팀",
+              "strength": 850
+            },
+            {
+              "id": "coverage",
+              "name": "견제 팀",
+              "strength": 875
+            },
+            {
+              "id": "player",
+              "name": "나",
+              "strength": null
+            }
+          ],
+          "winners": [
+            "defense",
+            "balance",
+            "pivot",
+            null,
+            null,
+            null,
+            null
+          ],
+          "lastOutcome": null
+        }
+      ],
+      "matches": [
+        {
+          "id": "db2772ef-0c25-4703-8ec5-ecacacf4dabb",
+          "runId": "8df98303-c663-4fc0-a466-dddd39061002",
+          "round": 1,
+          "outcome": "forfeit",
+          "streak": 0,
+          "bestStreak": 0
+        },
+        {
+          "id": "f24b7fa6-04ec-4cf2-8607-e3f086507c5a",
+          "runId": "58568c4a-4a90-4d3a-8c5b-865b78d86a1b",
+          "round": 1,
+          "outcome": "forfeit",
+          "oldRating": 1000,
+          "cpuRating": 1000,
+          "newRating": 984
+        }
+      ]
+    },
+    "failure": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [
+        {
+          "id": "gen9championsbssregmd:rank:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "58568c4a-4a90-4d3a-8c5b-865b78d86a1b",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-rank-1",
+          "active": false,
+          "rating": 984,
+          "opponentId": "defense",
+          "cpuRating": 1000
+        },
+        {
+          "id": "gen9championsbssregmd:streak:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "8df98303-c663-4fc0-a466-dddd39061002",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-streak-1",
+          "active": false,
+          "streak": 0,
+          "bestStreak": 0,
+          "lastOutcome": "forfeit"
+        },
+        {
+          "id": "gen9championsvgc2026regmd:tournament:doubles",
+          "format": "doubles",
+          "revision": 1,
+          "runId": "13084b06-f0cf-4002-bfde-655a8af81694",
+          "runSeed": 42,
+          "round": 1,
+          "attempt": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-tournament-1",
+          "active": true,
+          "entrants": [
+            {
+              "id": "priority",
+              "name": "선제공격 팀",
+              "strength": 925
+            },
+            {
+              "id": "defense",
+              "name": "수비 팀",
+              "strength": 1000
+            },
+            {
+              "id": "pressure",
+              "name": "화력 팀",
+              "strength": 1050
+            },
+            {
+              "id": "balance",
+              "name": "균형 팀",
+              "strength": 1100
+            },
+            {
+              "id": "pivot",
+              "name": "교체 팀",
+              "strength": 1150
+            },
+            {
+              "id": "offense",
+              "name": "속공 팀",
+              "strength": 850
+            },
+            {
+              "id": "coverage",
+              "name": "견제 팀",
+              "strength": 875
+            },
+            {
+              "id": "player",
+              "name": "나",
+              "strength": null
+            }
+          ],
+          "winners": [
+            "defense",
+            "balance",
+            "pivot",
+            null,
+            null,
+            null,
+            null
+          ],
+          "lastOutcome": null
+        }
+      ],
+      "matches": [
+        {
+          "id": "db2772ef-0c25-4703-8ec5-ecacacf4dabb",
+          "runId": "8df98303-c663-4fc0-a466-dddd39061002",
+          "round": 1,
+          "outcome": "forfeit",
+          "streak": 0,
+          "bestStreak": 0
+        },
+        {
+          "id": "f24b7fa6-04ec-4cf2-8607-e3f086507c5a",
+          "runId": "58568c4a-4a90-4d3a-8c5b-865b78d86a1b",
+          "round": 1,
+          "outcome": "forfeit",
+          "oldRating": 1000,
+          "cpuRating": 1000,
+          "newRating": 984
+        }
+      ]
+    },
+    "after": {
+      "version": 2,
+      "stores": [
+        "appliedMatches",
+        "modeProgress",
+        "parties",
+        "samples"
+      ],
+      "samples": [],
+      "parties": [],
+      "progress": [
+        {
+          "id": "gen9championsbssregmd:rank:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "58568c4a-4a90-4d3a-8c5b-865b78d86a1b",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-rank-1",
+          "active": false,
+          "rating": 984,
+          "opponentId": "defense",
+          "cpuRating": 1000
+        },
+        {
+          "id": "gen9championsbssregmd:streak:singles",
+          "format": "singles",
+          "revision": 2,
+          "runId": "8df98303-c663-4fc0-a466-dddd39061002",
+          "runSeed": 42,
+          "round": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-streak-1",
+          "active": false,
+          "streak": 0,
+          "bestStreak": 0,
+          "lastOutcome": "forfeit"
+        },
+        {
+          "id": "gen9championsvgc2026regmd:tournament:doubles",
+          "format": "doubles",
+          "revision": 2,
+          "runId": "13084b06-f0cf-4002-bfde-655a8af81694",
+          "runSeed": 42,
+          "round": 1,
+          "attempt": 1,
+          "partySnapshot": null,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "engineVersion": "pkmn-0.11.2-tournament-1",
+          "active": false,
+          "entrants": [
+            {
+              "id": "priority",
+              "name": "선제공격 팀",
+              "strength": 925
+            },
+            {
+              "id": "defense",
+              "name": "수비 팀",
+              "strength": 1000
+            },
+            {
+              "id": "pressure",
+              "name": "화력 팀",
+              "strength": 1050
+            },
+            {
+              "id": "balance",
+              "name": "균형 팀",
+              "strength": 1100
+            },
+            {
+              "id": "pivot",
+              "name": "교체 팀",
+              "strength": 1150
+            },
+            {
+              "id": "offense",
+              "name": "속공 팀",
+              "strength": 850
+            },
+            {
+              "id": "coverage",
+              "name": "견제 팀",
+              "strength": 875
+            },
+            {
+              "id": "player",
+              "name": "나",
+              "strength": null
+            }
+          ],
+          "winners": [
+            "defense",
+            "balance",
+            "pivot",
+            "coverage",
+            "defense",
+            "pivot",
+            "defense"
+          ],
+          "lastOutcome": "forfeit"
+        }
+      ],
+      "matches": [
+        {
+          "id": "7bd0596f-6e81-46b4-a3a9-665b67e514c2",
+          "runId": "13084b06-f0cf-4002-bfde-655a8af81694",
+          "round": 1,
+          "attempt": 1,
+          "outcome": "forfeit"
+        },
+        {
+          "id": "db2772ef-0c25-4703-8ec5-ecacacf4dabb",
+          "runId": "8df98303-c663-4fc0-a466-dddd39061002",
+          "round": 1,
+          "outcome": "forfeit",
+          "streak": 0,
+          "bestStreak": 0
+        },
+        {
+          "id": "f24b7fa6-04ec-4cf2-8607-e3f086507c5a",
+          "runId": "58568c4a-4a90-4d3a-8c5b-865b78d86a1b",
+          "round": 1,
+          "outcome": "forfeit",
+          "oldRating": 1000,
+          "cpuRating": 1000,
+          "newRating": 984
+        }
+      ]
+    },
+    "visible": [
+      "배틀 준비로",
+      "검증 실행"
+    ]
+  }
+]
