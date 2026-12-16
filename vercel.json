@@ -7,7 +7,8 @@
   "git": {
     "deploymentEnabled": {
       "dev": false,
-      "data/phase-2.0-pokemon-sprites": false
+      "data/phase-2.0-pokemon-sprites": false,
+      "uiux/phase-2.0-battle-ui": false
     }
   },
   "headers": [

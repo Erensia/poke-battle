@@ -152,7 +152,7 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
 
   function rememberBattleFocus() {
     const active = document.activeElement;
-    if (active instanceof HTMLElement && battleSection.current?.contains(active)) focusBeforeAction.current = active;
+    focusBeforeAction.current = active instanceof HTMLElement && battleSection.current?.contains(active) ? active : null;
   }
 
   useLayoutEffect(() => {
@@ -164,11 +164,13 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
     // Disabled and replaced turn controls can release focus to the document body.
     const active = document.activeElement;
     if (active !== document.body && active !== previous) return;
-    if (!evolution && section.contains(previous) && !previous.matches(':disabled')) {
+    if (!evolution && section.contains(previous) && !previous.matches(':disabled') && previous.getClientRects().length) {
       previous.focus();
       return;
     }
-    const next = section.querySelector<HTMLElement>('[data-battle-focus]:not(:disabled)') ?? section.querySelector('h2');
+    const next = [...section.querySelectorAll<HTMLElement>('[data-battle-focus]:not(:disabled)')]
+      .find(element => element.getClientRects().length)
+      ?? section.querySelector<HTMLElement>('[data-battle-heading]') ?? section.querySelector('h2');
     next?.focus();
   }, [battle, pending, evolution]);
 
@@ -390,7 +392,7 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
   return (
     <>
       <h1>M-D 배틀 연습</h1>
-      <section ref={battleSection} aria-labelledby="battle-heading" aria-busy={pending !== null && pending !== 'verify'}>
+      <section className="battle-ui" ref={battleSection} aria-labelledby="battle-heading" aria-busy={pending !== null && pending !== 'verify'}>
         <h2 id="battle-heading" tabIndex={-1}>{rules.label}</h2>
         <p>파티에서 {rules.picks}마리를 선출해 연습 상대와 대전합니다. 100턴까지 승부가 나지 않으면 무승부로 끝납니다.</p>
         {(!battle || battle.phase === 'selection') && <p>연습 상대 AI는 내 파티 전체와 확정한 선출·행동을 보고 대응합니다.</p>}
@@ -404,10 +406,15 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
           <>
             <BattlePanel key={modeRound ? `${modeRound.runId}:${modeRound.round}:${tournamentRound?.attempt ?? 1}` : 'practice'}
               engine={engine} view={battle} busy={pending !== null} send={send} resultActions={modeResult || undefined}
+              selectionAction={battle.phase === 'selection' && (
+                <button className="secondary" type="button" disabled={pending !== null} onClick={closeBattle}>
+                  {modeRound ? '배틀 준비로' : '파티·형식 변경'}
+                </button>
+              )}
               evolution={evolution} onSkipEvolution={() => skipEvolution.current?.()} />
-            {(battle.phase === 'selection' || (!modeRound && battle.phase === 'finished')) && (
+            {!modeRound && battle.phase === 'finished' && (
               <button className="secondary" type="button" disabled={pending !== null} onClick={closeBattle}>
-                {modeRound ? '배틀 준비로' : '파티·형식 변경'}
+                파티·형식 변경
               </button>
             )}
             {latestBracket && <TournamentBracket progress={latestBracket} expanded={battle.phase === 'selection' || battle.phase === 'finished'} />}

@@ -40,11 +40,12 @@ function FormEmblem({ form, reveal = false }: { form: BattleForm | Rival; reveal
 type Ally = NonNullable<FieldView['player'][number]['fighter']>;
 type Rival = NonNullable<FieldView['opponent'][number]>;
 
-function FieldCard({ fighter, slot, direction, evolution }: {
-  fighter: Ally | Rival | null; slot: string; direction: SpriteDirection; evolution?: MegaEvolution;
+function FieldCard({ fighter, slot, direction, evolution, actionStatus }: {
+  fighter: Ally | Rival | null; slot: string; direction: SpriteDirection; evolution?: MegaEvolution; actionStatus?: string;
 }) {
   const ally = fighter && 'stats' in fighter ? fighter : undefined;
-  const hpPercent = fighter ? ('hpPercent' in fighter ? fighter.hpPercent : Math.ceil(100 * fighter.hp / fighter.maxHp)) : 0;
+  const hpPercent = fighter && ('hpPercent' in fighter ? fighter.hpPercent : Math.ceil(100 * fighter.hp / fighter.maxHp));
+  const fainted = fighter && ('occupancy' in fighter ? fighter.occupancy === 'fainted' : fighter.hp === 0);
   return (
     <div className="field-card" role="group" aria-label={slot}>
       <span className="field-slot">{slot}</span>
@@ -54,11 +55,15 @@ function FieldCard({ fighter, slot, direction, evolution }: {
             <SpriteImage formId={fighter.formId} direction={direction} name={fighter.name} fallback={<FormEmblem form={fighter} />} />
             {evolution && <FormEmblem key={evolution.form.formId} form={evolution.form} reveal />}
           </div>
-          <strong className="field-name">{fighter.name}</strong>
-          <span className="field-types">{fighter.types.map(type => typeNames[type] ?? type).join(' · ')}</span>
-          <progress aria-label={`${slot} HP`} max={100} value={hpPercent ?? undefined} />
-          <span>{ally ? `HP ${ally.hp}/${ally.maxHp}` : hpPercent === null ? 'HP 미확인' : `HP ${hpPercent}%`}{' '}
-            {hpPercent === 0 ? '기절' : statuses[fighter.status ?? '']}</span>
+          <div className="field-identity">
+            <strong className="field-name">{fighter.name}</strong>
+            <span className="field-types">{fighter.types.map(type => typeNames[type] ?? type).join(' · ')}</span>
+          </div>
+          {hpPercent !== null && <progress aria-label={`${slot} HP`} max={100} value={hpPercent} />}
+          <span className="field-health" data-hp={hpPercent === null ? 'unknown' : fainted ? 'fainted' : 'known'}>
+            {ally ? `HP ${ally.hp}/${ally.maxHp}` : hpPercent === null ? 'HP 미확인' : `HP ${hpPercent}%`}{' '}
+            {fainted ? '기절' : statuses[fighter.status ?? '']}
+          </span>
           {ally && (
             <details className="field-stats">
               <summary>아군 능력치</summary>
@@ -70,12 +75,15 @@ function FieldCard({ fighter, slot, direction, evolution }: {
             </details>
           )}
         </>
-      ) : <strong>빈 자리</strong>}
+      ) : <strong className="field-empty">빈 자리</strong>}
+      {actionStatus && <span className="field-action-status">{actionStatus}</span>}
     </div>
   );
 }
 
-export function BattleField({ view, evolution }: { view: FieldView; evolution?: MegaEvolution }) {
+export function BattleField({ view, evolution, actionStatuses }: {
+  view: FieldView; evolution?: MegaEvolution; actionStatuses?: Record<number, string>;
+}) {
   const doubles = view.format === 'doubles';
   return (
     <div className="field" role="group" aria-label="배틀 필드">
@@ -83,7 +91,7 @@ export function BattleField({ view, evolution }: { view: FieldView; evolution?: 
         <div className={`field-side field-${side}`} key={side} data-doubles={doubles}>
           {(side === 'opponent' ? view.opponent : view.player.map(slot => slot.fighter)).map((fighter, position) => (
             <FieldCard key={position} fighter={fighter} slot={fieldSlotLabel(side, position, doubles)}
-              direction={side === 'player' ? 'back' : 'front'}
+              direction={side === 'player' ? 'back' : 'front'} actionStatus={side === 'player' ? actionStatuses?.[position] : undefined}
               evolution={evolution?.side === side && evolution.position === position ? evolution : undefined} />
           ))}
         </div>

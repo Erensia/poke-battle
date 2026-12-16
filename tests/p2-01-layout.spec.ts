@@ -123,7 +123,7 @@ async function measureField(page: Page, run: TestInfo, stage: string, view: Fiel
       cards: Array.from(row.children, card => {
         const progress = card.querySelector('progress');
         const name = card.querySelector('.field-name');
-        const hpText = progress?.nextElementSibling;
+        const hpText = card.querySelector('.field-health');
         const content = [name, hpText].flatMap(child => {
           if (!child) return [];
           const range = document.createRange();
