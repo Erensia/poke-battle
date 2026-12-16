@@ -1,4 +1,4 @@
-import { dataVersion, type BuildLabels, type Party, type Sample } from './builds.ts';
+import { dataVersion, normalizeRecordName, type BuildLabels, type Party, type Sample } from './builds.ts';
 import { displayName } from './engine/names.ts';
 import type { BattleFormat } from './engine/formats.ts';
 import { rankId, updateRating, type RankMatch, type RankProgress } from './rank.ts';
@@ -110,7 +110,7 @@ function changeRecord<K extends Store>(store: K, draft: StoreRecords[K], remove:
         const now = new Date().toISOString();
         const saved = {
           ...draft,
-          name: draft.name.trim(),
+          name: normalizeRecordName(draft.name),
           dataVersion,
           revision: draft.revision + 1,
           createdAt: existing?.createdAt ?? now,

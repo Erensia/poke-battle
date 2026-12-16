@@ -24,15 +24,19 @@ function App() {
   const menuPath = path.startsWith('/dex/') || path === '/moves' || path.startsWith('/moves/') ? '/dex' : path;
   const route = routes.find(entry => entry.path === menuPath) ?? routes[0];
   const { Screen } = route;
+  const layout = menuPath === '/samples' || menuPath === '/parties' ? 'library-page'
+    : menuPath === '/dex' ? 'dex-page' : undefined;
   return (
-    <main>
-      <nav className="app-nav" aria-label="주 메뉴">
-        {routes.map(entry => (
-          <a key={entry.path} href={entry.path} aria-current={!sources && entry === route ? 'page' : undefined}>
-            {entry.name}
-          </a>
-        ))}
-      </nav>
+    <main className={layout}>
+      <header className="app-header">
+        <nav className="app-nav" aria-label="주 메뉴">
+          {routes.map(entry => (
+            <a key={entry.path} href={entry.path} aria-current={!sources && entry === route ? 'page' : undefined}>
+              {entry.name}
+            </a>
+          ))}
+        </nav>
+      </header>
       {sources ? <SourcesScreen /> : <Screen engine={engine} />}
       <footer className="app-footer">
         <a href="/sources" aria-current={sources ? 'page' : undefined}>출처 및 권리 안내</a>

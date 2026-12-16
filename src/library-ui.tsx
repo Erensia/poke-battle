@@ -15,7 +15,7 @@ export function StorageDataNotice() {
 }
 
 export function RecordList<T extends RecordInfo>({ records, currentId, title, busy, onSelect, onNew, onReload }: {
-  records: T[];
+  records: T[] | undefined;
   currentId: string;
   title: string;
   busy: boolean;
@@ -30,7 +30,7 @@ export function RecordList<T extends RecordInfo>({ records, currentId, title, bu
         <button type="button" disabled={busy} onClick={onNew}>새 {title}</button>
         <button className="secondary" type="button" disabled={busy} onClick={onReload}>목록 새로고침</button>
       </div>
-      {records.length === 0 ? <p>저장한 {title}이 없습니다.</p> : (
+      {records === undefined ? null : records.length === 0 ? <p>저장한 {title}이 없습니다.</p> : (
         <ul className="record-list">
           {records.map(record => (
             <li key={record.id}>
@@ -42,6 +42,22 @@ export function RecordList<T extends RecordInfo>({ records, currentId, title, bu
         </ul>
       )}
     </section>
+  );
+}
+
+export function EditorStatus({ name, revision, dirty, lastSaved }: {
+  name: string;
+  revision: number;
+  dirty: boolean;
+  lastSaved?: string;
+}) {
+  return (
+    <p className="editor-state">
+      <strong>{revision === 0 ? '신규 작성 · 저장 전' : name}</strong>
+      {revision > 0 && !dirty && <span>저장본과 동일</span>}
+      {dirty && <span className="editor-dirty">미저장 변경</span>}
+      {dirty && lastSaved && <span>마지막 저장 · {lastSaved}</span>}
+    </p>
   );
 }
 
