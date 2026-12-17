@@ -7,7 +7,7 @@
 | P2-01 | `8b54dd9` | 수용 4/4, 체크리스트 21/21, Chrome 92/92 · CLOSED | [구현보고서](01_battle-field-and-labels/구현보고서_배틀배치및포켓몬표기_20261214.md) · [저장 호환성](01_battle-field-and-labels/evidence/storage-compatibility.json) |
 | P2-02 | `7ea4724` | 표시 기반 최종 검수 PASS, Chrome 131/131, 추적표 PASS 24·공개 단계 PENDING 4 · 표시 기반 CLOSED | [구현보고서 v0.3](02_pokemon-sprites/구현보고서_PokéAPI스프라이트표시기반_20261215_v0.3.md) · [재검증 증적](02_pokemon-sprites/evidence/p2-02-ir-validation.json) |
 | P2-03 | `3bfc728` | 최종 검수 PASS, Chrome 139/139 · CLOSED | [구현보고서 v0.2](03_battle-ui/구현보고서_배틀UI개선_20261215_v0.2.md) · [재검증 증적](03_battle-ui/evidence/p2-03-ir-validation.json) |
-| P2-04 | `7ea2911` · v0.1 증적 보존 `f4b291a` | 후보의 자체 수용 6/6과 Chrome 150/150 기록 보존 · 독립 검수 CONDITIONAL PASS · P204-IR-m03 제한 승인 및 CLOSED · 보강 후 재검수와 종료 승인 대기 | [구현보고서 v0.2](04_menu-ui/구현보고서_메뉴UI개선_20261217_v0.2.md) · [원본 색인](04_menu-ui/evidence/p2-04-validation.json) · [보완 색인](04_menu-ui/evidence/ir/sha256-index.json) |
+| P2-04 | `7ea2911` · v0.1 증적 보존 `f4b291a` | 독립 구현 검수 **PASS** · 7/7 CLOSED · Critical·Major·미해결 Minor 각 0건 · 승인 후보 Chrome 150/150 PASS 유지 · 원격 게시 HOLD | [구현보고서 v0.2](04_menu-ui/구현보고서_메뉴UI개선_20261217_v0.2.md) · [원본 색인](04_menu-ui/evidence/p2-04-validation.json) · [보완 색인](04_menu-ui/evidence/ir/sha256-index.json) |
 
 ## 통합 후보에서 보호할 계약
 
@@ -22,6 +22,6 @@
 |---|---|
 | CSP 채널 표기 · P203-IR-S02 | P2-02 원본 이벤트와 기존 집계를 보존한다. 실제 URL의 `?css`·`?srcset`·`?preload`와 수집 채널을 연결하고 CSS/srcset의 교차 표기를 통합 증적에 정정 기록한다. |
 | 실제 스프라이트 · DD-03 T-24 | 전수 시각 판정, 소재 이용 권한 0/376, 실제 적용·공개 목록 0건 및 공개 소재 수용은 별도 공개 단계다. 문의 경로, 제공 방식과 배포 승인도 해당 단계에 남긴다. |
-| P2-04 원격 게시 | 로컬·원격 `dev`는 `693957a`이며 원격 P2-04 브랜치는 없다. Vercel 프로젝트의 실제 대상 브랜치 자동 배포 차단 근거를 확보할 때까지 **HOLD**다. 사용자 종료 승인을 받고 게시·통합 상태를 별도로 기록한다. |
+| P2-04 원격 게시 | 로컬·원격 `dev`는 `693957a`이며 원격 P2-04 브랜치는 없다. Vercel 프로젝트의 실제 대상 브랜치 자동 배포 차단 근거를 확보할 때까지 **HOLD**다. 원격 게시 및 `dev` 통합은 기존 승인 절차에 따라 수행하고, Phase 2.0 전체 종료는 최종 통합 검증에서 별도로 판정한다. |
 
 통합 실행에서는 대상 SHA·단계·환경·수용 ID·테스트명·관측값·판정·원본 위치를 새 색인에 남긴다. P2-04의 종료와 Phase 전체 종료는 각각의 조건으로 확인한다. [Phase 종료 기준](README.md#페이즈-종료-기준)
