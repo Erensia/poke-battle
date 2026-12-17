@@ -1,5 +1,7 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
-import { auditSpriteBundle, buildSpriteManifest, readSpriteSurvey, spriteFormIds } from '../scripts/sprite-gate.mjs';
+import { auditSpriteBundle, buildSpriteManifest, loadSpriteManifest, readSpriteSurvey, spriteFormIds } from '../scripts/sprite-gate.mjs';
 import { spriteRevision, spriteSelector, type SpriteManifest } from '../src/sprites.ts';
 
 const surveyHash = 'e585dc81a8f10d6ffd464b2315b6f6cddbc45df74cd445f5b195913704607935';
@@ -27,12 +29,19 @@ function approvalFixture() {
   };
 }
 
-test('P2-02-01 원본 376폼·752방향의 조사 키가 현재 카탈로그와 정확히 대응한다', async () => {
+test('P2-02-01 원본 376폼·752방향의 조사 키가 현재 카탈로그와 정확히 대응한다', async ({}, run) => {
   const survey = await readSpriteSurvey(process.cwd());
   const forms = spriteFormIds();
   expect(forms.size).toBe(376);
   expect(survey.size).toBe(752);
   expect([...survey.keys()].sort()).toEqual([...forms].flatMap(id => [id + ':back', id + ':front']).sort());
+  const isolated = run.outputPath('invalid-selection');
+  await mkdir(isolated, { recursive: true });
+  const selection = join(isolated, 'sprite-public-selection.json');
+  await writeFile(selection, JSON.stringify({ source: 'pinned-survey', revision: 'a'.repeat(40) }));
+  await expect(loadSpriteManifest(isolated)).rejects.toThrow('리비전이 잘못되었습니다');
+  await writeFile(selection, '[]');
+  await expect(loadSpriteManifest(isolated)).resolves.toEqual({ revision: spriteRevision, entries: [] });
 });
 
 test('P2-02-02 빈 공개 목록과 유효한 대상만 공개 입력으로 생성한다', () => {

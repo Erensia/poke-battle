@@ -5,6 +5,7 @@ import { chromium, expect, test, type Page, type TestInfo } from '@playwright/te
 import { copySample, newBuild, newRecord, normalizeBuildForSave, normalizeRecordName, type Party, type Sample } from '../src/builds.ts';
 import type { EngineReply, EngineRequest } from '../src/engine/engine.worker.ts';
 import { createEditorOperations, editorCopies, samePartyInput, sameSampleInput } from '../src/library-editor.ts';
+import { spriteBase, type SpriteManifest } from '../src/sprites.ts';
 
 const stores = ['samples', 'parties', 'modeProgress', 'appliedMatches'] as const;
 const sampleName = 'P2-04 비교용 샘플';
@@ -611,7 +612,13 @@ for (const viewport of [{ width: 360, height: 740 }, { width: 1280, height: 800 
           expect(contrast(focus.color, focus.surface)).toBeGreaterThanOrEqual(3);
           observations.push({ label, viewport, focus, externalImages });
         }
-        expect(externalImages).toEqual([]);
+        if (label === 'baseline') expect(externalImages).toEqual([]);
+        else {
+          const manifest: SpriteManifest = await (await context.request.get('/sprite-manifest.json')).json();
+          const allowed = new Set(manifest.entries.map(entry => spriteBase + entry.path));
+          expect(externalImages.every(image => allowed.has(image))).toBe(true);
+          expect(externalImages).toContain(spriteBase + 'sprites/pokemon/6.png');
+        }
       } finally {
         await context.close();
       }

@@ -8,9 +8,11 @@ export default defineConfig(async () => {
   if (vercel.headers[0].headers[0].value !== policy) {
     throw new Error('스프라이트 공개 목록과 Vercel CSP가 일치하지 않습니다.');
   }
+  const headers = { 'Content-Security-Policy': policy };
   return {
     define: { __SPRITE_MANIFEST__: JSON.stringify(manifest.entries.length ? manifest : null) },
-    preview: { headers: { 'Content-Security-Policy': policy } },
+    server: { headers },
+    preview: { headers },
     plugins: [{
       name: 'sprite-publication-audit',
       apply: 'build',

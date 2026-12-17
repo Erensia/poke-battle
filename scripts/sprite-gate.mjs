@@ -90,6 +90,20 @@ export function buildSpriteManifest(selection, records, knownForms, survey, now 
 
 export async function loadSpriteManifest(root) {
   const selection = JSON.parse(await readFile(join(root, 'sprite-public-selection.json'), 'utf8'));
+  if (isDeepStrictEqual(selection, { source: 'pinned-survey', revision: spriteRevision })) {
+    const survey = await readSpriteSurvey(root);
+    const entries = [...spriteFormIds()].flatMap(formId => ['front', 'back'].map(orientation => {
+      const key = spriteKey(formId, orientation);
+      const original = survey.get(key);
+      if (!original || !spriteURL(spriteRevision, orientation, original.path) || !/^[0-9a-f]{40}$/.test(original.hash)) {
+        throw new Error('스프라이트 조사 경로·해시 불일치: ' + key);
+      }
+      return { formId, orientation, path: original.path };
+    }));
+    if (entries.length !== survey.size) throw new Error('스프라이트 조사와 카탈로그의 범위가 다릅니다.');
+    return { revision: spriteRevision, entries };
+  }
+  if (!Array.isArray(selection)) throw new Error('스프라이트 공개 목록의 조사 원본 또는 리비전이 잘못되었습니다.');
   if (Array.isArray(selection) && selection.length === 0) return buildSpriteManifest([], [], new Set(), new Map());
   const evidenceFile = process.env.POKE_BATTLE_SPRITE_APPROVALS_FILE;
   if (!evidenceFile) throw new Error('비어 있지 않은 공개 목록에는 승인 기록 파일이 필요합니다.');

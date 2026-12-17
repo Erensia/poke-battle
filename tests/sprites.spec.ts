@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { createServer, type ViteDevServer } from 'vite';
-import { spriteCsp } from '../scripts/sprite-gate.mjs';
-import { spriteBase, spriteRevision, type SpriteManifest } from '../src/sprites.ts';
+import { readSpriteSurvey, spriteCsp } from '../scripts/sprite-gate.mjs';
+import { spriteBase, spriteKey, spriteRevision, type SpriteManifest } from '../src/sprites.ts';
 import type { FieldView } from '../src/engine/battle.ts';
 import type { MegaEvolution } from '../src/engine/battle-display.ts';
 import { fixtureTeams } from '../src/engine/fixtures.ts';
@@ -556,20 +556,29 @@ test('IR-03 실제 배틀에서 스프라이트 디코딩 중 기술 조작을 �
   await net.record();
 });
 
-test('P2-02-02 실제 빈 목록과 CSP 및 출처 직접 진입을 확인한다', async ({ page, request }, run) => {
+test('P2-02-02 배포 목록과 CSP 및 출처 직접 진입을 확인한다', async ({ page, request }, run) => {
   const spriteRequests: string[] = [];
-  const imageRequests: string[] = [];
-  page.on('request', item => { if (item.resourceType() === 'image') imageRequests.push(item.url()); });
-  await page.route('https://raw.githubusercontent.com/**', route => {
-    spriteRequests.push(route.request().url());
-    return route.abort();
-  });
   const manifestResponse = await request.get('/sprite-manifest.json');
-  expect(await manifestResponse.json()).toEqual({ revision: spriteRevision, entries: [] });
+  const published: SpriteManifest = await manifestResponse.json();
+  const survey = await readSpriteSurvey(process.cwd());
+  expect(published.revision).toBe(spriteRevision);
+  expect(published.entries).toHaveLength(752);
+  expect(new Map(published.entries.map(entry => [spriteKey(entry.formId, entry.orientation), entry.path])))
+    .toEqual(new Map([...survey].map(([key, material]) => [key, material.path])));
+  const allowed = new Set(published.entries.map(entry => spriteBase + entry.path));
+  await page.route('https://raw.githubusercontent.com/**', route => {
+    const image = route.request();
+    expect(image.resourceType()).toBe('image');
+    expect(image.headers().referer).toBeUndefined();
+    expect(allowed.has(image.url())).toBe(true);
+    spriteRequests.push(image.url());
+    return route.fulfill({ contentType: 'image/png', body: png });
+  });
   for (const path of ['/dex?q=라이츄', '/dex/raichu', '/samples', '/parties', '/battle/setup', '/sources']) {
     const response = await page.goto(path);
-    expect(response?.headers()['content-security-policy']).toBe("img-src 'self'");
+    expect(response?.headers()['content-security-policy']).toBe(spriteCsp(published));
     await expect(page.locator('main h1')).toBeVisible();
+    if (path === '/dex/raichu') await expect(page.locator('.dex-form-heading img[data-ready=true]')).toBeVisible();
   }
   await expect(page.getByRole('heading', { name: '출처 및 권리 안내' })).toBeVisible();
   await page.reload();
@@ -577,6 +586,7 @@ test('P2-02-02 실제 빈 목록과 CSP 및 출처 직접 진입을 확인한다
   await expect(page.getByText(/비공식 팬 프로젝트/)).toBeVisible();
   await expect(page.getByText(/Nintendo, Creatures Inc/)).toBeVisible();
   await expect(page.getByText(/카탈로그 버전 champions-md-pkmn-0.11.2/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'PokéAPI 스프라이트 출처' })).toBeVisible();
   await expect(page.getByRole('link', { name: '@pkmn/sim 및 @pkmn/mods', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: '@smogon/calc', exact: true })).toBeVisible();
   await expect(page.getByText('권리 문의 채널이 확정되면 이 페이지에 게시합니다.')).toBeVisible();
@@ -587,11 +597,11 @@ test('P2-02-02 실제 빈 목록과 CSP 및 출처 직접 진입을 확인한다
     img.onload = () => resolve(false);
     img.onerror = () => resolve(true);
     img.src = url;
-  }), spriteBase + paths.front);
+  }), 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/26.png');
   expect(blocked).toBe(true);
-  expect(spriteRequests).toEqual([]);
-  await run.attach('empty-list-network', { body: JSON.stringify({
-    manifestSha256: createHash('sha256').update(await manifestResponse.body()).digest('hex'), spriteRequests, imageRequests, cspBlocked: blocked,
+  expect(spriteRequests).toContain(spriteBase + 'sprites/pokemon/26.png');
+  await run.attach('published-sprite-network', { body: JSON.stringify({
+    manifestSha256: createHash('sha256').update(await manifestResponse.body()).digest('hex'), spriteRequests, cspBlocked: blocked,
   }, null, 2), contentType: 'application/json' });
 });
 
@@ -601,34 +611,49 @@ test('IR-03 제품 CSP에서 CSS·srcset·preload 이미지 시도를 차단하�
     attempted.push(route.request().url());
     return route.abort();
   });
-  await page.goto('/dex/raichu');
-  await expect(page.getByRole('heading', { name: '라이츄', exact: true })).toBeVisible();
+  await page.goto('/sources');
+  await expect(page.getByRole('heading', { name: '출처 및 권리 안내' })).toBeVisible();
   await expect(page.locator('link[rel=preconnect], link[rel=dns-prefetch], link[rel=preload][as=image]')).toHaveCount(0);
   expect(attempted).toEqual([]);
   const blocked = await page.evaluate(async base => {
-    async function probe(channel: string, element: HTMLElement) {
+    async function probe(channel: string, create: (url: string) => HTMLElement) {
+      const url = base + 'sprites/pokemon/991.png?' + channel;
+      let element: HTMLElement;
       const violation = await new Promise<SecurityPolicyViolationEvent>((resolve, reject) => {
         const timer = setTimeout(() => reject(new Error('Missing image CSP violation: ' + channel)), 2000);
-        document.addEventListener('securitypolicyviolation', event => {
+        function onViolation(event: SecurityPolicyViolationEvent) {
+          if (event.blockedURI !== url) return;
+          document.removeEventListener('securitypolicyviolation', onViolation);
           clearTimeout(timer);
           resolve(event);
-        }, { once: true });
+        }
+        document.addEventListener('securitypolicyviolation', onViolation);
+        element = create(url);
         document.body.append(element);
       });
-      element.remove();
+      element!.remove();
       return { channel, directive: violation.effectiveDirective, blocked: violation.blockedURI };
     }
-    const css = document.createElement('span');
-    css.style.backgroundImage = 'url(' + base + 'sprites/pokemon/991.png?css)';
-    css.textContent = 'CSP verification';
-    const img = document.createElement('img');
-    img.srcset = base + 'sprites/pokemon/991.png?srcset 1x';
-    const preload = document.createElement('link');
-    preload.rel = 'preload';
-    preload.as = 'image';
-    preload.href = base + 'sprites/pokemon/991.png?preload';
-    return [await probe('css', css), await probe('srcset', img), await probe('preload', preload)];
-  }, spriteBase);
+    const css = await probe('css', url => {
+      const span = document.createElement('span');
+      span.style.backgroundImage = 'url(' + url + ')';
+      span.textContent = 'CSP verification';
+      return span;
+    });
+    const srcset = await probe('srcset', url => {
+      const img = document.createElement('img');
+      img.srcset = url + ' 1x';
+      return img;
+    });
+    const preload = await probe('preload', url => {
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.href = url;
+      return link;
+    });
+    return [css, srcset, preload];
+  }, 'https://raw.githubusercontent.com/PokeAPI/sprites/master/');
   expect(blocked.map(event => event.directive)).toEqual(['img-src', 'img-src', 'img-src']);
   expect(blocked.map(event => new URL(event.blocked).origin)).toEqual(Array(3).fill('https://raw.githubusercontent.com'));
   expect(attempted).toEqual([]);

@@ -2,6 +2,7 @@ import { chromium, expect, test, type Page, type TestInfo } from '@playwright/te
 import type { BattleView, FieldView } from '../src/engine/battle.ts';
 import type { AnalysisResult } from '../src/engine/damage-preview.ts';
 import type { EngineReply, EngineRequest } from '../src/engine/engine.worker.ts';
+import { spriteBase, type SpriteManifest } from '../src/sprites.ts';
 
 type Held = { worker: Worker; request: EngineRequest };
 type Harness = {
@@ -103,6 +104,7 @@ if (process.env.P203_BASELINE_URL) {
         const results = [];
         for (const [variant, url] of [['baseline', process.env.P203_BASELINE_URL!], ['candidate', run.project.use.baseURL!]]) {
           const page = await browser.newPage({ viewport });
+          const manifest: SpriteManifest = await (await page.request.get(url + '/sprite-manifest.json')).json();
           const externalImages: string[] = [];
           page.on('request', request => {
             if (request.resourceType() === 'image' && new URL(request.url()).origin !== url) externalImages.push(request.url());
@@ -124,7 +126,12 @@ if (process.env.P203_BASELINE_URL) {
           const commands = await page.evaluate(() => window.battleUiHarness.commands.filter(command =>
             command.type === 'start' || command.type === 'submit'));
           expect(commands.filter(command => command.type === 'submit')).toHaveLength(1);
-          expect(externalImages).toEqual([]);
+          if (variant === 'baseline') expect(externalImages).toEqual([]);
+          else {
+            const allowed = new Set(manifest.entries.map(entry => spriteBase + entry.path));
+            expect(externalImages.every(image => allowed.has(image))).toBe(true);
+            expect(externalImages).toContain(spriteBase + 'sprites/pokemon/back/6.png');
+          }
           results.push({ variant, commands, externalImages });
           await page.close();
         }
