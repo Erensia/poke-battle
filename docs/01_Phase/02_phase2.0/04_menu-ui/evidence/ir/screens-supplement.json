@@ -1,0 +1,16 @@
+{
+  "dex": {
+    "resultCount": 1,
+    "href": "/dex/charizard"
+  },
+  "tournament": {
+    "receipt": "8강 탈락 · 저장 완료",
+    "operation": "배틀 준비로",
+    "box": {
+      "x": 304,
+      "y": 658.40625,
+      "width": 672,
+      "height": 141.578125
+    }
+  }
+}

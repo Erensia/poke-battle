@@ -1,0 +1,7 @@
+{
+  "initial": "/dex?view=moves&q=thunder",
+  "detail": "/moves/thunder",
+  "clearTarget": "/dex?view=moves",
+  "focusAfterClear": "기술 이름",
+  "missing": "등록된 항목을 찾을 수 없습니다"
+}

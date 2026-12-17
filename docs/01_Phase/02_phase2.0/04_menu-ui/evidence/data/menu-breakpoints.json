@@ -1,0 +1,218 @@
+[
+  {
+    "path": "/samples",
+    "grid": ".app-nav",
+    "limit": 18,
+    "delta": -1,
+    "width": 287,
+    "columns": 1,
+    "overflows": false
+  },
+  {
+    "path": "/samples",
+    "grid": ".app-nav",
+    "limit": 18,
+    "delta": 0,
+    "width": 288,
+    "columns": 2,
+    "overflows": false
+  },
+  {
+    "path": "/samples",
+    "grid": ".app-nav",
+    "limit": 18,
+    "delta": 1,
+    "width": 289,
+    "columns": 2,
+    "overflows": false
+  },
+  {
+    "path": "/samples",
+    "grid": ".app-nav",
+    "limit": 36,
+    "delta": -1,
+    "width": 575,
+    "columns": 2,
+    "overflows": false
+  },
+  {
+    "path": "/samples",
+    "grid": ".app-nav",
+    "limit": 36,
+    "delta": 0,
+    "width": 576,
+    "columns": 4,
+    "overflows": false
+  },
+  {
+    "path": "/samples",
+    "grid": ".app-nav",
+    "limit": 36,
+    "delta": 1,
+    "width": 577,
+    "columns": 4,
+    "overflows": false
+  },
+  {
+    "path": "/samples",
+    "grid": ".library-workspace",
+    "limit": 48,
+    "delta": -1,
+    "width": 767,
+    "columns": 1,
+    "overflows": false
+  },
+  {
+    "path": "/samples",
+    "grid": ".library-workspace",
+    "limit": 48,
+    "delta": 0,
+    "width": 768,
+    "columns": 2,
+    "overflows": false
+  },
+  {
+    "path": "/samples",
+    "grid": ".library-workspace",
+    "limit": 48,
+    "delta": 1,
+    "width": 769,
+    "columns": 2,
+    "overflows": false
+  },
+  {
+    "path": "/parties",
+    "grid": ".library-workspace",
+    "limit": 48,
+    "delta": -1,
+    "width": 767,
+    "columns": 1,
+    "overflows": false
+  },
+  {
+    "path": "/parties",
+    "grid": ".library-workspace",
+    "limit": 48,
+    "delta": 0,
+    "width": 768,
+    "columns": 2,
+    "overflows": false
+  },
+  {
+    "path": "/parties",
+    "grid": ".library-workspace",
+    "limit": 48,
+    "delta": 1,
+    "width": 769,
+    "columns": 2,
+    "overflows": false
+  },
+  {
+    "path": "/samples",
+    "grid": ".library-editor .form-grid",
+    "limit": 30,
+    "delta": -1,
+    "width": 479,
+    "columns": 1,
+    "overflows": false
+  },
+  {
+    "path": "/samples",
+    "grid": ".library-editor .form-grid",
+    "limit": 30,
+    "delta": 0,
+    "width": 480,
+    "columns": 2,
+    "overflows": false
+  },
+  {
+    "path": "/samples",
+    "grid": ".library-editor .form-grid",
+    "limit": 30,
+    "delta": 1,
+    "width": 481,
+    "columns": 2,
+    "overflows": false
+  },
+  {
+    "path": "/dex/charizard",
+    "grid": ".dex-facts",
+    "limit": 32,
+    "delta": -1,
+    "width": 511,
+    "columns": 1,
+    "overflows": false
+  },
+  {
+    "path": "/dex/charizard",
+    "grid": ".dex-facts",
+    "limit": 32,
+    "delta": 0,
+    "width": 512,
+    "columns": 2,
+    "overflows": false
+  },
+  {
+    "path": "/dex/charizard",
+    "grid": ".dex-facts",
+    "limit": 32,
+    "delta": 1,
+    "width": 513,
+    "columns": 2,
+    "overflows": false
+  },
+  {
+    "path": "/battle/setup",
+    "grid": ".battle-mode-options",
+    "limit": 18,
+    "delta": -1,
+    "width": 287,
+    "columns": 1,
+    "overflows": false
+  },
+  {
+    "path": "/battle/setup",
+    "grid": ".battle-mode-options",
+    "limit": 18,
+    "delta": 0,
+    "width": 288,
+    "columns": 2,
+    "overflows": false
+  },
+  {
+    "path": "/battle/setup",
+    "grid": ".battle-mode-options",
+    "limit": 18,
+    "delta": 1,
+    "width": 289,
+    "columns": 2,
+    "overflows": false
+  },
+  {
+    "path": "/battle/setup",
+    "grid": ".battle-mode-options",
+    "limit": 36,
+    "delta": -1,
+    "width": 575,
+    "columns": 2,
+    "overflows": false
+  },
+  {
+    "path": "/battle/setup",
+    "grid": ".battle-mode-options",
+    "limit": 36,
+    "delta": 0,
+    "width": 576,
+    "columns": 4,
+    "overflows": false
+  },
+  {
+    "path": "/battle/setup",
+    "grid": ".battle-mode-options",
+    "limit": 36,
+    "delta": 1,
+    "width": 577,
+    "columns": 4,
+    "overflows": false
+  }
+]

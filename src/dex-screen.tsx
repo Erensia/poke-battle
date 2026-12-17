@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { statLabels, stats } from './builds.ts';
 import { indexDex, searchForms, searchMoves, type DexCatalog, type DexForm, type DexMove } from './dex.ts';
 import type { EngineClient } from './engine/client.ts';
@@ -53,12 +53,13 @@ function MoveLinks({ moves }: { moves: DexMove[] }) {
   );
 }
 
-function Search({ catalog }: { catalog: DexCatalog }) {
+function Search({ catalog, heading }: { catalog: DexCatalog; heading: React.RefObject<HTMLHeadingElement | null> }) {
   const [view, setView] = useState<SearchView>(() => new URLSearchParams(location.search).get('view') === 'moves' ? 'moves' : 'forms');
   const [text, setText] = useState(() => new URLSearchParams(location.search).get('q') ?? '');
   const forms = view === 'forms' ? searchForms(catalog.forms, text) : [];
   const moves = view === 'moves' ? searchMoves(catalog.moves, text) : [];
   const resultCount = moves.length + forms.length;
+  const searchInput = useRef<HTMLInputElement>(null);
 
   function changeSearch(nextView: SearchView, nextText: string) {
     setView(nextView);
@@ -73,25 +74,30 @@ function Search({ catalog }: { catalog: DexCatalog }) {
 
   return (
     <>
-      <h1>도감·기술</h1>
+      <h1 ref={heading} tabIndex={-1}>도감·기술</h1>
       <p>M-D 참가 목록의 {catalog.forms.length}개 폼과 습득 기술을 검색합니다.</p>
-      <div className="actions" role="group" aria-label="검색 대상">
-        <button className="secondary" type="button" aria-pressed={view === 'forms'} onClick={() => changeSearch('forms', text)}>
-          포켓몬
-        </button>
-        <button className="secondary" type="button" aria-pressed={view === 'moves'} onClick={() => changeSearch('moves', text)}>
-          기술
-        </button>
+      <div className="dex-search-panel">
+        <div className="actions" role="group" aria-label="검색 대상">
+          <button className="secondary" type="button" aria-pressed={view === 'forms'} onClick={() => changeSearch('forms', text)}>
+            포켓몬
+          </button>
+          <button className="secondary" type="button" aria-pressed={view === 'moves'} onClick={() => changeSearch('moves', text)}>
+            기술
+          </button>
+        </div>
+        <label className="dex-search">
+          {view === 'moves' ? '기술 이름' : '포켓몬 이름 또는 도감 번호'}
+          <input ref={searchInput} type="search" value={text} onChange={event => changeSearch(view, event.target.value)} />
+        </label>
+        <p role="status">검색 결과 {resultCount}건</p>
       </div>
-      <label className="dex-search">
-        {view === 'moves' ? '기술 이름' : '포켓몬 이름 또는 도감 번호'}
-        <input type="search" value={text} onChange={event => changeSearch(view, event.target.value)} />
-      </label>
-      <p role="status">검색 결과 {resultCount}건</p>
       {resultCount === 0 ? (
         <div>
           <p>검색 조건에 맞는 항목이 없습니다.</p>
-          <button className="secondary" type="button" onClick={() => changeSearch(view, '')}>검색어 지우기</button>
+          <button className="secondary" type="button" onClick={() => {
+            changeSearch(view, '');
+            searchInput.current?.focus();
+          }}>검색어 지우기</button>
         </div>
       ) : view === 'moves' ? (
         <MoveLinks moves={moves} />
@@ -103,13 +109,15 @@ function Search({ catalog }: { catalog: DexCatalog }) {
   );
 }
 
-function FormDetail({ form, moves, version }: { form: DexForm; moves: DexMove[]; version: string }) {
+function FormDetail({ form, moves, version, heading }: {
+  form: DexForm; moves: DexMove[]; version: string; heading: React.RefObject<HTMLHeadingElement | null>;
+}) {
   return (
     <>
       <a className="dex-back" href="/dex">도감 목록</a>
       <div className="dex-form-heading">
         <SpriteImage formId={form.id} name={form.names.ko} />
-        <h1>{form.names.ko}</h1>
+        <h1 ref={heading} tabIndex={-1}>{form.names.ko}</h1>
       </div>
       <p>{dexNumber(form.number)}</p>
       <AlternateNames names={form.names} />
@@ -147,11 +155,13 @@ function FormDetail({ form, moves, version }: { form: DexForm; moves: DexMove[];
   );
 }
 
-function MoveDetail({ move, forms, version }: { move: DexMove; forms: DexForm[]; version: string }) {
+function MoveDetail({ move, forms, version, heading }: {
+  move: DexMove; forms: DexForm[]; version: string; heading: React.RefObject<HTMLHeadingElement | null>;
+}) {
   return (
     <>
       <a className="dex-back" href="/dex?view=moves">기술 목록</a>
-      <h1>{move.names.ko}</h1>
+      <h1 ref={heading} tabIndex={-1}>{move.names.ko}</h1>
       <AlternateNames names={move.names} />
       <dl className="dex-facts">
         <div><dt>타입</dt><dd>{move.type}</dd></div>
@@ -175,6 +185,15 @@ export function DexScreen({ engine }: { engine: EngineClient }) {
   const [loaded, setLoaded] = useState<CatalogState>();
   const [error, setError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const retryButton = useRef<HTMLButtonElement>(null);
+  const retrying = useRef(false);
+
+  useLayoutEffect(() => {
+    if (!retrying.current || (!error && !loaded)) return;
+    retrying.current = false;
+    if (document.activeElement === document.body) (retryButton.current ?? heading.current)?.focus();
+  }, [error, loaded]);
 
   useEffect(() => {
     let current = true;
@@ -189,11 +208,15 @@ export function DexScreen({ engine }: { engine: EngineClient }) {
   if (!loaded) {
     return (
       <>
-        <h1>도감·기술</h1>
+        <h1 ref={heading} tabIndex={-1}>도감·기술</h1>
         {error ? (
           <>
             <p role="alert">{error}</p>
-            <button type="button" onClick={() => { setError(undefined); setAttempt(attempt + 1); }}>다시 불러오기</button>
+            <button ref={retryButton} type="button" onClick={() => {
+              retrying.current = true;
+              setError(undefined);
+              setAttempt(previous => previous + 1);
+            }}>다시 불러오기</button>
           </>
         ) : <p role="status">도감 데이터를 불러오는 중입니다.</p>}
       </>
@@ -201,23 +224,23 @@ export function DexScreen({ engine }: { engine: EngineClient }) {
   }
 
   const path = location.pathname.replace(/\/$/, '');
-  if (path === '/dex') return <Search catalog={loaded.catalog} />;
+  if (path === '/dex') return <Search catalog={loaded.catalog} heading={heading} />;
 
   const route = path.match(/^\/(dex|moves)\/([a-z0-9]+)$/);
   const { catalog, index } = loaded;
   if (route?.[1] === 'dex') {
     const form = index.formById.get(route[2]);
-    if (form) return <FormDetail form={form} moves={index.movesByFormId.get(form.id) ?? []} version={catalog.version} />;
+    if (form) return <FormDetail form={form} moves={index.movesByFormId.get(form.id) ?? []} version={catalog.version} heading={heading} />;
   }
   if (route?.[1] === 'moves') {
     const move = index.moveById.get(route[2]);
     const forms = move ? index.formsByMoveId.get(move.id) : undefined;
-    if (move) return <MoveDetail move={move} forms={searchForms(forms ?? [], '')} version={catalog.version} />;
+    if (move) return <MoveDetail move={move} forms={searchForms(forms ?? [], '')} version={catalog.version} heading={heading} />;
   }
 
   return (
     <>
-      <h1>등록된 항목을 찾을 수 없습니다</h1>
+      <h1 ref={heading} tabIndex={-1}>등록된 항목을 찾을 수 없습니다</h1>
       <a href={path.startsWith('/moves') ? '/dex?view=moves' : '/dex'}>도감·기술 목록으로 돌아가기</a>
     </>
   );

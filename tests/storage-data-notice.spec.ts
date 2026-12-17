@@ -204,7 +204,7 @@ function seedProgress(page: Page) {
   });
 }
 
-test('N-04-03 저장 기록은 새로고침 뒤 유지되고 사이트 데이터 삭제 뒤 초기화된다', async ({ browser }) => {
+test('N-04-03 저장 기록은 새로고침 뒤 유지되고 사이트 데이터 삭제 뒤 초기화된다', async ({ browser }, testInfo) => {
   const context = await browser.newContext({ baseURL: testOrigin });
   try {
     const page = await context.newPage();
@@ -264,7 +264,8 @@ test('N-04-03 저장 기록은 새로고침 뒤 유지되고 사이트 데이터
       await check(page, true);
       await expect(page.getByRole('alert')).toHaveCount(0);
     }
-    expect(await readStorage(page)).toEqual(saved);
+    const afterReload = await readStorage(page);
+    expect(afterReload).toEqual(saved);
 
     for (const appPage of context.pages()) await appPage.close();
     const control = await context.newPage();
@@ -278,6 +279,7 @@ test('N-04-03 저장 기록은 새로고침 뒤 유지되고 사이트 데이터
     const cdp = await context.newCDPSession(control);
     await cdp.send('Storage.clearDataForOrigin', { origin: testOrigin, storageTypes: 'all' });
     await expect.poll(databaseNames).not.toContain(databaseName);
+    const databasesAfterClear = await databaseNames();
     await cdp.detach();
     await control.close();
 
@@ -287,7 +289,16 @@ test('N-04-03 저장 기록은 새로고침 뒤 유지되고 사이트 데이터
       await check(reopened, false);
       await expect(reopened.getByRole('alert')).toHaveCount(0);
     }
-    expect(await readStorage(reopened)).toEqual({ samples: [], parties: [], modeProgress: [], appliedMatches: [] });
+    const reopenedStorage = await readStorage(reopened);
+    expect(reopenedStorage).toEqual({ samples: [], parties: [], modeProgress: [], appliedMatches: [] });
+    await testInfo.attach('site-data-clear', {
+      contentType: 'application/json',
+      body: JSON.stringify({
+        origin: testOrigin, sameContext: true, closedAppTabs: true, afterReloadMatchesSaved: true,
+        savedCounts: Object.fromEntries(storeNames.map(store => [store, saved[store].length])),
+        databasesAfterClear, reopenedStorage, initialRoutes: checks.map(({ path }) => path),
+      }, null, 2),
+    });
   } finally {
     await context.close();
   }

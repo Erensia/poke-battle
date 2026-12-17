@@ -1,0 +1,249 @@
+{
+  "candidates": {
+    "baseline": "693957a2e77d436c103a4943cc87a6b25fb6e651",
+    "implementation": "7ea2911d18e734881b76f0d47f21ad363ca0c92a",
+    "originalArchive": "f4b291a79f4e6d2c1c14e1c7ab80d50c0ab770f4"
+  },
+  "unchangedProductTestsBuildAndDeploymentInputs": true,
+  "archiveDiff": {
+    "fileCount": 51,
+    "statuses": {
+      "M": 4,
+      "A": 47
+    },
+    "scope": [
+      "documentation",
+      "evidence",
+      ".gitattributes"
+    ]
+  },
+  "manifestSubjects": {
+    "sourceWorkingFile": {
+      "path": "sprite-public-selection.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "lineEnding": "CRLF",
+      "recordedIn": "p2-04-validation.json build.spriteManifestSha256"
+    },
+    "sourceCandidateGitBlob": {
+      "path": "7ea2911:sprite-public-selection.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "builtFile": {
+      "path": "dist/sprite-manifest.json",
+      "bytes": 69,
+      "sha256": "7c761dc2d21cf9259a6b8ba83621753fcc4af557332655494fda50d5314c66da"
+    },
+    "httpResponse": {
+      "path": "/sprite-manifest.json",
+      "status": 200,
+      "bytes": 69,
+      "sha256": "7c761dc2d21cf9259a6b8ba83621753fcc4af557332655494fda50d5314c66da",
+      "recordedIn": "p2-04-predecessors.json empty-list-network.manifestSha256"
+    },
+    "compactSerializationWithNewline": {
+      "formula": "JSON.stringify({revision, entries}) + LF",
+      "sha256": "7c761dc2d21cf9259a6b8ba83621753fcc4af557332655494fda50d5314c66da"
+    },
+    "revision": "d7b009d97244ac1454f6ef44ed808ad5b9f8edab",
+    "entries": 0
+  },
+  "originalArchive": {
+    "preserved": 46,
+    "png": 32,
+    "json": 14,
+    "entries": [
+      {
+        "file": "screens/baseline-1280-battle-setup.png",
+        "sha256": "12b9ef4122e88c59605afa2efb6ae1c8df6fba1d33f7cffe60f64c075e31a8f9"
+      },
+      {
+        "file": "screens/baseline-1280-dex.png",
+        "sha256": "1cc9558fd285c3333faf1d229a904c2d7ada5293cd73976549b20bfcb356ec2e"
+      },
+      {
+        "file": "screens/baseline-1280-form-detail.png",
+        "sha256": "bb8d1744135b42003c3671a9b9a770f1731ec6ed78e0bb41440d9a821fbe30c9"
+      },
+      {
+        "file": "screens/baseline-1280-move-detail.png",
+        "sha256": "13d22970e92103d9b57142cf2699bad5c08f38af043e980ed9b0a8271b5d9b59"
+      },
+      {
+        "file": "screens/baseline-1280-parties.png",
+        "sha256": "2eb63f7740b16989af4fdf0c4c1c3cb45bb89a0e88a8551f977d8534b473ae6e"
+      },
+      {
+        "file": "screens/baseline-1280-samples.png",
+        "sha256": "6fa87d32366eb224af4ce9db478886d3a4ae52238c82f374f0ff88598a8e22ae"
+      },
+      {
+        "file": "screens/candidate-1280-battle-setup.png",
+        "sha256": "862459630f52f43a1d1b5f4fddb505c37c730ca99165dd5165775d427b05a32f"
+      },
+      {
+        "file": "screens/candidate-1280-dex.png",
+        "sha256": "93d2ff4291295818afa7536bedb1a08f37fd5871c1fd4a88dbd0669811ba147c"
+      },
+      {
+        "file": "screens/candidate-1280-form-detail.png",
+        "sha256": "2a16c538797ba8410202819632fb137bdfe993ed3c2dcb711a97b33eea09a54b"
+      },
+      {
+        "file": "screens/candidate-1280-move-detail.png",
+        "sha256": "01b318a7b59d45425d56732665a3489e4ea954bb64abcb4cbcb22697c1a0429d"
+      },
+      {
+        "file": "screens/candidate-1280-parties.png",
+        "sha256": "3cd095770dc986a7375703ee5d72acd71cf81d8ea3b1b13b7f58ea35072ee6fe"
+      },
+      {
+        "file": "screens/candidate-1280-samples.png",
+        "sha256": "de69e0539c246839bfd3fcd61d6ec166cd0d0fae07d9a727339fc64b8a487f73"
+      },
+      {
+        "file": "data/menu-viewport-1280.json",
+        "sha256": "94ee7e6757cf414cb6fa8b1a372e0ce55259d36f025dc807afedb1afb8bff218"
+      },
+      {
+        "file": "screens/baseline-360-battle-setup.png",
+        "sha256": "5ee012f59ba7132815c789d2fea5af545e61e91cb56b43dd7a72263bb71e16ae"
+      },
+      {
+        "file": "screens/baseline-360-dex.png",
+        "sha256": "60b4c77f0cbeb9134ae6e95da183b59aaf6af1a4c9e3e3639ad36be6038be5d9"
+      },
+      {
+        "file": "screens/baseline-360-form-detail.png",
+        "sha256": "2a13d5fcdfd536ec545c0ff6c02ede6b4dfadacd03e30ce0ffe108bedbf6f4a7"
+      },
+      {
+        "file": "screens/baseline-360-move-detail.png",
+        "sha256": "7283d812419a0382d6bdd902c01868a61e54496f55bd5289a934c2e177d1f37b"
+      },
+      {
+        "file": "screens/baseline-360-parties.png",
+        "sha256": "9429a0a2a7623f405e34e556cda4494f1af4058d3214456ba6c6b5cc657acb8f"
+      },
+      {
+        "file": "screens/baseline-360-samples.png",
+        "sha256": "aa4cdde39c1de61fe04b8d9bc729194984cd90fe5ca93e42bf6396c70b7e3db4"
+      },
+      {
+        "file": "screens/candidate-360-battle-setup.png",
+        "sha256": "2f02b2dbc58e33af887d3f74f46c7861698028ee2cd86dc6dd2a7fdfa13b11f2"
+      },
+      {
+        "file": "screens/candidate-360-dex.png",
+        "sha256": "177ef5f8a239757ec4859af8ac7fcb3d91a0c2448e84b41adc6144daa782ba54"
+      },
+      {
+        "file": "screens/candidate-360-form-detail.png",
+        "sha256": "70619992d31b4cfb549a66b633a489f56e63cbabd03416706e2bf1d6a704f5ea"
+      },
+      {
+        "file": "screens/candidate-360-move-detail.png",
+        "sha256": "5c7c26bf31713ae881e86225e127b8f6cdd9352114468fd314caae7f48714ab9"
+      },
+      {
+        "file": "screens/candidate-360-parties.png",
+        "sha256": "e19aad23148255f364a714b77991a7cbf836206e65d9669feac3eab747b24992"
+      },
+      {
+        "file": "screens/candidate-360-samples.png",
+        "sha256": "1114030ca1fea811cbb96adcdd59bf615f3a0b35074f071a0273f55b13fe0703"
+      },
+      {
+        "file": "data/menu-viewport-360.json",
+        "sha256": "7c61efe8d463ebb756ae7683d1a80b2ce2a4eda6fa60d3f282343c1bdeb6fbdc"
+      },
+      {
+        "file": "data/sample-edit.json",
+        "sha256": "ddf1355c52e49114e2d091fa70612a0aadfc16c867e00f14c9c2b92ab83b4425"
+      },
+      {
+        "file": "screens/sample-unsaved.png",
+        "sha256": "9fea488181dc2c5b18b391ad272c801e89bd9d6de1184e32a07481025826770f"
+      },
+      {
+        "file": "data/editor-contract.json",
+        "sha256": "3976bb8bdfe9d7845132b6bd1c2c1b53c835e83d2b978db26ade0ddd36f2c622"
+      },
+      {
+        "file": "data/same-origin-assets-and-storage.json",
+        "sha256": "6c4fe0d0f3c6b7459f07c22891546e9e54f28c15689e39d4b76a2b656a9efcb1"
+      },
+      {
+        "file": "data/party-conflict.json",
+        "sha256": "095d94558a686777c2951eacd996f2cc46068f96b1c508b97b517e882be1edb6"
+      },
+      {
+        "file": "screens/dex-empty.png",
+        "sha256": "54a0701cc1532e3cfeda66c6f6499ab7a6b691445ecd9163bf1421724fc12a74"
+      },
+      {
+        "file": "data/dex-navigation.json",
+        "sha256": "f67c156943e4923b082ebec26e26dbd83d874608838b060bb606dd9b4dfe3ec0"
+      },
+      {
+        "file": "screens/baseline-tournament-result.png",
+        "sha256": "2255cf891aaa995efb7a7079f5df693ecc1e3d4fe872761dc93c2cf0d2e93ede"
+      },
+      {
+        "file": "screens/candidate-tournament-result.png",
+        "sha256": "0b5499ac0044b3f7d41dfb6328fe92de067cdc032034f8fdb6910cb3a43481dd"
+      },
+      {
+        "file": "data/mode-commands-and-settlement.json",
+        "sha256": "589f28cee89e69d9a940332d9940d366b7b4144428686b6a97c4d6d0f491b7a3"
+      },
+      {
+        "file": "data/tournament-rematch.json",
+        "sha256": "128f8b6a3940cddbd88cf283c1a171a70d40e26ffd5f23851622cc6432033011"
+      },
+      {
+        "file": "data/actual-chrome-zoom.json",
+        "sha256": "17c22c20f07e70b5eef98dc0f870b769b9f5c57b811b055faa816288f24b650d"
+      },
+      {
+        "file": "screens/chrome-zoom-0.png",
+        "sha256": "7c2bb5544b56fe948498a4ecb644cc8c2e5054173d8dc6d28e918dbb063fa25d"
+      },
+      {
+        "file": "screens/chrome-zoom-1.png",
+        "sha256": "8be06bc0464daedc2b572d1a3a9e33a58e5e4724edaa51ee09aef8c064188a10"
+      },
+      {
+        "file": "screens/chrome-zoom-2.png",
+        "sha256": "9f721a77b4262f9d229e9b0505d633d0c1a7124d6229d321d825de4075f6c6ca"
+      },
+      {
+        "file": "screens/chrome-zoom-3.png",
+        "sha256": "b2b075bf6c2bac32782ad3b734dfdbb32b129c21daf0fc2f7ea9bf9b221d88fd"
+      },
+      {
+        "file": "data/menu-breakpoints.json",
+        "sha256": "7f65d2007ee8be9dea35abe07eaf504b1c9a765118adf1d1c8ed6e78702b5556"
+      },
+      {
+        "file": "data/long-label-zoom.json",
+        "sha256": "bf364dcb6f34da2b4ab4fa658db45920480d7ffd845438ac3ae47411ede5fac8"
+      },
+      {
+        "file": "p2-04-predecessors.json",
+        "sha256": "0833103aaaa4f80ffb49a608020da6b4cdc41dcda8090d161d499bed500a990c"
+      },
+      {
+        "file": "p2-04-validation.json",
+        "sha256": "e8fe32fe104d8c39f0fe05b8f03f0ebcbfb1cdb73417ca828a49f2b5bb324954"
+      }
+    ]
+  },
+  "remote": {
+    "dev": "693957a",
+    "workBranch": "absent",
+    "publication": "HOLD",
+    "automaticDeploymentBlock": "unverified"
+  }
+}

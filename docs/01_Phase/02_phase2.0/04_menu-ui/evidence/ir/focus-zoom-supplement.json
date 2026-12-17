@@ -1,0 +1,161 @@
+{
+  "method": "actual Chrome page zoom settings, then native Tab from the editor heading at each setting and center the focused field for capture; no DPR emulation",
+  "rows": [
+    {
+      "factor": 1,
+      "active": true,
+      "focusVisible": true,
+      "value": "확대 포커스 재검수용 초안",
+      "dpr": 1,
+      "pinchScale": 1,
+      "scrollY": 162,
+      "viewport": {
+        "left": 0,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800
+      },
+      "focusBox": {
+        "left": 511.046875,
+        "top": 374.5625,
+        "right": 804.125,
+        "bottom": 424.953125
+      },
+      "rules": [
+        {
+          "selector": ":is(.app-header, .library-page, .dex-page, .menu-battle, .mode-result-card) :is(a, button, input, select, summary, [tabindex]):focus-visible",
+          "outline": "2px solid rgb(248, 212, 119)",
+          "offset": "2px"
+        }
+      ],
+      "widthCssPx": 2,
+      "offsetCssPx": 2,
+      "widthDevicePx": 2,
+      "offsetDevicePx": 2,
+      "quantizationControl": {
+        "borderTop": "2px",
+        "outline": "2px",
+        "offset": "2px"
+      },
+      "horizontalVisible": true,
+      "verticalVisible": true
+    },
+    {
+      "factor": 1.25,
+      "active": true,
+      "focusVisible": true,
+      "value": "확대 포커스 재검수용 초안",
+      "dpr": 1.25,
+      "pinchScale": 1,
+      "scrollY": 263.20001220703125,
+      "viewport": {
+        "left": 0,
+        "top": 0,
+        "right": 1024,
+        "bottom": 640
+      },
+      "focusBox": {
+        "left": 393.27500610351564,
+        "top": 295.6374938964844,
+        "right": 665.5125,
+        "bottom": 344.43749542236327
+      },
+      "rules": [
+        {
+          "selector": ":is(.app-header, .library-page, .dex-page, .menu-battle, .mode-result-card) :is(a, button, input, select, summary, [tabindex]):focus-visible",
+          "outline": "2px solid rgb(248, 212, 119)",
+          "offset": "2px"
+        }
+      ],
+      "widthCssPx": 1.6,
+      "offsetCssPx": 1.6,
+      "widthDevicePx": 2,
+      "offsetDevicePx": 2,
+      "quantizationControl": {
+        "borderTop": "1.6px",
+        "outline": "1.6px",
+        "offset": "1.6px"
+      },
+      "horizontalVisible": true,
+      "verticalVisible": true
+    },
+    {
+      "factor": 1.5,
+      "active": true,
+      "focusVisible": true,
+      "value": "확대 포커스 재검수용 초안",
+      "dpr": 1.5,
+      "pinchScale": 1,
+      "scrollY": 484,
+      "viewport": {
+        "left": 0,
+        "top": 0,
+        "right": 853.3333129882812,
+        "bottom": 533.3333129882812
+      },
+      "focusBox": {
+        "left": 70.92708587646484,
+        "top": 241.625,
+        "right": 425.4687728881836,
+        "bottom": 292.02083587646484
+      },
+      "rules": [
+        {
+          "selector": ":is(.app-header, .library-page, .dex-page, .menu-battle, .mode-result-card) :is(a, button, input, select, summary, [tabindex]):focus-visible",
+          "outline": "2px solid rgb(248, 212, 119)",
+          "offset": "2px"
+        }
+      ],
+      "widthCssPx": 2,
+      "offsetCssPx": 2,
+      "widthDevicePx": 3,
+      "offsetDevicePx": 3,
+      "quantizationControl": {
+        "borderTop": "2px",
+        "outline": "2px",
+        "offset": "2px"
+      },
+      "horizontalVisible": true,
+      "verticalVisible": true
+    },
+    {
+      "factor": 1,
+      "active": true,
+      "focusVisible": true,
+      "value": "확대 포커스 재검수용 초안",
+      "dpr": 1,
+      "pinchScale": 1,
+      "scrollY": 162,
+      "viewport": {
+        "left": 0,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800
+      },
+      "focusBox": {
+        "left": 511.046875,
+        "top": 374.5625,
+        "right": 804.125,
+        "bottom": 424.953125
+      },
+      "rules": [
+        {
+          "selector": ":is(.app-header, .library-page, .dex-page, .menu-battle, .mode-result-card) :is(a, button, input, select, summary, [tabindex]):focus-visible",
+          "outline": "2px solid rgb(248, 212, 119)",
+          "offset": "2px"
+        }
+      ],
+      "widthCssPx": 2,
+      "offsetCssPx": 2,
+      "widthDevicePx": 2,
+      "offsetDevicePx": 2,
+      "quantizationControl": {
+        "borderTop": "2px",
+        "outline": "2px",
+        "offset": "2px"
+      },
+      "horizontalVisible": true,
+      "verticalVisible": true
+    }
+  ]
+}

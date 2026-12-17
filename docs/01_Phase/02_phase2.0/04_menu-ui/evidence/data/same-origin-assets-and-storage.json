@@ -1,0 +1,442 @@
+{
+  "origin": "http://127.0.0.1:4173",
+  "baselineAssets": [
+    {
+      "path": "/samples",
+      "file": "index.html",
+      "sha256": "582935a53f5a95066b44154fd95417334fff52c7b4cd1e2bf1243fe9bcf65a85"
+    },
+    {
+      "path": "/assets/index-BwqH7G12.js",
+      "file": "assets/index-BwqH7G12.js",
+      "sha256": "e059855116a32f47d161f9860be82e8f00ed84178427aa18db0ce8eadcd02497"
+    },
+    {
+      "path": "/assets/index-CWImI7n5.css",
+      "file": "assets/index-CWImI7n5.css",
+      "sha256": "5eb1c49df4f10ae1f71a48fe3a5d63eb3828f7b510bc71943d483bd835b23ccd"
+    }
+  ],
+  "candidateAssets": [
+    {
+      "path": "/samples",
+      "file": "index.html",
+      "sha256": "c91efd43585209d196d74527f483d8fa601a9eb8c6aa729138065b837f6b3321"
+    },
+    {
+      "path": "/assets/index-BmTOsmxp.js",
+      "file": "assets/index-BmTOsmxp.js",
+      "sha256": "1a4a5477eac723c396bd9d36678382e08f23d9abed52564c7d607af43f419cae"
+    },
+    {
+      "path": "/assets/index-B7k1U5Pe.css",
+      "file": "assets/index-B7k1U5Pe.css",
+      "sha256": "456def0eacd784d52355594a8bd756b713880cf8fcc95b47f2c428de5d3ba620"
+    }
+  ],
+  "before": {
+    "version": 2,
+    "stores": [
+      "appliedMatches",
+      "modeProgress",
+      "parties",
+      "samples"
+    ],
+    "samples": [
+      {
+        "id": "be6b56c1-87cd-4df5-b0b1-d601b187ac2f",
+        "name": "P2-04 비교용 샘플",
+        "revision": 1,
+        "createdAt": "2026-12-16T08:13:03.448Z",
+        "updatedAt": "2026-12-16T08:13:03.448Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "charizard",
+          "abilityId": "blaze",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "flamethrower"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "리자몽",
+          "ability": "맹화",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "화염방사"
+          ]
+        }
+      }
+    ],
+    "parties": [
+      {
+        "id": "979959ec-b803-473b-a4a6-e0d37db71e91",
+        "name": "P2-04 비교용 파티",
+        "revision": 1,
+        "createdAt": "2026-12-16T08:13:04.582Z",
+        "updatedAt": "2026-12-16T08:13:04.582Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "slots": [
+          {
+            "id": "1e9a7509-2fdc-4a22-a22d-4b033005904d",
+            "name": "P2-04 비교용 샘플",
+            "sourceSampleId": "be6b56c1-87cd-4df5-b0b1-d601b187ac2f",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "charizard",
+              "abilityId": "blaze",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "flamethrower"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "리자몽",
+              "ability": "맹화",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "화염방사"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "progress": [
+      {
+        "id": "gen9championsbssregmd:rank:singles",
+        "format": "singles",
+        "revision": 1,
+        "runId": "84edc242-cb40-408d-b498-feb8f2adf505",
+        "runSeed": 2625842336,
+        "round": 1,
+        "partySnapshot": null,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-rank-1",
+        "active": true,
+        "rating": 1000,
+        "opponentId": "defense",
+        "cpuRating": 1000
+      },
+      {
+        "id": "gen9championsbssregmd:streak:singles",
+        "format": "singles",
+        "revision": 1,
+        "runId": "ae4594a2-fa29-4ff2-925e-1ebfb010fae8",
+        "runSeed": 3212534613,
+        "round": 1,
+        "partySnapshot": null,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-streak-1",
+        "active": true,
+        "streak": 0,
+        "bestStreak": 0,
+        "lastOutcome": null
+      },
+      {
+        "id": "gen9championsbssregmd:tournament:singles",
+        "format": "singles",
+        "revision": 1,
+        "runId": "01eb9550-83f9-4ee5-8aa6-7ba7eb0440fd",
+        "runSeed": 3760535313,
+        "round": 1,
+        "attempt": 1,
+        "partySnapshot": null,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-tournament-1",
+        "active": true,
+        "entrants": [
+          {
+            "id": "coverage",
+            "name": "견제 팀",
+            "strength": 875
+          },
+          {
+            "id": "balance",
+            "name": "균형 팀",
+            "strength": 1100
+          },
+          {
+            "id": "defense",
+            "name": "수비 팀",
+            "strength": 1000
+          },
+          {
+            "id": "pressure",
+            "name": "화력 팀",
+            "strength": 1050
+          },
+          {
+            "id": "pivot",
+            "name": "교체 팀",
+            "strength": 1150
+          },
+          {
+            "id": "priority",
+            "name": "선제공격 팀",
+            "strength": 925
+          },
+          {
+            "id": "offense",
+            "name": "속공 팀",
+            "strength": 850
+          },
+          {
+            "id": "player",
+            "name": "나",
+            "strength": null
+          }
+        ],
+        "winners": [
+          "balance",
+          "defense",
+          "pivot",
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastOutcome": null
+      }
+    ],
+    "matches": []
+  },
+  "after": {
+    "version": 2,
+    "stores": [
+      "appliedMatches",
+      "modeProgress",
+      "parties",
+      "samples"
+    ],
+    "samples": [
+      {
+        "id": "be6b56c1-87cd-4df5-b0b1-d601b187ac2f",
+        "name": "P2-04 비교용 샘플 변경",
+        "revision": 2,
+        "createdAt": "2026-12-16T08:13:03.448Z",
+        "updatedAt": "2026-12-16T08:13:08.799Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "charizard",
+          "abilityId": "blaze",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "flamethrower"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "리자몽",
+          "ability": "맹화",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "화염방사"
+          ]
+        }
+      }
+    ],
+    "parties": [
+      {
+        "id": "979959ec-b803-473b-a4a6-e0d37db71e91",
+        "name": "P2-04 비교용 파티 변경",
+        "revision": 2,
+        "createdAt": "2026-12-16T08:13:04.582Z",
+        "updatedAt": "2026-12-16T08:13:09.795Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "slots": [
+          {
+            "id": "1e9a7509-2fdc-4a22-a22d-4b033005904d",
+            "name": "P2-04 비교용 샘플",
+            "sourceSampleId": "be6b56c1-87cd-4df5-b0b1-d601b187ac2f",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "charizard",
+              "abilityId": "blaze",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "flamethrower"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "리자몽",
+              "ability": "맹화",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "화염방사"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "progress": [
+      {
+        "id": "gen9championsbssregmd:rank:singles",
+        "format": "singles",
+        "revision": 2,
+        "runId": "84edc242-cb40-408d-b498-feb8f2adf505",
+        "runSeed": 2625842336,
+        "round": 1,
+        "partySnapshot": null,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-rank-1",
+        "active": false,
+        "rating": 984,
+        "opponentId": "defense",
+        "cpuRating": 1000
+      },
+      {
+        "id": "gen9championsbssregmd:streak:singles",
+        "format": "singles",
+        "revision": 2,
+        "runId": "ae4594a2-fa29-4ff2-925e-1ebfb010fae8",
+        "runSeed": 3212534613,
+        "round": 1,
+        "partySnapshot": null,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-streak-1",
+        "active": false,
+        "streak": 0,
+        "bestStreak": 0,
+        "lastOutcome": "forfeit"
+      },
+      {
+        "id": "gen9championsbssregmd:tournament:singles",
+        "format": "singles",
+        "revision": 2,
+        "runId": "01eb9550-83f9-4ee5-8aa6-7ba7eb0440fd",
+        "runSeed": 3760535313,
+        "round": 1,
+        "attempt": 1,
+        "partySnapshot": null,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-tournament-1",
+        "active": false,
+        "entrants": [
+          {
+            "id": "coverage",
+            "name": "견제 팀",
+            "strength": 875
+          },
+          {
+            "id": "balance",
+            "name": "균형 팀",
+            "strength": 1100
+          },
+          {
+            "id": "defense",
+            "name": "수비 팀",
+            "strength": 1000
+          },
+          {
+            "id": "pressure",
+            "name": "화력 팀",
+            "strength": 1050
+          },
+          {
+            "id": "pivot",
+            "name": "교체 팀",
+            "strength": 1150
+          },
+          {
+            "id": "priority",
+            "name": "선제공격 팀",
+            "strength": 925
+          },
+          {
+            "id": "offense",
+            "name": "속공 팀",
+            "strength": 850
+          },
+          {
+            "id": "player",
+            "name": "나",
+            "strength": null
+          }
+        ],
+        "winners": [
+          "balance",
+          "defense",
+          "pivot",
+          "offense",
+          "defense",
+          "pivot",
+          "pivot"
+        ],
+        "lastOutcome": "forfeit"
+      }
+    ],
+    "matches": [
+      {
+        "id": "028e2683-72f2-400e-9fb0-0b6390be3412",
+        "runId": "01eb9550-83f9-4ee5-8aa6-7ba7eb0440fd",
+        "round": 1,
+        "attempt": 1,
+        "outcome": "forfeit"
+      },
+      {
+        "id": "afb2bcca-671f-4547-b5fc-b87df7aa0b9d",
+        "runId": "ae4594a2-fa29-4ff2-925e-1ebfb010fae8",
+        "round": 1,
+        "outcome": "forfeit",
+        "streak": 0,
+        "bestStreak": 0
+      },
+      {
+        "id": "c489a4a5-0ec1-4b27-8db0-abca57dd6fee",
+        "runId": "84edc242-cb40-408d-b498-feb8f2adf505",
+        "round": 1,
+        "outcome": "forfeit",
+        "oldRating": 1000,
+        "cpuRating": 1000,
+        "newRating": 984
+      }
+    ]
+  }
+}

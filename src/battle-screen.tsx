@@ -367,10 +367,12 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
     : tournamentMatch.outcome === 'draw' ? '같은 상대와 재경기' : `${tournamentRounds[tournamentMatch.round - 1]} 탈락`);
   const delta = rankMatch ? rankMatch.newRating - rankMatch.oldRating : 0;
   const modeResult = modeRound && battle?.phase === 'finished' && (
-    <>
+    <section className="mode-result-card" aria-labelledby="mode-result-heading">
+      <h4 id="mode-result-heading">{modes[mode]} 결과</h4>
       {streakMatch && <p role="status">{streakMatch.streak}연승 · 최고 {streakMatch.bestStreak}연승 · 저장 완료</p>}
       {rankMatch && <p role="status">레이팅 {rankMatch.oldRating} → {rankMatch.newRating} ({delta > 0 ? '+' : ''}{delta}) · 저장 완료</p>}
       {tournamentResult && <p role="status">{tournamentResult} · 저장 완료</p>}
+      {error?.area === 'battle' && <p role="alert" className="feedback">{error.message}</p>}
       {settlement && !settlement.match && <p role="alert" className="feedback">다른 탭에서 이 라운드를 먼저 처리했습니다. 배틀 준비에서 최신 기록을 확인해 주세요.</p>}
       <div className="actions">
         {!settlement && pending === null && (
@@ -387,7 +389,7 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
         )}
         {settlement && <button className="secondary" type="button" disabled={pending !== null} onClick={closeBattle}>배틀 준비로</button>}
       </div>
-    </>
+    </section>
   );
   return (
     <>
@@ -420,21 +422,23 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
             {latestBracket && <TournamentBracket progress={latestBracket} expanded={battle.phase === 'selection' || battle.phase === 'finished'} />}
           </>
         ) : (
-          <div className="party-picker">
-            <div className="actions" role="group" aria-label="배틀 모드">
-              {(Object.keys(modes) as Mode[]).map(id => (
-                <button className="secondary" type="button" key={id} aria-pressed={mode === id} disabled={pending !== null}
-                  onClick={() => { setMode(id); setBattleQuery('mode', id === 'practice' ? null : id); setError(undefined); }}>{modes[id]}</button>
-              ))}
-            </div>
-            <div className="actions" role="group" aria-label="배틀 형식">
-              {(Object.keys(battleFormats) as BattleFormat[]).map(id => (
-                <button className="secondary" type="button" key={id} aria-pressed={format === id} disabled={pending !== null}
-                  onClick={() => { setFormat(id); setBattleQuery('format', id === 'doubles' ? id : null); setError(undefined); }}>{battleFormats[id].label}</button>
-              ))}
+          <div className="party-picker menu-battle">
+            <div className="battle-mode-picker">
+              <div className="actions battle-mode-options" role="group" aria-label="배틀 모드">
+                {(Object.keys(modes) as Mode[]).map(id => (
+                  <button className="secondary" type="button" key={id} aria-pressed={mode === id} disabled={pending !== null}
+                    onClick={() => { setMode(id); setBattleQuery('mode', id === 'practice' ? null : id); setError(undefined); }}>{modes[id]}</button>
+                ))}
+              </div>
+              <div className="actions" role="group" aria-label="배틀 형식">
+                {(Object.keys(battleFormats) as BattleFormat[]).map(id => (
+                  <button className="secondary" type="button" key={id} aria-pressed={format === id} disabled={pending !== null}
+                    onClick={() => { setFormat(id); setBattleQuery('format', id === 'doubles' ? id : null); setError(undefined); }}>{battleFormats[id].label}</button>
+                ))}
+              </div>
             </div>
             {mode === 'streak' && (
-              <div aria-label="연승 기록" role="group">
+              <div className="battle-progress-card" aria-label="연승 기록" role="group">
                 <p>같은 파티로 연속 대전합니다. 패배·무승부·기권 시 도전이 끝납니다.</p>
                 {currentStreak !== undefined && <p>최고 {currentStreak?.bestStreak ?? 0}연승</p>}
                 {canResume && currentStreak && (
@@ -448,7 +452,7 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
               </div>
             )}
             {mode === 'rank' && (
-              <div aria-label="랭크 기록" role="group">
+              <div className="battle-progress-card" aria-label="랭크 기록" role="group">
                 {currentRank !== undefined && <p>현재 레이팅 {currentRank?.rating ?? initialRating}</p>}
                 {canResumeRankMatch && currentRank && (
                   <p>진행 중 · 상대 레이팅 {currentRank.cpuRating} · {currentRank.partySnapshot?.name ?? '기본 연습 파티'}</p>
@@ -458,7 +462,7 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
               </div>
             )}
             {mode === 'tournament' && (
-              <>
+              <div className="battle-progress-card" role="group" aria-label="토너먼트 기록">
                 <p>같은 파티로 8강부터 결승까지 진행합니다. 무승부면 같은 상대와 다시 경기합니다.</p>
                 {currentTournament?.active && (
                   <p>{tournamentRounds[currentTournament.round - 1]} 진행 중 · {currentTournament.partySnapshot?.name ?? '기본 연습 파티'}
@@ -469,8 +473,9 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
                 )}
                 {currentTournament?.active && !canResumeBracket && <p>이전 버전에서 시작한 대진입니다. 대진표를 확인하거나 새 토너먼트를 시작할 수 있습니다.</p>}
                 {!progressError && currentTournament === undefined && <p role="status">토너먼트 기록 불러오는 중…</p>}
-              </>
+              </div>
             )}
+            {mode === 'tournament' && currentTournament === null && <p>진행 기록이 없습니다.</p>}
             {mode !== 'practice' && progressError && (
               <>
                 <p role="alert" className="feedback">{progressError}</p>
@@ -479,6 +484,7 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
                 </button>
               </>
             )}
+            {chooseParty && loadingParties && <p className="mode-preparation-note">파티 목록을 불러오는 중…</p>}
             {chooseParty && <ChoiceField title="배틀 파티" value={partyId} empty="기본 연습 파티" oldLabel="저장한 파티"
               options={parties.map(entry => ({ id: entry.id, name: `${entry.name} (${entry.slots.length}/${partySize})` }))}
               onChange={id => { setPartyId(id); setBattleQuery('party', id || null); setError(undefined); }} />}
@@ -522,7 +528,7 @@ export function BattleScreen({ engine }: { engine: EngineClient }) {
             {mode === 'tournament' && currentTournament && <TournamentBracket progress={currentTournament} expanded />}
           </div>
         )}
-        {error?.area === 'battle' && <p role="alert" className="feedback">{error.message}</p>}
+        {!modeResult && error?.area === 'battle' && <p role="alert" className="feedback">{error.message}</p>}
         {!evolution && (pending === 'start' || pending === 'submit') && <p role="status">연습 상대가 행동을 고르고 있습니다.</p>}
       </section>
 

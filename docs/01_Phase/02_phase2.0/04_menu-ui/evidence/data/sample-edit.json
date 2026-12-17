@@ -1,0 +1,92 @@
+{
+  "validation": {
+    "type": "validate-build",
+    "build": {
+      "formId": "charizard",
+      "abilityId": "blaze",
+      "natureId": "hardy",
+      "itemId": null,
+      "moveIds": [
+        "flamethrower"
+      ],
+      "statPoints": {
+        "hp": 0,
+        "atk": 0,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      }
+    }
+  },
+  "first": {
+    "id": "d3bbf309-d9bf-4d67-8582-0337e1734943",
+    "name": "P2-04 비교용 샘플",
+    "revision": 1,
+    "createdAt": "2026-12-16T08:12:49.516Z",
+    "updatedAt": "2026-12-16T08:12:49.516Z",
+    "schemaVersion": 1,
+    "dataVersion": "champions-md-pkmn-0.11.2",
+    "build": {
+      "formId": "charizard",
+      "abilityId": "blaze",
+      "natureId": "hardy",
+      "itemId": null,
+      "moveIds": [
+        "flamethrower"
+      ],
+      "statPoints": {
+        "hp": 0,
+        "atk": 0,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      }
+    },
+    "labels": {
+      "form": "리자몽",
+      "ability": "맹화",
+      "nature": "노력",
+      "item": "없음",
+      "moves": [
+        "화염방사"
+      ]
+    }
+  },
+  "saved": {
+    "id": "d3bbf309-d9bf-4d67-8582-0337e1734943",
+    "name": "P2-04 비교용 샘플",
+    "revision": 2,
+    "createdAt": "2026-12-16T08:12:49.516Z",
+    "updatedAt": "2026-12-16T08:12:49.681Z",
+    "schemaVersion": 1,
+    "dataVersion": "champions-md-pkmn-0.11.2",
+    "build": {
+      "formId": "charizard",
+      "abilityId": "blaze",
+      "natureId": "hardy",
+      "itemId": null,
+      "moveIds": [
+        "flamethrower"
+      ],
+      "statPoints": {
+        "hp": 0,
+        "atk": 0,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      }
+    },
+    "labels": {
+      "form": "리자몽",
+      "ability": "맹화",
+      "nature": "노력",
+      "item": "없음",
+      "moves": [
+        "화염방사"
+      ]
+    }
+  }
+}

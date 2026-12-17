@@ -1,2 +1,6 @@
 # Preserve the approved byte hash of the sprite research evidence on every checkout.
 docs/01_Phase/02_phase2.0/02_pokemon-sprites/evidence/sprite-coverage.csv text eol=lf
+
+# Keep the reviewed P2-04 JSON evidence byte-identical on checkout.
+docs/01_Phase/02_phase2.0/04_menu-ui/evidence/**/*.json text eol=lf
+docs/01_Phase/02_phase2.0/04_menu-ui/evidence/**/*.png -text

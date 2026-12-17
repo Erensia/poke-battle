@@ -1,0 +1,62 @@
+{
+  "origin": "http://127.0.0.1:4173",
+  "nameLength": 27,
+  "records": [
+    {
+      "factor": 1,
+      "viewportWidth": 1280,
+      "cssColumns": "314.656px 629.344px",
+      "internalWidth": 255,
+      "lines": 2,
+      "font": "system-ui, sans-serif",
+      "active": true,
+      "outline": 4,
+      "foreground": "rgb(242, 245, 251)",
+      "background": "rgb(41, 66, 53)",
+      "fit": true,
+      "clear": true
+    },
+    {
+      "factor": 1.25,
+      "viewportWidth": 1024,
+      "cssColumns": "295.038px 590.088px",
+      "internalWidth": 236,
+      "lines": 2,
+      "font": "system-ui, sans-serif",
+      "active": true,
+      "outline": 3.2,
+      "foreground": "rgb(242, 245, 251)",
+      "background": "rgb(41, 66, 53)",
+      "fit": true,
+      "clear": true
+    },
+    {
+      "factor": 1.5,
+      "viewportWidth": 853,
+      "cssColumns": "750.938px",
+      "internalWidth": 692,
+      "lines": 1,
+      "font": "system-ui, sans-serif",
+      "active": true,
+      "outline": 4,
+      "foreground": "rgb(242, 245, 251)",
+      "background": "rgb(41, 66, 53)",
+      "fit": true,
+      "clear": true
+    },
+    {
+      "factor": 1,
+      "viewportWidth": 1280,
+      "cssColumns": "314.656px 629.344px",
+      "internalWidth": 255,
+      "lines": 2,
+      "font": "system-ui, sans-serif",
+      "active": true,
+      "outline": 4,
+      "foreground": "rgb(242, 245, 251)",
+      "background": "rgb(41, 66, 53)",
+      "fit": true,
+      "clear": true
+    }
+  ]
+}

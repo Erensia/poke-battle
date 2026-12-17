@@ -55,8 +55,14 @@ export function newBuild(): Build {
   };
 }
 
+export const normalizeRecordName = (name: string) => name.trim();
+
+export function normalizeBuildForSave(build: Build): Build {
+  return { ...build, moveIds: build.moveIds.filter(Boolean) };
+}
+
 export function validateName(name: string) {
-  const length = [...name.trim()].length;
+  const length = [...normalizeRecordName(name)].length;
   return length >= 1 && length <= 40 ? '' : '이름을 1~40자로 입력해 주세요.';
 }
 

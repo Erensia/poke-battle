@@ -1,0 +1,40 @@
+{
+  "baseline": "693957a2e77d436c103a4943cc87a6b25fb6e651",
+  "implementation": "7ea2911d18e734881b76f0d47f21ad363ca0c92a",
+  "originalArchive": "f4b291a79f4e6d2c1c14e1c7ab80d50c0ab770f4",
+  "originalsVerified": 46,
+  "added": [
+    {
+      "file": "dex-results-loaded.png",
+      "sha256": "c177443f5444a82bb93e4f5eb56bfd6e516f39bf967f6e8db3f16121c30078a0"
+    },
+    {
+      "file": "editor-delay-supplement.json",
+      "sha256": "78335aaedbc46b883a4844a67cd2271fc5e35123d05e219a077c752fbae8e155"
+    },
+    {
+      "file": "focus-zoom-supplement.json",
+      "sha256": "a0d962252d4598a332094c66beb4d4218d485e56f1108fe493dcd9cc3003a3fa"
+    },
+    {
+      "file": "manifest-and-git-audit.json",
+      "sha256": "7186a11ac52061b095e3c2a654bb09d3c84f30c01cc3f0d1a911fd1b50ad6483"
+    },
+    {
+      "file": "screens-supplement.json",
+      "sha256": "c7cb8748e2492dc497901c68ffd7b888f759f86cab7bdfa9a12b4c98bc2e955d"
+    },
+    {
+      "file": "storage-compatibility-supplement.json",
+      "sha256": "93ac0204ad19152c14c7ef3703f252326bd11f3e3baac27737941510fdd17cfe"
+    },
+    {
+      "file": "tournament-settlement.png",
+      "sha256": "7d3b5320b0b152b92244e25b388e08afa29dd3ba4943cd9b3d2a8041dca25443"
+    },
+    {
+      "file": "zoom-150-focused-input.png",
+      "sha256": "5b269ad7b927e30a2bf4470ca9c30a592bded3705d1948407722a537ec567039"
+    }
+  ]
+}
