@@ -1,0 +1,353 @@
+{
+  "candidate": "7ea2911d18e734881b76f0d47f21ad363ca0c92a",
+  "method": "isolated React harness with candidate hook and real IndexedDB; controls intentionally permit a context change",
+  "browser": "159.0.8154.107",
+  "matrix": [
+    {
+      "operation": "loading",
+      "lateOutcome": "fulfilled",
+      "oldStorageResult": {
+        "persisted": [
+          {
+            "id": "ee880354-0cce-4d7d-85f6-09059360a079",
+            "name": "기존 저장",
+            "revision": 1,
+            "createdAt": "2026-12-17T01:43:50.541Z",
+            "updatedAt": "2026-12-17T01:43:50.541Z",
+            "schemaVersion": 1,
+            "dataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "",
+              "abilityId": "",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "",
+              "ability": "",
+              "nature": "",
+              "item": "",
+              "moves": []
+            }
+          }
+        ]
+      },
+      "staleApplyCalls": 0,
+      "beforeLate": {
+        "draft": "보호할 초안",
+        "baseline": "새 비교 기준",
+        "hp": 12,
+        "dirty": true,
+        "busy": true,
+        "alarm": "현재 컨텍스트 알림",
+        "list": "기존 저장",
+        "focus": "draft"
+      },
+      "afterLate": {
+        "draft": "보호할 초안",
+        "baseline": "새 비교 기준",
+        "hp": 12,
+        "dirty": true,
+        "busy": true,
+        "alarm": "현재 컨텍스트 알림",
+        "list": "기존 저장",
+        "focus": "draft"
+      },
+      "afterReload": {
+        "draft": "보호할 초안",
+        "baseline": "새 비교 기준",
+        "hp": 12,
+        "dirty": true,
+        "busy": false,
+        "alarm": "현재 컨텍스트 알림",
+        "list": "기존 저장",
+        "focus": "draft"
+      },
+      "reread": [
+        {
+          "id": "ee880354-0cce-4d7d-85f6-09059360a079",
+          "name": "기존 저장",
+          "revision": 1,
+          "createdAt": "2026-12-17T01:43:50.541Z",
+          "updatedAt": "2026-12-17T01:43:50.541Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "build": {
+            "formId": "",
+            "abilityId": "",
+            "natureId": "hardy",
+            "itemId": null,
+            "moveIds": [],
+            "statPoints": {
+              "hp": 0,
+              "atk": 0,
+              "def": 0,
+              "spa": 0,
+              "spd": 0,
+              "spe": 0
+            }
+          },
+          "labels": {
+            "form": "",
+            "ability": "",
+            "nature": "",
+            "item": "",
+            "moves": []
+          }
+        }
+      ]
+    },
+    {
+      "operation": "loading",
+      "lateOutcome": "rejected",
+      "oldStorageResult": {
+        "error": "브라우저 저장소를 사용할 수 없습니다. 입력을 유지한 채 다시 시도해 주세요."
+      },
+      "staleApplyCalls": 0,
+      "beforeLate": {
+        "draft": "보호할 초안",
+        "baseline": "새 비교 기준",
+        "hp": 12,
+        "dirty": true,
+        "busy": true,
+        "alarm": "현재 컨텍스트 알림",
+        "list": "기존 저장",
+        "focus": "draft"
+      },
+      "afterLate": {
+        "draft": "보호할 초안",
+        "baseline": "새 비교 기준",
+        "hp": 12,
+        "dirty": true,
+        "busy": true,
+        "alarm": "현재 컨텍스트 알림",
+        "list": "기존 저장",
+        "focus": "draft"
+      },
+      "afterReload": {
+        "draft": "보호할 초안",
+        "baseline": "새 비교 기준",
+        "hp": 12,
+        "dirty": true,
+        "busy": false,
+        "alarm": "현재 컨텍스트 알림",
+        "list": "기존 저장",
+        "focus": "draft"
+      },
+      "reread": [
+        {
+          "id": "fc0f0a71-d895-4d21-9817-50e914ab5c94",
+          "name": "기존 저장",
+          "revision": 1,
+          "createdAt": "2026-12-17T01:43:50.871Z",
+          "updatedAt": "2026-12-17T01:43:50.871Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "build": {
+            "formId": "",
+            "abilityId": "",
+            "natureId": "hardy",
+            "itemId": null,
+            "moveIds": [],
+            "statPoints": {
+              "hp": 0,
+              "atk": 0,
+              "def": 0,
+              "spa": 0,
+              "spd": 0,
+              "spe": 0
+            }
+          },
+          "labels": {
+            "form": "",
+            "ability": "",
+            "nature": "",
+            "item": "",
+            "moves": []
+          }
+        }
+      ]
+    },
+    {
+      "operation": "saving",
+      "lateOutcome": "fulfilled",
+      "oldStorageResult": {
+        "persisted": {
+          "id": "0001d655-a5ed-41c9-8334-cff72333d2a1",
+          "name": "이전 컨텍스트 저장",
+          "revision": 2,
+          "createdAt": "2026-12-17T01:43:51.176Z",
+          "updatedAt": "2026-12-17T01:43:51.186Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "build": {
+            "formId": "",
+            "abilityId": "",
+            "natureId": "hardy",
+            "itemId": null,
+            "moveIds": [],
+            "statPoints": {
+              "hp": 0,
+              "atk": 0,
+              "def": 0,
+              "spa": 0,
+              "spd": 0,
+              "spe": 0
+            }
+          },
+          "labels": {
+            "form": "",
+            "ability": "",
+            "nature": "",
+            "item": "",
+            "moves": []
+          }
+        }
+      },
+      "staleApplyCalls": 0,
+      "beforeLate": {
+        "draft": "보호할 초안",
+        "baseline": "새 비교 기준",
+        "hp": 12,
+        "dirty": true,
+        "busy": true,
+        "alarm": "현재 컨텍스트 알림",
+        "list": "기존 저장",
+        "focus": "draft"
+      },
+      "afterLate": {
+        "draft": "보호할 초안",
+        "baseline": "새 비교 기준",
+        "hp": 12,
+        "dirty": true,
+        "busy": true,
+        "alarm": "현재 컨텍스트 알림",
+        "list": "기존 저장",
+        "focus": "draft"
+      },
+      "afterReload": {
+        "draft": "보호할 초안",
+        "baseline": "새 비교 기준",
+        "hp": 12,
+        "dirty": true,
+        "busy": false,
+        "alarm": "현재 컨텍스트 알림",
+        "list": "이전 컨텍스트 저장",
+        "focus": "draft"
+      },
+      "reread": [
+        {
+          "id": "0001d655-a5ed-41c9-8334-cff72333d2a1",
+          "name": "이전 컨텍스트 저장",
+          "revision": 2,
+          "createdAt": "2026-12-17T01:43:51.176Z",
+          "updatedAt": "2026-12-17T01:43:51.186Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "build": {
+            "formId": "",
+            "abilityId": "",
+            "natureId": "hardy",
+            "itemId": null,
+            "moveIds": [],
+            "statPoints": {
+              "hp": 0,
+              "atk": 0,
+              "def": 0,
+              "spa": 0,
+              "spd": 0,
+              "spe": 0
+            }
+          },
+          "labels": {
+            "form": "",
+            "ability": "",
+            "nature": "",
+            "item": "",
+            "moves": []
+          }
+        }
+      ]
+    },
+    {
+      "operation": "saving",
+      "lateOutcome": "rejected",
+      "oldStorageResult": {
+        "error": "다른 탭에서 이 항목을 수정하거나 삭제했습니다. 목록을 다시 불러온 뒤 확인해 주세요."
+      },
+      "staleApplyCalls": 0,
+      "beforeLate": {
+        "draft": "보호할 초안",
+        "baseline": "새 비교 기준",
+        "hp": 12,
+        "dirty": true,
+        "busy": true,
+        "alarm": "현재 컨텍스트 알림",
+        "list": "기존 저장",
+        "focus": "draft"
+      },
+      "afterLate": {
+        "draft": "보호할 초안",
+        "baseline": "새 비교 기준",
+        "hp": 12,
+        "dirty": true,
+        "busy": true,
+        "alarm": "현재 컨텍스트 알림",
+        "list": "기존 저장",
+        "focus": "draft"
+      },
+      "afterReload": {
+        "draft": "보호할 초안",
+        "baseline": "새 비교 기준",
+        "hp": 12,
+        "dirty": true,
+        "busy": false,
+        "alarm": "현재 컨텍스트 알림",
+        "list": "기존 저장",
+        "focus": "draft"
+      },
+      "reread": [
+        {
+          "id": "e96b0822-363e-49a4-a008-f30e7a74fd97",
+          "name": "기존 저장",
+          "revision": 1,
+          "createdAt": "2026-12-17T01:43:51.476Z",
+          "updatedAt": "2026-12-17T01:43:51.476Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "build": {
+            "formId": "",
+            "abilityId": "",
+            "natureId": "hardy",
+            "itemId": null,
+            "moveIds": [],
+            "statPoints": {
+              "hp": 0,
+              "atk": 0,
+              "def": 0,
+              "spa": 0,
+              "spd": 0,
+              "spe": 0
+            }
+          },
+          "labels": {
+            "form": "",
+            "ability": "",
+            "nature": "",
+            "item": "",
+            "moves": []
+          }
+        }
+      ]
+    }
+  ]
+}

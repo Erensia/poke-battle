@@ -1,0 +1,3582 @@
+{
+  "baseline": "693957a2e77d436c103a4943cc87a6b25fb6e651",
+  "candidate": "7ea2911d18e734881b76f0d47f21ad363ca0c92a",
+  "origin": "http://127.0.0.1:4173",
+  "sameBrowserContext": true,
+  "baselineAssets": [
+    {
+      "path": "/samples",
+      "sha256": "582935a53f5a95066b44154fd95417334fff52c7b4cd1e2bf1243fe9bcf65a85"
+    },
+    {
+      "path": "/assets/index-BwqH7G12.js",
+      "sha256": "e059855116a32f47d161f9860be82e8f00ed84178427aa18db0ce8eadcd02497"
+    },
+    {
+      "path": "/assets/index-CWImI7n5.css",
+      "sha256": "5eb1c49df4f10ae1f71a48fe3a5d63eb3828f7b510bc71943d483bd835b23ccd"
+    }
+  ],
+  "candidateAssets": [
+    {
+      "path": "/samples",
+      "sha256": "c91efd43585209d196d74527f483d8fa601a9eb8c6aa729138065b837f6b3321"
+    },
+    {
+      "path": "/assets/index-BmTOsmxp.js",
+      "sha256": "1a4a5477eac723c396bd9d36678382e08f23d9abed52564c7d607af43f419cae"
+    },
+    {
+      "path": "/assets/index-B7k1U5Pe.css",
+      "sha256": "456def0eacd784d52355594a8bd756b713880cf8fcc95b47f2c428de5d3ba620"
+    }
+  ],
+  "baselineAfterSave": {
+    "version": 2,
+    "stores": [
+      "appliedMatches",
+      "modeProgress",
+      "parties",
+      "samples"
+    ],
+    "samples": [
+      {
+        "id": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+        "name": "검수 망나뇽",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.668Z",
+        "updatedAt": "2026-12-17T01:38:08.668Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "dragonite",
+          "abilityId": "innerfocus",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "dragonclaw"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "망나뇽",
+          "ability": "정신력",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "드래곤클로"
+          ]
+        }
+      },
+      {
+        "id": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+        "name": "검수 팬텀",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.934Z",
+        "updatedAt": "2026-12-17T01:38:08.934Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "gengar",
+          "abilityId": "cursedbody",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "shadowball"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "팬텀",
+          "ability": "저주받은바디",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "섀도볼"
+          ]
+        }
+      },
+      {
+        "id": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+        "name": "검수 핫삼",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.801Z",
+        "updatedAt": "2026-12-17T01:38:08.801Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "scizor",
+          "abilityId": "swarm",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "bulletpunch"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "핫삼",
+          "ability": "벌레의알림",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "불릿펀치"
+          ]
+        }
+      },
+      {
+        "id": "e4b09271-df87-4521-8553-5ea4336823f5",
+        "name": "검수 라이츄",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.401Z",
+        "updatedAt": "2026-12-17T01:38:08.401Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "raichu",
+          "abilityId": "static",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "thunderbolt"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "라이츄",
+          "ability": "정전기",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "10만볼트"
+          ]
+        }
+      },
+      {
+        "id": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+        "name": "검수 피카츄",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.534Z",
+        "updatedAt": "2026-12-17T01:38:08.534Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "pikachu",
+          "abilityId": "static",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "thunderbolt"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "피카츄",
+          "ability": "정전기",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "10만볼트"
+          ]
+        }
+      },
+      {
+        "id": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+        "name": "검수 리자몽",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.254Z",
+        "updatedAt": "2026-12-17T01:38:08.254Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "charizard",
+          "abilityId": "blaze",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "flamethrower"
+          ],
+          "statPoints": {
+            "hp": 20,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "리자몽",
+          "ability": "맹화",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "화염방사"
+          ]
+        }
+      }
+    ],
+    "parties": [
+      {
+        "id": "e1b7714e-5516-4bda-b2f5-e1744e76262a",
+        "name": "검수 보존 파티",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:10.317Z",
+        "updatedAt": "2026-12-17T01:38:10.317Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "slots": [
+          {
+            "id": "98663343-576b-4b0a-9f2c-d317be97ca69",
+            "name": "검수 리자몽",
+            "sourceSampleId": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "charizard",
+              "abilityId": "blaze",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "flamethrower"
+              ],
+              "statPoints": {
+                "hp": 20,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "리자몽",
+              "ability": "맹화",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "화염방사"
+              ]
+            }
+          },
+          {
+            "id": "b38aefd8-f1dd-443c-9865-8f77f4574cbd",
+            "name": "검수 라이츄",
+            "sourceSampleId": "e4b09271-df87-4521-8553-5ea4336823f5",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "raichu",
+              "abilityId": "static",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "thunderbolt"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "라이츄",
+              "ability": "정전기",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "10만볼트"
+              ]
+            }
+          },
+          {
+            "id": "106ce5b2-b2eb-48c7-b0d1-36a722c96526",
+            "name": "검수 피카츄",
+            "sourceSampleId": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "pikachu",
+              "abilityId": "static",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "thunderbolt"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "피카츄",
+              "ability": "정전기",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "10만볼트"
+              ]
+            }
+          },
+          {
+            "id": "14f07afe-98e7-44d1-8026-95b851b3113d",
+            "name": "검수 망나뇽",
+            "sourceSampleId": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "dragonite",
+              "abilityId": "innerfocus",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "dragonclaw"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "망나뇽",
+              "ability": "정신력",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "드래곤클로"
+              ]
+            }
+          },
+          {
+            "id": "0f508c18-0e98-4c41-b294-0ffcced6a6c6",
+            "name": "검수 핫삼",
+            "sourceSampleId": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "scizor",
+              "abilityId": "swarm",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "bulletpunch"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "핫삼",
+              "ability": "벌레의알림",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "불릿펀치"
+              ]
+            }
+          },
+          {
+            "id": "a71e75d2-b37f-467b-a819-487d1a9a7663",
+            "name": "검수 팬텀",
+            "sourceSampleId": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "gengar",
+              "abilityId": "cursedbody",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "shadowball"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "팬텀",
+              "ability": "저주받은바디",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "섀도볼"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "modeProgress": [
+      {
+        "id": "gen9championsbssregmd:rank:singles",
+        "format": "singles",
+        "revision": 1,
+        "runId": "da28234a-1fe6-4374-bb66-fdceaf894d18",
+        "runSeed": 1702834696,
+        "round": 1,
+        "partySnapshot": {
+          "id": "e1b7714e-5516-4bda-b2f5-e1744e76262a",
+          "name": "검수 보존 파티",
+          "revision": 1,
+          "createdAt": "2026-12-17T01:38:10.317Z",
+          "updatedAt": "2026-12-17T01:38:10.317Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "slots": [
+            {
+              "id": "98663343-576b-4b0a-9f2c-d317be97ca69",
+              "name": "검수 리자몽",
+              "sourceSampleId": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "charizard",
+                "abilityId": "blaze",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "flamethrower"
+                ],
+                "statPoints": {
+                  "hp": 20,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "리자몽",
+                "ability": "맹화",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "화염방사"
+                ]
+              }
+            },
+            {
+              "id": "b38aefd8-f1dd-443c-9865-8f77f4574cbd",
+              "name": "검수 라이츄",
+              "sourceSampleId": "e4b09271-df87-4521-8553-5ea4336823f5",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "raichu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "라이츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "106ce5b2-b2eb-48c7-b0d1-36a722c96526",
+              "name": "검수 피카츄",
+              "sourceSampleId": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "pikachu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "피카츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "14f07afe-98e7-44d1-8026-95b851b3113d",
+              "name": "검수 망나뇽",
+              "sourceSampleId": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "dragonite",
+                "abilityId": "innerfocus",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "dragonclaw"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "망나뇽",
+                "ability": "정신력",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "드래곤클로"
+                ]
+              }
+            },
+            {
+              "id": "0f508c18-0e98-4c41-b294-0ffcced6a6c6",
+              "name": "검수 핫삼",
+              "sourceSampleId": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "scizor",
+                "abilityId": "swarm",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "bulletpunch"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "핫삼",
+                "ability": "벌레의알림",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "불릿펀치"
+                ]
+              }
+            },
+            {
+              "id": "a71e75d2-b37f-467b-a819-487d1a9a7663",
+              "name": "검수 팬텀",
+              "sourceSampleId": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "gengar",
+                "abilityId": "cursedbody",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "shadowball"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "팬텀",
+                "ability": "저주받은바디",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "섀도볼"
+                ]
+              }
+            }
+          ]
+        },
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-rank-1",
+        "active": true,
+        "rating": 1000,
+        "opponentId": "defense",
+        "cpuRating": 1000
+      },
+      {
+        "id": "gen9championsbssregmd:streak:singles",
+        "format": "singles",
+        "revision": 3,
+        "runId": "2a6f114d-38b6-4196-80b7-cede0e546bb6",
+        "runSeed": 3749296060,
+        "round": 1,
+        "partySnapshot": {
+          "id": "e1b7714e-5516-4bda-b2f5-e1744e76262a",
+          "name": "검수 보존 파티",
+          "revision": 1,
+          "createdAt": "2026-12-17T01:38:10.317Z",
+          "updatedAt": "2026-12-17T01:38:10.317Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "slots": [
+            {
+              "id": "98663343-576b-4b0a-9f2c-d317be97ca69",
+              "name": "검수 리자몽",
+              "sourceSampleId": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "charizard",
+                "abilityId": "blaze",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "flamethrower"
+                ],
+                "statPoints": {
+                  "hp": 20,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "리자몽",
+                "ability": "맹화",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "화염방사"
+                ]
+              }
+            },
+            {
+              "id": "b38aefd8-f1dd-443c-9865-8f77f4574cbd",
+              "name": "검수 라이츄",
+              "sourceSampleId": "e4b09271-df87-4521-8553-5ea4336823f5",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "raichu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "라이츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "106ce5b2-b2eb-48c7-b0d1-36a722c96526",
+              "name": "검수 피카츄",
+              "sourceSampleId": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "pikachu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "피카츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "14f07afe-98e7-44d1-8026-95b851b3113d",
+              "name": "검수 망나뇽",
+              "sourceSampleId": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "dragonite",
+                "abilityId": "innerfocus",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "dragonclaw"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "망나뇽",
+                "ability": "정신력",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "드래곤클로"
+                ]
+              }
+            },
+            {
+              "id": "0f508c18-0e98-4c41-b294-0ffcced6a6c6",
+              "name": "검수 핫삼",
+              "sourceSampleId": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "scizor",
+                "abilityId": "swarm",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "bulletpunch"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "핫삼",
+                "ability": "벌레의알림",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "불릿펀치"
+                ]
+              }
+            },
+            {
+              "id": "a71e75d2-b37f-467b-a819-487d1a9a7663",
+              "name": "검수 팬텀",
+              "sourceSampleId": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "gengar",
+                "abilityId": "cursedbody",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "shadowball"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "팬텀",
+                "ability": "저주받은바디",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "섀도볼"
+                ]
+              }
+            }
+          ]
+        },
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-streak-1",
+        "active": true,
+        "streak": 0,
+        "bestStreak": 0,
+        "lastOutcome": null
+      },
+      {
+        "id": "gen9championsbssregmd:tournament:singles",
+        "format": "singles",
+        "revision": 1,
+        "runId": "09cc6651-2775-4378-b058-86868e8b4f4d",
+        "runSeed": 2063425774,
+        "round": 1,
+        "attempt": 1,
+        "partySnapshot": {
+          "id": "e1b7714e-5516-4bda-b2f5-e1744e76262a",
+          "name": "검수 보존 파티",
+          "revision": 1,
+          "createdAt": "2026-12-17T01:38:10.317Z",
+          "updatedAt": "2026-12-17T01:38:10.317Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "slots": [
+            {
+              "id": "98663343-576b-4b0a-9f2c-d317be97ca69",
+              "name": "검수 리자몽",
+              "sourceSampleId": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "charizard",
+                "abilityId": "blaze",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "flamethrower"
+                ],
+                "statPoints": {
+                  "hp": 20,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "리자몽",
+                "ability": "맹화",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "화염방사"
+                ]
+              }
+            },
+            {
+              "id": "b38aefd8-f1dd-443c-9865-8f77f4574cbd",
+              "name": "검수 라이츄",
+              "sourceSampleId": "e4b09271-df87-4521-8553-5ea4336823f5",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "raichu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "라이츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "106ce5b2-b2eb-48c7-b0d1-36a722c96526",
+              "name": "검수 피카츄",
+              "sourceSampleId": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "pikachu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "피카츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "14f07afe-98e7-44d1-8026-95b851b3113d",
+              "name": "검수 망나뇽",
+              "sourceSampleId": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "dragonite",
+                "abilityId": "innerfocus",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "dragonclaw"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "망나뇽",
+                "ability": "정신력",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "드래곤클로"
+                ]
+              }
+            },
+            {
+              "id": "0f508c18-0e98-4c41-b294-0ffcced6a6c6",
+              "name": "검수 핫삼",
+              "sourceSampleId": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "scizor",
+                "abilityId": "swarm",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "bulletpunch"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "핫삼",
+                "ability": "벌레의알림",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "불릿펀치"
+                ]
+              }
+            },
+            {
+              "id": "a71e75d2-b37f-467b-a819-487d1a9a7663",
+              "name": "검수 팬텀",
+              "sourceSampleId": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "gengar",
+                "abilityId": "cursedbody",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "shadowball"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "팬텀",
+                "ability": "저주받은바디",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "섀도볼"
+                ]
+              }
+            }
+          ]
+        },
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-tournament-1",
+        "active": true,
+        "entrants": [
+          {
+            "id": "coverage",
+            "name": "견제 팀",
+            "strength": 875
+          },
+          {
+            "id": "priority",
+            "name": "선제공격 팀",
+            "strength": 925
+          },
+          {
+            "id": "player",
+            "name": "나",
+            "strength": null
+          },
+          {
+            "id": "offense",
+            "name": "속공 팀",
+            "strength": 850
+          },
+          {
+            "id": "defense",
+            "name": "수비 팀",
+            "strength": 1000
+          },
+          {
+            "id": "pressure",
+            "name": "화력 팀",
+            "strength": 1050
+          },
+          {
+            "id": "pivot",
+            "name": "교체 팀",
+            "strength": 1150
+          },
+          {
+            "id": "balance",
+            "name": "균형 팀",
+            "strength": 1100
+          }
+        ],
+        "winners": [
+          "coverage",
+          null,
+          "defense",
+          "balance",
+          null,
+          null,
+          null
+        ],
+        "lastOutcome": null
+      }
+    ],
+    "appliedMatches": [
+      {
+        "id": "db095069-a248-4850-a80c-a237be0f52c6",
+        "runId": "a08094c8-0181-42e8-83d7-572e626081a2",
+        "round": 1,
+        "outcome": "forfeit",
+        "streak": 0,
+        "bestStreak": 0
+      }
+    ]
+  },
+  "candidateFirstRead": {
+    "version": 2,
+    "stores": [
+      "appliedMatches",
+      "modeProgress",
+      "parties",
+      "samples"
+    ],
+    "samples": [
+      {
+        "id": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+        "name": "검수 망나뇽",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.668Z",
+        "updatedAt": "2026-12-17T01:38:08.668Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "dragonite",
+          "abilityId": "innerfocus",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "dragonclaw"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "망나뇽",
+          "ability": "정신력",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "드래곤클로"
+          ]
+        }
+      },
+      {
+        "id": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+        "name": "검수 팬텀",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.934Z",
+        "updatedAt": "2026-12-17T01:38:08.934Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "gengar",
+          "abilityId": "cursedbody",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "shadowball"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "팬텀",
+          "ability": "저주받은바디",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "섀도볼"
+          ]
+        }
+      },
+      {
+        "id": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+        "name": "검수 핫삼",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.801Z",
+        "updatedAt": "2026-12-17T01:38:08.801Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "scizor",
+          "abilityId": "swarm",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "bulletpunch"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "핫삼",
+          "ability": "벌레의알림",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "불릿펀치"
+          ]
+        }
+      },
+      {
+        "id": "e4b09271-df87-4521-8553-5ea4336823f5",
+        "name": "검수 라이츄",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.401Z",
+        "updatedAt": "2026-12-17T01:38:08.401Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "raichu",
+          "abilityId": "static",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "thunderbolt"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "라이츄",
+          "ability": "정전기",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "10만볼트"
+          ]
+        }
+      },
+      {
+        "id": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+        "name": "검수 피카츄",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.534Z",
+        "updatedAt": "2026-12-17T01:38:08.534Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "pikachu",
+          "abilityId": "static",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "thunderbolt"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "피카츄",
+          "ability": "정전기",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "10만볼트"
+          ]
+        }
+      },
+      {
+        "id": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+        "name": "검수 리자몽",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.254Z",
+        "updatedAt": "2026-12-17T01:38:08.254Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "charizard",
+          "abilityId": "blaze",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "flamethrower"
+          ],
+          "statPoints": {
+            "hp": 20,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "리자몽",
+          "ability": "맹화",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "화염방사"
+          ]
+        }
+      }
+    ],
+    "parties": [
+      {
+        "id": "e1b7714e-5516-4bda-b2f5-e1744e76262a",
+        "name": "검수 보존 파티",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:10.317Z",
+        "updatedAt": "2026-12-17T01:38:10.317Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "slots": [
+          {
+            "id": "98663343-576b-4b0a-9f2c-d317be97ca69",
+            "name": "검수 리자몽",
+            "sourceSampleId": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "charizard",
+              "abilityId": "blaze",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "flamethrower"
+              ],
+              "statPoints": {
+                "hp": 20,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "리자몽",
+              "ability": "맹화",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "화염방사"
+              ]
+            }
+          },
+          {
+            "id": "b38aefd8-f1dd-443c-9865-8f77f4574cbd",
+            "name": "검수 라이츄",
+            "sourceSampleId": "e4b09271-df87-4521-8553-5ea4336823f5",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "raichu",
+              "abilityId": "static",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "thunderbolt"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "라이츄",
+              "ability": "정전기",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "10만볼트"
+              ]
+            }
+          },
+          {
+            "id": "106ce5b2-b2eb-48c7-b0d1-36a722c96526",
+            "name": "검수 피카츄",
+            "sourceSampleId": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "pikachu",
+              "abilityId": "static",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "thunderbolt"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "피카츄",
+              "ability": "정전기",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "10만볼트"
+              ]
+            }
+          },
+          {
+            "id": "14f07afe-98e7-44d1-8026-95b851b3113d",
+            "name": "검수 망나뇽",
+            "sourceSampleId": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "dragonite",
+              "abilityId": "innerfocus",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "dragonclaw"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "망나뇽",
+              "ability": "정신력",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "드래곤클로"
+              ]
+            }
+          },
+          {
+            "id": "0f508c18-0e98-4c41-b294-0ffcced6a6c6",
+            "name": "검수 핫삼",
+            "sourceSampleId": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "scizor",
+              "abilityId": "swarm",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "bulletpunch"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "핫삼",
+              "ability": "벌레의알림",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "불릿펀치"
+              ]
+            }
+          },
+          {
+            "id": "a71e75d2-b37f-467b-a819-487d1a9a7663",
+            "name": "검수 팬텀",
+            "sourceSampleId": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "gengar",
+              "abilityId": "cursedbody",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "shadowball"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "팬텀",
+              "ability": "저주받은바디",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "섀도볼"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "modeProgress": [
+      {
+        "id": "gen9championsbssregmd:rank:singles",
+        "format": "singles",
+        "revision": 1,
+        "runId": "da28234a-1fe6-4374-bb66-fdceaf894d18",
+        "runSeed": 1702834696,
+        "round": 1,
+        "partySnapshot": {
+          "id": "e1b7714e-5516-4bda-b2f5-e1744e76262a",
+          "name": "검수 보존 파티",
+          "revision": 1,
+          "createdAt": "2026-12-17T01:38:10.317Z",
+          "updatedAt": "2026-12-17T01:38:10.317Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "slots": [
+            {
+              "id": "98663343-576b-4b0a-9f2c-d317be97ca69",
+              "name": "검수 리자몽",
+              "sourceSampleId": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "charizard",
+                "abilityId": "blaze",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "flamethrower"
+                ],
+                "statPoints": {
+                  "hp": 20,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "리자몽",
+                "ability": "맹화",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "화염방사"
+                ]
+              }
+            },
+            {
+              "id": "b38aefd8-f1dd-443c-9865-8f77f4574cbd",
+              "name": "검수 라이츄",
+              "sourceSampleId": "e4b09271-df87-4521-8553-5ea4336823f5",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "raichu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "라이츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "106ce5b2-b2eb-48c7-b0d1-36a722c96526",
+              "name": "검수 피카츄",
+              "sourceSampleId": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "pikachu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "피카츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "14f07afe-98e7-44d1-8026-95b851b3113d",
+              "name": "검수 망나뇽",
+              "sourceSampleId": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "dragonite",
+                "abilityId": "innerfocus",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "dragonclaw"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "망나뇽",
+                "ability": "정신력",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "드래곤클로"
+                ]
+              }
+            },
+            {
+              "id": "0f508c18-0e98-4c41-b294-0ffcced6a6c6",
+              "name": "검수 핫삼",
+              "sourceSampleId": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "scizor",
+                "abilityId": "swarm",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "bulletpunch"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "핫삼",
+                "ability": "벌레의알림",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "불릿펀치"
+                ]
+              }
+            },
+            {
+              "id": "a71e75d2-b37f-467b-a819-487d1a9a7663",
+              "name": "검수 팬텀",
+              "sourceSampleId": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "gengar",
+                "abilityId": "cursedbody",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "shadowball"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "팬텀",
+                "ability": "저주받은바디",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "섀도볼"
+                ]
+              }
+            }
+          ]
+        },
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-rank-1",
+        "active": true,
+        "rating": 1000,
+        "opponentId": "defense",
+        "cpuRating": 1000
+      },
+      {
+        "id": "gen9championsbssregmd:streak:singles",
+        "format": "singles",
+        "revision": 3,
+        "runId": "2a6f114d-38b6-4196-80b7-cede0e546bb6",
+        "runSeed": 3749296060,
+        "round": 1,
+        "partySnapshot": {
+          "id": "e1b7714e-5516-4bda-b2f5-e1744e76262a",
+          "name": "검수 보존 파티",
+          "revision": 1,
+          "createdAt": "2026-12-17T01:38:10.317Z",
+          "updatedAt": "2026-12-17T01:38:10.317Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "slots": [
+            {
+              "id": "98663343-576b-4b0a-9f2c-d317be97ca69",
+              "name": "검수 리자몽",
+              "sourceSampleId": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "charizard",
+                "abilityId": "blaze",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "flamethrower"
+                ],
+                "statPoints": {
+                  "hp": 20,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "리자몽",
+                "ability": "맹화",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "화염방사"
+                ]
+              }
+            },
+            {
+              "id": "b38aefd8-f1dd-443c-9865-8f77f4574cbd",
+              "name": "검수 라이츄",
+              "sourceSampleId": "e4b09271-df87-4521-8553-5ea4336823f5",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "raichu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "라이츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "106ce5b2-b2eb-48c7-b0d1-36a722c96526",
+              "name": "검수 피카츄",
+              "sourceSampleId": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "pikachu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "피카츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "14f07afe-98e7-44d1-8026-95b851b3113d",
+              "name": "검수 망나뇽",
+              "sourceSampleId": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "dragonite",
+                "abilityId": "innerfocus",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "dragonclaw"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "망나뇽",
+                "ability": "정신력",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "드래곤클로"
+                ]
+              }
+            },
+            {
+              "id": "0f508c18-0e98-4c41-b294-0ffcced6a6c6",
+              "name": "검수 핫삼",
+              "sourceSampleId": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "scizor",
+                "abilityId": "swarm",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "bulletpunch"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "핫삼",
+                "ability": "벌레의알림",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "불릿펀치"
+                ]
+              }
+            },
+            {
+              "id": "a71e75d2-b37f-467b-a819-487d1a9a7663",
+              "name": "검수 팬텀",
+              "sourceSampleId": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "gengar",
+                "abilityId": "cursedbody",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "shadowball"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "팬텀",
+                "ability": "저주받은바디",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "섀도볼"
+                ]
+              }
+            }
+          ]
+        },
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-streak-1",
+        "active": true,
+        "streak": 0,
+        "bestStreak": 0,
+        "lastOutcome": null
+      },
+      {
+        "id": "gen9championsbssregmd:tournament:singles",
+        "format": "singles",
+        "revision": 1,
+        "runId": "09cc6651-2775-4378-b058-86868e8b4f4d",
+        "runSeed": 2063425774,
+        "round": 1,
+        "attempt": 1,
+        "partySnapshot": {
+          "id": "e1b7714e-5516-4bda-b2f5-e1744e76262a",
+          "name": "검수 보존 파티",
+          "revision": 1,
+          "createdAt": "2026-12-17T01:38:10.317Z",
+          "updatedAt": "2026-12-17T01:38:10.317Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "slots": [
+            {
+              "id": "98663343-576b-4b0a-9f2c-d317be97ca69",
+              "name": "검수 리자몽",
+              "sourceSampleId": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "charizard",
+                "abilityId": "blaze",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "flamethrower"
+                ],
+                "statPoints": {
+                  "hp": 20,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "리자몽",
+                "ability": "맹화",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "화염방사"
+                ]
+              }
+            },
+            {
+              "id": "b38aefd8-f1dd-443c-9865-8f77f4574cbd",
+              "name": "검수 라이츄",
+              "sourceSampleId": "e4b09271-df87-4521-8553-5ea4336823f5",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "raichu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "라이츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "106ce5b2-b2eb-48c7-b0d1-36a722c96526",
+              "name": "검수 피카츄",
+              "sourceSampleId": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "pikachu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "피카츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "14f07afe-98e7-44d1-8026-95b851b3113d",
+              "name": "검수 망나뇽",
+              "sourceSampleId": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "dragonite",
+                "abilityId": "innerfocus",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "dragonclaw"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "망나뇽",
+                "ability": "정신력",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "드래곤클로"
+                ]
+              }
+            },
+            {
+              "id": "0f508c18-0e98-4c41-b294-0ffcced6a6c6",
+              "name": "검수 핫삼",
+              "sourceSampleId": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "scizor",
+                "abilityId": "swarm",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "bulletpunch"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "핫삼",
+                "ability": "벌레의알림",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "불릿펀치"
+                ]
+              }
+            },
+            {
+              "id": "a71e75d2-b37f-467b-a819-487d1a9a7663",
+              "name": "검수 팬텀",
+              "sourceSampleId": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "gengar",
+                "abilityId": "cursedbody",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "shadowball"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "팬텀",
+                "ability": "저주받은바디",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "섀도볼"
+                ]
+              }
+            }
+          ]
+        },
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-tournament-1",
+        "active": true,
+        "entrants": [
+          {
+            "id": "coverage",
+            "name": "견제 팀",
+            "strength": 875
+          },
+          {
+            "id": "priority",
+            "name": "선제공격 팀",
+            "strength": 925
+          },
+          {
+            "id": "player",
+            "name": "나",
+            "strength": null
+          },
+          {
+            "id": "offense",
+            "name": "속공 팀",
+            "strength": 850
+          },
+          {
+            "id": "defense",
+            "name": "수비 팀",
+            "strength": 1000
+          },
+          {
+            "id": "pressure",
+            "name": "화력 팀",
+            "strength": 1050
+          },
+          {
+            "id": "pivot",
+            "name": "교체 팀",
+            "strength": 1150
+          },
+          {
+            "id": "balance",
+            "name": "균형 팀",
+            "strength": 1100
+          }
+        ],
+        "winners": [
+          "coverage",
+          null,
+          "defense",
+          "balance",
+          null,
+          null,
+          null
+        ],
+        "lastOutcome": null
+      }
+    ],
+    "appliedMatches": [
+      {
+        "id": "db095069-a248-4850-a80c-a237be0f52c6",
+        "runId": "a08094c8-0181-42e8-83d7-572e626081a2",
+        "round": 1,
+        "outcome": "forfeit",
+        "streak": 0,
+        "bestStreak": 0
+      }
+    ]
+  },
+  "candidateAfterEditAndSettlement": {
+    "version": 2,
+    "stores": [
+      "appliedMatches",
+      "modeProgress",
+      "parties",
+      "samples"
+    ],
+    "samples": [
+      {
+        "id": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+        "name": "검수 망나뇽",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.668Z",
+        "updatedAt": "2026-12-17T01:38:08.668Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "dragonite",
+          "abilityId": "innerfocus",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "dragonclaw"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "망나뇽",
+          "ability": "정신력",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "드래곤클로"
+          ]
+        }
+      },
+      {
+        "id": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+        "name": "검수 팬텀",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.934Z",
+        "updatedAt": "2026-12-17T01:38:08.934Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "gengar",
+          "abilityId": "cursedbody",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "shadowball"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "팬텀",
+          "ability": "저주받은바디",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "섀도볼"
+          ]
+        }
+      },
+      {
+        "id": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+        "name": "검수 핫삼",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.801Z",
+        "updatedAt": "2026-12-17T01:38:08.801Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "scizor",
+          "abilityId": "swarm",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "bulletpunch"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "핫삼",
+          "ability": "벌레의알림",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "불릿펀치"
+          ]
+        }
+      },
+      {
+        "id": "e4b09271-df87-4521-8553-5ea4336823f5",
+        "name": "검수 라이츄",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.401Z",
+        "updatedAt": "2026-12-17T01:38:08.401Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "raichu",
+          "abilityId": "static",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "thunderbolt"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "라이츄",
+          "ability": "정전기",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "10만볼트"
+          ]
+        }
+      },
+      {
+        "id": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+        "name": "검수 피카츄",
+        "revision": 1,
+        "createdAt": "2026-12-17T01:38:08.534Z",
+        "updatedAt": "2026-12-17T01:38:08.534Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "pikachu",
+          "abilityId": "static",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "thunderbolt"
+          ],
+          "statPoints": {
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "피카츄",
+          "ability": "정전기",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "10만볼트"
+          ]
+        }
+      },
+      {
+        "id": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+        "name": "검수 리자몽 수정",
+        "revision": 2,
+        "createdAt": "2026-12-17T01:38:08.254Z",
+        "updatedAt": "2026-12-17T01:38:16.237Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "build": {
+          "formId": "charizard",
+          "abilityId": "blaze",
+          "natureId": "hardy",
+          "itemId": null,
+          "moveIds": [
+            "flamethrower"
+          ],
+          "statPoints": {
+            "hp": 20,
+            "atk": 0,
+            "def": 0,
+            "spa": 0,
+            "spd": 0,
+            "spe": 0
+          }
+        },
+        "labels": {
+          "form": "리자몽",
+          "ability": "맹화",
+          "nature": "노력",
+          "item": "없음",
+          "moves": [
+            "화염방사"
+          ]
+        }
+      }
+    ],
+    "parties": [
+      {
+        "id": "e1b7714e-5516-4bda-b2f5-e1744e76262a",
+        "name": "검수 보존 파티 수정",
+        "revision": 2,
+        "createdAt": "2026-12-17T01:38:10.317Z",
+        "updatedAt": "2026-12-17T01:38:17.301Z",
+        "schemaVersion": 1,
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "slots": [
+          {
+            "id": "98663343-576b-4b0a-9f2c-d317be97ca69",
+            "name": "검수 리자몽",
+            "sourceSampleId": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "charizard",
+              "abilityId": "blaze",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "flamethrower"
+              ],
+              "statPoints": {
+                "hp": 20,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "리자몽",
+              "ability": "맹화",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "화염방사"
+              ]
+            }
+          },
+          {
+            "id": "b38aefd8-f1dd-443c-9865-8f77f4574cbd",
+            "name": "검수 라이츄",
+            "sourceSampleId": "e4b09271-df87-4521-8553-5ea4336823f5",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "raichu",
+              "abilityId": "static",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "thunderbolt"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "라이츄",
+              "ability": "정전기",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "10만볼트"
+              ]
+            }
+          },
+          {
+            "id": "106ce5b2-b2eb-48c7-b0d1-36a722c96526",
+            "name": "검수 피카츄",
+            "sourceSampleId": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "pikachu",
+              "abilityId": "static",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "thunderbolt"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "피카츄",
+              "ability": "정전기",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "10만볼트"
+              ]
+            }
+          },
+          {
+            "id": "14f07afe-98e7-44d1-8026-95b851b3113d",
+            "name": "검수 망나뇽",
+            "sourceSampleId": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "dragonite",
+              "abilityId": "innerfocus",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "dragonclaw"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "망나뇽",
+              "ability": "정신력",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "드래곤클로"
+              ]
+            }
+          },
+          {
+            "id": "0f508c18-0e98-4c41-b294-0ffcced6a6c6",
+            "name": "검수 핫삼",
+            "sourceSampleId": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "scizor",
+              "abilityId": "swarm",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "bulletpunch"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "핫삼",
+              "ability": "벌레의알림",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "불릿펀치"
+              ]
+            }
+          },
+          {
+            "id": "a71e75d2-b37f-467b-a819-487d1a9a7663",
+            "name": "검수 팬텀",
+            "sourceSampleId": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+            "sourceRevision": 1,
+            "sourceDataVersion": "champions-md-pkmn-0.11.2",
+            "build": {
+              "formId": "gengar",
+              "abilityId": "cursedbody",
+              "natureId": "hardy",
+              "itemId": null,
+              "moveIds": [
+                "shadowball"
+              ],
+              "statPoints": {
+                "hp": 0,
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0
+              }
+            },
+            "labels": {
+              "form": "팬텀",
+              "ability": "저주받은바디",
+              "nature": "노력",
+              "item": "없음",
+              "moves": [
+                "섀도볼"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "modeProgress": [
+      {
+        "id": "gen9championsbssregmd:rank:singles",
+        "format": "singles",
+        "revision": 2,
+        "runId": "da28234a-1fe6-4374-bb66-fdceaf894d18",
+        "runSeed": 1702834696,
+        "round": 1,
+        "partySnapshot": {
+          "id": "e1b7714e-5516-4bda-b2f5-e1744e76262a",
+          "name": "검수 보존 파티",
+          "revision": 1,
+          "createdAt": "2026-12-17T01:38:10.317Z",
+          "updatedAt": "2026-12-17T01:38:10.317Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "slots": [
+            {
+              "id": "98663343-576b-4b0a-9f2c-d317be97ca69",
+              "name": "검수 리자몽",
+              "sourceSampleId": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "charizard",
+                "abilityId": "blaze",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "flamethrower"
+                ],
+                "statPoints": {
+                  "hp": 20,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "리자몽",
+                "ability": "맹화",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "화염방사"
+                ]
+              }
+            },
+            {
+              "id": "b38aefd8-f1dd-443c-9865-8f77f4574cbd",
+              "name": "검수 라이츄",
+              "sourceSampleId": "e4b09271-df87-4521-8553-5ea4336823f5",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "raichu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "라이츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "106ce5b2-b2eb-48c7-b0d1-36a722c96526",
+              "name": "검수 피카츄",
+              "sourceSampleId": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "pikachu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "피카츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "14f07afe-98e7-44d1-8026-95b851b3113d",
+              "name": "검수 망나뇽",
+              "sourceSampleId": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "dragonite",
+                "abilityId": "innerfocus",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "dragonclaw"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "망나뇽",
+                "ability": "정신력",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "드래곤클로"
+                ]
+              }
+            },
+            {
+              "id": "0f508c18-0e98-4c41-b294-0ffcced6a6c6",
+              "name": "검수 핫삼",
+              "sourceSampleId": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "scizor",
+                "abilityId": "swarm",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "bulletpunch"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "핫삼",
+                "ability": "벌레의알림",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "불릿펀치"
+                ]
+              }
+            },
+            {
+              "id": "a71e75d2-b37f-467b-a819-487d1a9a7663",
+              "name": "검수 팬텀",
+              "sourceSampleId": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "gengar",
+                "abilityId": "cursedbody",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "shadowball"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "팬텀",
+                "ability": "저주받은바디",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "섀도볼"
+                ]
+              }
+            }
+          ]
+        },
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-rank-1",
+        "active": false,
+        "rating": 984,
+        "opponentId": "defense",
+        "cpuRating": 1000
+      },
+      {
+        "id": "gen9championsbssregmd:streak:singles",
+        "format": "singles",
+        "revision": 4,
+        "runId": "2a6f114d-38b6-4196-80b7-cede0e546bb6",
+        "runSeed": 3749296060,
+        "round": 1,
+        "partySnapshot": {
+          "id": "e1b7714e-5516-4bda-b2f5-e1744e76262a",
+          "name": "검수 보존 파티",
+          "revision": 1,
+          "createdAt": "2026-12-17T01:38:10.317Z",
+          "updatedAt": "2026-12-17T01:38:10.317Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "slots": [
+            {
+              "id": "98663343-576b-4b0a-9f2c-d317be97ca69",
+              "name": "검수 리자몽",
+              "sourceSampleId": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "charizard",
+                "abilityId": "blaze",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "flamethrower"
+                ],
+                "statPoints": {
+                  "hp": 20,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "리자몽",
+                "ability": "맹화",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "화염방사"
+                ]
+              }
+            },
+            {
+              "id": "b38aefd8-f1dd-443c-9865-8f77f4574cbd",
+              "name": "검수 라이츄",
+              "sourceSampleId": "e4b09271-df87-4521-8553-5ea4336823f5",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "raichu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "라이츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "106ce5b2-b2eb-48c7-b0d1-36a722c96526",
+              "name": "검수 피카츄",
+              "sourceSampleId": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "pikachu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "피카츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "14f07afe-98e7-44d1-8026-95b851b3113d",
+              "name": "검수 망나뇽",
+              "sourceSampleId": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "dragonite",
+                "abilityId": "innerfocus",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "dragonclaw"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "망나뇽",
+                "ability": "정신력",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "드래곤클로"
+                ]
+              }
+            },
+            {
+              "id": "0f508c18-0e98-4c41-b294-0ffcced6a6c6",
+              "name": "검수 핫삼",
+              "sourceSampleId": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "scizor",
+                "abilityId": "swarm",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "bulletpunch"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "핫삼",
+                "ability": "벌레의알림",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "불릿펀치"
+                ]
+              }
+            },
+            {
+              "id": "a71e75d2-b37f-467b-a819-487d1a9a7663",
+              "name": "검수 팬텀",
+              "sourceSampleId": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "gengar",
+                "abilityId": "cursedbody",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "shadowball"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "팬텀",
+                "ability": "저주받은바디",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "섀도볼"
+                ]
+              }
+            }
+          ]
+        },
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-streak-1",
+        "active": false,
+        "streak": 0,
+        "bestStreak": 0,
+        "lastOutcome": "forfeit"
+      },
+      {
+        "id": "gen9championsbssregmd:tournament:singles",
+        "format": "singles",
+        "revision": 2,
+        "runId": "09cc6651-2775-4378-b058-86868e8b4f4d",
+        "runSeed": 2063425774,
+        "round": 1,
+        "attempt": 1,
+        "partySnapshot": {
+          "id": "e1b7714e-5516-4bda-b2f5-e1744e76262a",
+          "name": "검수 보존 파티",
+          "revision": 1,
+          "createdAt": "2026-12-17T01:38:10.317Z",
+          "updatedAt": "2026-12-17T01:38:10.317Z",
+          "schemaVersion": 1,
+          "dataVersion": "champions-md-pkmn-0.11.2",
+          "slots": [
+            {
+              "id": "98663343-576b-4b0a-9f2c-d317be97ca69",
+              "name": "검수 리자몽",
+              "sourceSampleId": "eac04148-3a51-47d3-a624-b0dece5d4dcd",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "charizard",
+                "abilityId": "blaze",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "flamethrower"
+                ],
+                "statPoints": {
+                  "hp": 20,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "리자몽",
+                "ability": "맹화",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "화염방사"
+                ]
+              }
+            },
+            {
+              "id": "b38aefd8-f1dd-443c-9865-8f77f4574cbd",
+              "name": "검수 라이츄",
+              "sourceSampleId": "e4b09271-df87-4521-8553-5ea4336823f5",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "raichu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "라이츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "106ce5b2-b2eb-48c7-b0d1-36a722c96526",
+              "name": "검수 피카츄",
+              "sourceSampleId": "e70fcb05-b85b-4525-88f6-13562ac83e50",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "pikachu",
+                "abilityId": "static",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "thunderbolt"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "피카츄",
+                "ability": "정전기",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "10만볼트"
+                ]
+              }
+            },
+            {
+              "id": "14f07afe-98e7-44d1-8026-95b851b3113d",
+              "name": "검수 망나뇽",
+              "sourceSampleId": "10bb4be9-b4d9-43dd-bdbd-aff42cb757d7",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "dragonite",
+                "abilityId": "innerfocus",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "dragonclaw"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "망나뇽",
+                "ability": "정신력",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "드래곤클로"
+                ]
+              }
+            },
+            {
+              "id": "0f508c18-0e98-4c41-b294-0ffcced6a6c6",
+              "name": "검수 핫삼",
+              "sourceSampleId": "5375d9c9-1e34-4ee4-ac50-9a7be947583a",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "scizor",
+                "abilityId": "swarm",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "bulletpunch"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "핫삼",
+                "ability": "벌레의알림",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "불릿펀치"
+                ]
+              }
+            },
+            {
+              "id": "a71e75d2-b37f-467b-a819-487d1a9a7663",
+              "name": "검수 팬텀",
+              "sourceSampleId": "365ce86c-3c2d-457b-a0d8-0e9ef110fae8",
+              "sourceRevision": 1,
+              "sourceDataVersion": "champions-md-pkmn-0.11.2",
+              "build": {
+                "formId": "gengar",
+                "abilityId": "cursedbody",
+                "natureId": "hardy",
+                "itemId": null,
+                "moveIds": [
+                  "shadowball"
+                ],
+                "statPoints": {
+                  "hp": 0,
+                  "atk": 0,
+                  "def": 0,
+                  "spa": 0,
+                  "spd": 0,
+                  "spe": 0
+                }
+              },
+              "labels": {
+                "form": "팬텀",
+                "ability": "저주받은바디",
+                "nature": "노력",
+                "item": "없음",
+                "moves": [
+                  "섀도볼"
+                ]
+              }
+            }
+          ]
+        },
+        "dataVersion": "champions-md-pkmn-0.11.2",
+        "engineVersion": "pkmn-0.11.2-tournament-1",
+        "active": false,
+        "entrants": [
+          {
+            "id": "coverage",
+            "name": "견제 팀",
+            "strength": 875
+          },
+          {
+            "id": "priority",
+            "name": "선제공격 팀",
+            "strength": 925
+          },
+          {
+            "id": "player",
+            "name": "나",
+            "strength": null
+          },
+          {
+            "id": "offense",
+            "name": "속공 팀",
+            "strength": 850
+          },
+          {
+            "id": "defense",
+            "name": "수비 팀",
+            "strength": 1000
+          },
+          {
+            "id": "pressure",
+            "name": "화력 팀",
+            "strength": 1050
+          },
+          {
+            "id": "pivot",
+            "name": "교체 팀",
+            "strength": 1150
+          },
+          {
+            "id": "balance",
+            "name": "균형 팀",
+            "strength": 1100
+          }
+        ],
+        "winners": [
+          "coverage",
+          "offense",
+          "defense",
+          "balance",
+          "offense",
+          "balance",
+          "balance"
+        ],
+        "lastOutcome": "forfeit"
+      }
+    ],
+    "appliedMatches": [
+      {
+        "id": "2c434901-9862-49d6-bd07-4014a33c8e21",
+        "runId": "da28234a-1fe6-4374-bb66-fdceaf894d18",
+        "round": 1,
+        "outcome": "forfeit",
+        "oldRating": 1000,
+        "cpuRating": 1000,
+        "newRating": 984
+      },
+      {
+        "id": "aff6abb6-2b0f-4ad6-ad6f-1876af0d049f",
+        "runId": "2a6f114d-38b6-4196-80b7-cede0e546bb6",
+        "round": 1,
+        "outcome": "forfeit",
+        "streak": 0,
+        "bestStreak": 0
+      },
+      {
+        "id": "db095069-a248-4850-a80c-a237be0f52c6",
+        "runId": "a08094c8-0181-42e8-83d7-572e626081a2",
+        "round": 1,
+        "outcome": "forfeit",
+        "streak": 0,
+        "bestStreak": 0
+      },
+      {
+        "id": "e14cdd45-19f7-4259-b924-2c871a466e4e",
+        "runId": "09cc6651-2775-4378-b058-86868e8b4f4d",
+        "round": 1,
+        "attempt": 1,
+        "outcome": "forfeit"
+      }
+    ]
+  },
+  "existingAppliedMatchPreserved": true,
+  "partySnapshotsPreserved": 3,
+  "allowed": [
+    {
+      "mode": "rank",
+      "changedFields": [
+        "revision",
+        "active",
+        "rating"
+      ],
+      "originalPartyName": "검수 보존 파티",
+      "resultId": "2c434901-9862-49d6-bd07-4014a33c8e21"
+    },
+    {
+      "mode": "streak",
+      "changedFields": [
+        "revision",
+        "active",
+        "lastOutcome"
+      ],
+      "originalPartyName": "검수 보존 파티",
+      "resultId": "aff6abb6-2b0f-4ad6-ad6f-1876af0d049f"
+    },
+    {
+      "mode": "tournament",
+      "changedFields": [
+        "revision",
+        "active",
+        "winners",
+        "lastOutcome"
+      ],
+      "originalPartyName": "검수 보존 파티",
+      "resultId": "e14cdd45-19f7-4259-b924-2c871a466e4e"
+    }
+  ]
+}
