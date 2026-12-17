@@ -7,14 +7,14 @@
 | P2-01 | `8b54dd9` | 수용 4/4, 체크리스트 21/21, Chrome 92/92 · CLOSED | [구현보고서](01_battle-field-and-labels/구현보고서_배틀배치및포켓몬표기_20261214.md) · [저장 호환성](01_battle-field-and-labels/evidence/storage-compatibility.json) |
 | P2-02 | `7ea4724` | 표시 기반 최종 검수 PASS, Chrome 131/131, 추적표 PASS 24·공개 단계 PENDING 4 · 표시 기반 CLOSED | [구현보고서 v0.3](02_pokemon-sprites/구현보고서_PokéAPI스프라이트표시기반_20261215_v0.3.md) · [재검증 증적](02_pokemon-sprites/evidence/p2-02-ir-validation.json) |
 | P2-03 | `3bfc728` | 최종 검수 PASS, Chrome 139/139 · CLOSED | [구현보고서 v0.2](03_battle-ui/구현보고서_배틀UI개선_20261215_v0.2.md) · [재검증 증적](03_battle-ui/evidence/p2-03-ir-validation.json) |
-| P2-04 | `7ea2911` · v0.1 증적 보존 `f4b291a` | 후보의 자체 수용 6/6과 Chrome 150/150 기록 보존 · 독립 검수 CONDITIONAL PASS · 보강 후 재검수 및 확대 계산값 수용과 종료 승인 대기 | [구현보고서 v0.2](04_menu-ui/구현보고서_메뉴UI개선_20261217_v0.2.md) · [원본 색인](04_menu-ui/evidence/p2-04-validation.json) · [보완 색인](04_menu-ui/evidence/ir/sha256-index.json) |
+| P2-04 | `7ea2911` · v0.1 증적 보존 `f4b291a` | 후보의 자체 수용 6/6과 Chrome 150/150 기록 보존 · 독립 검수 CONDITIONAL PASS · P204-IR-m03 제한 승인 및 CLOSED · 보강 후 재검수와 종료 승인 대기 | [구현보고서 v0.2](04_menu-ui/구현보고서_메뉴UI개선_20261217_v0.2.md) · [원본 색인](04_menu-ui/evidence/p2-04-validation.json) · [보완 색인](04_menu-ui/evidence/ir/sha256-index.json) |
 
 ## 통합 후보에서 보호할 계약
 
 - **P2-01**은 싱글·더블 필드의 좌우·상하 정렬, 행/카드 폭, 더블 슬롯 순서 및 빈 슬롯, 비중첩과 가로 넘침을 검증한다. 저장 호환성의 동일 오리진과 실제 자산 응답 대조를 재사용한다.
 - **P2-02**는 공개 목록 0건, 일반 조작의 외부 스프라이트 요청 0건, 폼·방향 표시와 대체, 공개 전 상대 폼 경계 및 출처 안내를 검증한다. CSP 시험이 만든 의도적 이미지 시도와 제품 일반 요청을 구분한다.
 - **P2-03**은 배틀의 42rem, 960px·38rem 동시 충족, 3:2·1rem, 선출과 행동·분석·포커스 계약을 검증한다. `P203_BASELINE_URL` 조건부 3건을 포함한다.
-- **P2-04**는 네 메뉴의 폭과 포커스, 편집·저장·정산·동일 오리진 호환성을 검증한다. N-04-03 사이트 데이터 삭제를 재사용하고, 125% Chrome 계산값 1.6 CSS px의 판정 상태를 반영한다.
+- **P2-04**는 네 메뉴의 폭과 포커스, 편집·저장·정산·동일 오리진 호환성을 검증한다. N-04-03 사이트 데이터 삭제를 재사용하고, 포커스 윤곽과 간격의 CSS 선언 2px를 유지한다. 검증된 Chrome 125% 샘플 이름 입력의 계산값 1.6/1.6 CSS px만 가시성·대비·입력 유지·키보드 조작 확인을 전제로 예외 적용한다.
 
 ## 잔존 상태와 운영 항목
 
